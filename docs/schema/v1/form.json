@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/form.json",
+  "title": "Form Schema v1",
+  "type": "object",
+  "$defs": {
+    "inputField": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "readonly": {
+          "type": "boolean"
+        },
+        "visibleIf": {
+          "$ref": "#/$defs/condition"
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "default": {},
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "uploadUrl": {
+          "type": "string"
+        },
+        "deleteUrl": {
+          "type": "string"
+        },
+        "libraryUrl": {
+          "type": "string"
+        },
+        "disabledIf": {
+          "$ref": "#/$defs/condition"
+        },
+        "requiredIf": {
+          "$ref": "#/$defs/condition"
+        },
+        "dependsOn": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "label",
+        "required",
+        "disabled",
+        "readonly"
+      ],
+      "additionalProperties": true
+    },
+    "field": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/inputField"
+        },
+        {
+          "$ref": "#/$defs/container"
+        }
+      ]
+    },
+    "tab": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "badge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "visibleWhen": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "required": [
+        "label",
+        "fields"
+      ],
+      "additionalProperties": true
+    },
+    "container": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "section",
+            "fieldset",
+            "tabs"
+          ]
+        },
+        "heading": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "collapsible": {
+          "type": "boolean"
+        },
+        "collapsed": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "contained": {
+          "type": "boolean"
+        },
+        "activeTab": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tab"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": true
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "required": [
+        "label",
+        "icon",
+        "description",
+        "columns",
+        "fields"
+      ],
+      "additionalProperties": true
+    },
+    "flatForm": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "columns": {
+          "type": "integer"
+        },
+        "rendererPlugins": {
+          "type": "array",
+          "items": {
+            "$ref": "renderer-plugin.json"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "resource",
+        "fields"
+      ],
+      "additionalProperties": true
+    },
+    "wizardForm": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "wizard"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "persistKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rendererPlugins": {
+          "type": "array",
+          "items": {
+            "$ref": "renderer-plugin.json"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "resource",
+        "type",
+        "steps"
+      ],
+      "additionalProperties": true
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "operator": {
+              "type": "string"
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/flatForm"
+    },
+    {
+      "$ref": "#/$defs/wizardForm"
+    }
+  ],
+  "additionalProperties": true
+}

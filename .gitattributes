@@ -1,0 +1,9 @@
+/vendor export-ignore
+/tests export-ignore
+/composer.lock export-ignore
+/phpunit.xml export-ignore
+/.phpunit.result.cache export-ignore
+/phpunit_deprecations.txt export-ignore
+/phpstan.neon export-ignore
+/phpstan-baseline.neon export-ignore
+/pint.json export-ignore

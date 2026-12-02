@@ -1,0 +1,137 @@
+# Installation
+
+## Requirements
+
+- PHP 8.3+
+- Laravel 12 or 13. See [Compatibility](compatibility.md) for existing Laravel 11 installations.
+- Node.js 20+ (for UI assets via Vite)
+- Composer 2.x
+
+## Install from a source checkout
+
+Panelume's public Packagist and npm packages are currently unavailable. Follow [issue #51](https://github.com/kefyusuf/panelume/issues/51) for the public installation channel. The local preview requires GitHub access to the Panelume repository.
+
+From a Panelume checkout, build the bundled UI and install Core into a disposable Laravel app:
+
+```bash
+npm ci
+npm run build
+composer create-project laravel/laravel test-results/local-panel --no-interaction
+php scripts/fresh-install-configure-composer.php test-results/local-panel/composer.json ../../packages/panelume
+composer --working-dir=test-results/local-panel require panelume/panelume:dev-master --no-interaction
+cd test-results/local-panel
+php artisan panelume:install
+```
+
+The installer publishes the package's compiled browser assets and configuration and runs migrations. Visit `/admin/login` after starting the Laravel app.
+
+## Quick Start
+
+Create a resource from an existing Eloquent model:
+
+```bash
+php artisan panelume:from-model User
+```
+
+The generator writes the resource class to `app/Panelume/Resources`, which is
+auto-discovered on boot — no manual registration needed.
+
+Visit `/admin/users` in your browser.
+
+## Vite Configuration
+
+The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, build the UI tarball with `npm run smoke:npm` in the checkout and install the generated `panelume-ui-*.tgz` into the frontend. Add the Panelume UI import to your `resources/js/app.js`:
+
+```js
+import '@panelume/ui';
+```
+
+Ensure your `vite.config.js` resolves the package:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+    ],
+});
+```
+
+## Configuration
+
+Publish config for full control:
+
+```bash
+php artisan vendor:publish --tag=fastpanel-config
+```
+
+Key options in `config/fastpanel.php`:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `prefix` | `admin` | URL prefix for all Panelume routes |
+| `middleware` | `['web', 'auth']` | Route middleware stack |
+| `mode` | `full` | `full` or `headless` (API only) |
+| `resources` | `[]` | Resource class list for auto-registration |
+| `panels` | `admin` and `api` | Panel definitions and channel guards |
+
+## Troubleshooting
+
+### Blank page or 500 error
+
+Run the install command first:
+
+```bash
+php artisan panelume:install
+```
+
+### Assets not loading
+
+Build from the Panelume checkout before installing or refreshing the local Composer copy. In the Laravel app, then republish the compiled assets:
+
+```bash
+php artisan vendor:publish --tag=fastpanel-assets --force
+```
+
+### Schema endpoints slow
+
+Clear stale compiled schemas after a resource change:
+
+```bash
+php artisan panelume:cache:clear --schema
+```
+
+See [caching.md](caching.md) for details.
+
+### 401 on API routes
+
+For the admin panel, use the bundled login route and grant the authenticated actor panel access. To publish auth scaffolding for customization, run `php artisan panelume:auth`. For a headless panel, configure the application's token guard and map it through `panels.api.channel_guards.headless`. See the [security guide](security-best-practices.md#api-security).
+
+## Production Deployment
+
+See the [deployment guide](deployment.md) for shared hosting, Docker, Forge, and Vapor setup.
+
+## Scaffold panel classes and users
+
+```bash
+php artisan panelume:make-resource Product --model=Product
+php artisan panelume:make-widget Revenue
+php artisan panelume:make-relation-manager Products
+php artisan panelume:make-action Approve
+php artisan panelume:make-panel Backoffice
+php artisan panelume:make-user --name="Panel Operator" --email=operator@example.com
+```
+
+Class scaffolds are written under `app/Panelume` and preserve existing files
+unless you pass `--force`. Configure the generated panel's resources, pages and
+access policy before registering it. The user command prompts for a password
+and uses the Eloquent authentication model configured for `--guard` (`web`
+by default). Grant panel access through the application's authorization rules.
+
+`panelume:from-model` generates a policy only with `--policy`. Its policy
+stub denies access until you define the application's authorization rules.

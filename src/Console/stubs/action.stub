@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Panelume\Actions\Action;
+use Panelume\Actions\Results\ActionResult;
+
+final class {{ class }} extends Action
+{
+    public function handle($record, array $data = []): ActionResult
+    {
+        return ActionResult::success('{{ label }} completed.');
+    }
+}

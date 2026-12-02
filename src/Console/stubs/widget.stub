@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Panelume\Dashboard\Widget;
+
+final class {{ class }} extends Widget
+{
+    public function __construct()
+    {
+        parent::__construct('{{ slug }}', '{{ label }}');
+    }
+
+    public function render(): array
+    {
+        return [
+            'type' => 'stat',
+            'id' => $this->id(),
+            'label' => $this->label(),
+            'width' => $this->width(),
+            'height' => $this->height(),
+            'value' => 0,
+        ];
+    }
+}

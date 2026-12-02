@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/theme.json",
+  "title": "Theme Schema v1",
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string" },
+    "is_active": { "type": "boolean" },
+    "is_dark": { "type": "boolean" },
+    "config": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": { "type": ["string", "null"] },
+    "updated_at": { "type": ["string", "null"] }
+  },
+  "required": ["id", "name", "is_active", "is_dark", "config", "created_at", "updated_at"],
+  "additionalProperties": true
+}

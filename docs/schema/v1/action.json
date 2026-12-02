@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/action.json",
+  "title": "Action Schema v1",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "label": { "type": "string" },
+    "danger": { "type": "boolean" },
+    "requiresConfirmation": { "type": "boolean" },
+    "executionMode": { "type": "string", "enum": ["optimistic", "pessimistic"] },
+    "modalForm": { "type": ["string", "null"] },
+    "bulk": { "type": "boolean" },
+    "icon": { "type": ["string", "null"] },
+    "authorized": { "type": "boolean" },
+    "reason": { "type": ["string", "null"] },
+    "visible": { "type": "boolean" },
+    "hostOwned": { "type": "boolean" },
+    "authorization": { "type": "string", "enum": ["framework", "handler-owned"] },
+    "transition": {
+      "type": ["object", "null"],
+      "properties": {
+        "field": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" }
+      },
+      "required": ["field", "from", "to"],
+      "additionalProperties": true
+    }
+  },
+  "required": ["name", "label", "danger", "requiresConfirmation", "executionMode", "modalForm", "bulk", "icon", "authorized", "reason", "visible"],
+  "additionalProperties": true
+}

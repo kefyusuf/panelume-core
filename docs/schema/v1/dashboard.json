@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/dashboard.json",
+  "title": "Dashboard Schema v1",
+  "type": "object",
+  "$defs": {
+    "widget": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "description": "Built-in or custom dashboard widget type." },
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "value": {},
+        "icon": { "type": ["string", "null"] },
+        "trend": { "type": ["string", "null"] },
+        "chartType": { "type": "string" },
+        "labels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "data": {
+                "type": "array",
+                "items": {}
+              },
+              "color": { "type": "string" }
+            },
+            "required": ["label", "data"],
+            "additionalProperties": true
+          }
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": { "type": "string" },
+              "label": { "type": "string" },
+              "title": { "type": "string" },
+              "time": { "type": "string" },
+              "url": { "type": "string" }
+            },
+            "required": ["resource", "label", "title", "time", "url"],
+            "additionalProperties": true
+          }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "displayField": { "type": "string" }
+      },
+      "required": ["type", "id", "label", "width", "height"],
+      "additionalProperties": true
+    }
+  },
+  "properties": {
+    "widgets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/widget" }
+    }
+  },
+  "required": ["widgets"],
+  "additionalProperties": true
+}

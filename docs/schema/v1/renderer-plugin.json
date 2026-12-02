@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/renderer-plugin.json",
+  "title": "Renderer Plugin Manifest v1",
+  "$defs": {
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "element": { "type": "string" }
+      },
+      "required": ["type", "element"],
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "integrity": { "type": "string" }
+      },
+      "required": ["url"],
+      "additionalProperties": true
+    }
+  },
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "renderer": { "type": "string" },
+    "rendererRange": { "type": "string" },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "fieldTypes": { "type": "array", "items": { "$ref": "#/$defs/contribution" } },
+        "columnTypes": { "type": "array", "items": { "$ref": "#/$defs/contribution" } }
+      },
+      "required": ["fieldTypes", "columnTypes"],
+      "additionalProperties": true
+    },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" }, "minItems": 1 },
+    "capabilities": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["id", "name", "version", "renderer", "rendererRange", "contributes", "assets"],
+  "additionalProperties": true
+}
