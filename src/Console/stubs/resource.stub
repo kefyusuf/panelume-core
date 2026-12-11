@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Panelume\Forms\Form;
+use Panelume\Resources\Resource;
+use Panelume\Tables\Columns\TextColumn;
+use Panelume\Tables\Table;
+
+final class {{ class }} extends Resource
+{
+    protected string $model = {{ model }}::class;
+
+    protected string $slug = '{{ slug }}';
+
+    public function table(Table $table): Table
+    {
+        return $table->columns([TextColumn::make('id')->sortable()]);
+    }
+
+    public function form(Form $form): Form
+    {
+        return $form->schema([]);
+    }
+}

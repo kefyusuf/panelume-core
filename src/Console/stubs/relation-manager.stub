@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Panelume\Forms\Form;
+use Panelume\Relations\RelationManager;
+use Panelume\Tables\Columns\TextColumn;
+use Panelume\Tables\Table;
+
+final class {{ class }} extends RelationManager
+{
+    public string $relationship = '{{ relation }}';
+
+    public string $slug = '{{ slug }}';
+
+    public function table(): Table
+    {
+        return (new Table)->columns([TextColumn::make('id')]);
+    }
+
+    public function form(): Form
+    {
+        return (new Form)->schema([]);
+    }
+
+    public function label(): string
+    {
+        return '{{ label }}';
+    }
+}

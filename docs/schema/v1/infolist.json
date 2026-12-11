@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/infolist.json",
+  "title": "Infolist Schema v1",
+  "type": "object",
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "label": { "type": "string" },
+        "columnSpan": { "type": "integer" },
+        "description": { "type": "string" },
+        "badge": { "type": "boolean" },
+        "copyable": { "type": "boolean" },
+        "numeric": { "type": "boolean" },
+        "prefix": { "type": ["string", "null"] },
+        "suffix": { "type": ["string", "null"] },
+        "placeholder": { "type": ["string", "null"] },
+        "dateFormat": { "type": "string" },
+        "colors": { "type": "object" },
+        "boolean": { "type": "boolean" },
+        "iconTrue": { "type": ["string", "null"] },
+        "iconFalse": { "type": ["string", "null"] },
+        "icons": { "type": "object" },
+        "trueValue": {},
+        "falseValue": {},
+        "switch": { "type": "boolean" },
+        "defaultColor": { "type": ["string", "null"] },
+        "showLabel": { "type": "boolean" },
+        "mailto": { "type": "boolean" },
+        "displayLabel": { "type": ["string", "null"] },
+        "sanitize": { "type": "boolean" },
+        "circular": { "type": "boolean" },
+        "stacked": { "type": "boolean" },
+        "stackedRing": { "type": "integer" },
+        "imageWidth": { "type": "integer" },
+        "imageHeight": { "type": "integer" },
+        "imageSize": { "type": "integer" },
+        "defaultImageUrl": { "type": "string" },
+        "labeled": { "type": "boolean" },
+        "url": { "type": ["string", "null"] },
+        "openInNewTab": { "type": "boolean" },
+        "labelAttribute": { "type": ["string", "null"] }
+      },
+      "required": ["name", "type", "label"],
+      "additionalProperties": true
+    }
+  },
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "resource": { "type": "string" },
+    "endpoints": {
+      "type": "object",
+      "properties": {
+        "data": { "type": "string" }
+      },
+      "required": ["data"],
+      "additionalProperties": true
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "gridColumns": { "type": ["integer", "null"] }
+  },
+  "required": ["schemaVersion", "resource", "endpoints", "entries", "gridColumns"],
+  "additionalProperties": true
+}

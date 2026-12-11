@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/filter.json",
+  "title": "Filter Schema v1",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "type": { "type": "string" },
+    "label": { "type": "string" },
+    "visible": { "type": "boolean" },
+    "default": {},
+    "operator": { "type": "string" },
+    "options": { "type": "object" },
+    "multiple": { "type": "boolean" },
+    "placeholder": { "type": ["string", "null"] },
+    "searchable": { "type": "boolean" },
+    "trueLabel": { "type": ["string", "null"] },
+    "falseLabel": { "type": ["string", "null"] },
+    "triState": { "type": "boolean" }
+  },
+  "required": ["name", "type", "label", "visible", "default", "operator"],
+  "additionalProperties": true
+}

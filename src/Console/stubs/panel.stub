@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Panelume\Panel\Panel;
+
+final class {{ class }}
+{
+    public static function make(): Panel
+    {
+        return Panel::fromConfig('{{ slug }}', [
+            'prefix' => '{{ slug }}',
+            'middleware' => ['web'],
+            'resources' => [],
+            'pages' => [],
+            'branding' => ['title' => '{{ label }}'],
+            'access_policy' => 'gate',
+            'channel_guards' => ['web' => ['web']],
+        ]);
+    }
+}

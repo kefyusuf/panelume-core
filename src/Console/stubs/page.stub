@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use Panelume\Pages\Page;
+use Panelume\Pages\Header;
+use Panelume\Pages\Footer;
+
+class {{class}} extends Page
+{
+    public static function defaultView(): string
+    {
+        return '{{view}}';
+    }
+}

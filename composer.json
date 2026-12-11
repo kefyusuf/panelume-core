@@ -1,0 +1,78 @@
+{
+    "name": "panelume/panelume",
+    "description": "High-performance Laravel admin/internal-tools framework powered by Web Components",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0",
+        "illuminate/config": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/validation": "^11.0|^12.0|^13.0",
+        "illuminate/cache": "^11.0|^12.0|^13.0",
+        "symfony/yaml": "^7.0|^8.0",
+        "symfony/html-sanitizer": "^7.4|^8.0",
+        "nikic/php-parser": "^5.3"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "opis/json-schema": "^2.3",
+        "phpunit/phpunit": "^11.0",
+        "laravel/framework": "^11.0|^12.0|^13.0",
+        "spatie/laravel-translatable": "^6.11",
+        "spatie/laravel-tags": "^4.7",
+        "spatie/laravel-medialibrary": "^11.12",
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^2.0",
+        "dompdf/dompdf": "^3.1.6",
+        "larastan/larastan": "^3.9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Panelume\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Panelume\\Tags\\": "../tags/src/",
+            "Panelume\\Tests\\": "tests/",
+            "Panelume\\Translatable\\": "../translatable/src/"
+        }
+    },
+    "suggest": {
+        "barryvdh/laravel-dompdf": "PDF export support for DataExportController",
+        "phpoffice/phpword": "DOCX export support for DataExportController",
+        "phpoffice/phpspreadsheet": "XLSX export support for DataExportController",
+        "stancl/tenancy": "Multi-tenancy support via StanclTenancyAdapter",
+        "barryvdh/laravel-elfinder": "Rich file manager integration for RichEditor field",
+        "spatie/laravel-translatable": "Required to use Translatable field wrapper (panelume/translatable package)",
+        "spatie/laravel-tags": "Tag behaviour backing the TagsInput field",
+        "spatie/laravel-medialibrary": "Model media collections for the FileUpload field",
+        "spatie/laravel-permission": "Role/permission backend for the bundled permission handlers, plugin, and schema capability flags"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Panelume\\PanelumeServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "lint:fix": "pint",
+        "stan": "phpstan analyse --memory-limit=512M",
+        "test": "vendor/bin/phpunit --colors=always",
+        "test:coverage": "vendor/bin/phpunit --coverage-html build/coverage/html",
+        "check": [
+            "@lint",
+            "@stan",
+            "@test"
+        ],
+        "audit": "composer audit"
+    },
+    "prefer-stable": true
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/table.json",
+  "title": "Table Schema v1",
+  "type": "object",
+  "$defs": {
+    "column": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "description": "Built-in or contributed column renderer type." },
+        "label": { "type": "string" },
+        "sortable": { "type": "boolean" },
+        "searchable": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "badge": { "type": "boolean" },
+        "toggleable": { "type": "boolean" },
+        "hiddenByDefault": { "type": "boolean" },
+        "filterable": { "type": "boolean" },
+        "meta": {
+          "oneOf": [
+            { "type": "object" },
+            { "type": "array", "maxItems": 0 }
+          ]
+        },
+        "litMeta": {
+          "oneOf": [
+            { "type": "object" },
+            { "type": "array", "maxItems": 0 }
+          ]
+        },
+        "alignment": { "type": ["string", "null"] },
+        "width": { "type": ["integer", "null"] },
+        "editable": { "type": "boolean" },
+        "selectable": { "type": ["object", "null"] },
+        "selectOptions": { "type": ["object", "null"] },
+        "placeholder": { "type": ["string", "null"] },
+        "copyable": { "type": "boolean" },
+        "limit": { "type": ["integer", "null"] },
+        "format": { "type": ["string", "null"] },
+        "timezone": { "type": ["string", "null"] },
+        "diffForHumans": { "type": "boolean" },
+        "trueValue": {},
+        "falseValue": {},
+        "trueIcon": { "type": ["string", "null"] },
+        "falseIcon": { "type": ["string", "null"] },
+        "colors": { "type": "object" },
+        "defaultColor": { "type": ["string", "null"] },
+        "icon": { "type": ["string", "null"] },
+        "pill": { "type": "boolean" },
+        "icons": { "type": "object" },
+        "defaultIcon": { "type": ["string", "null"] },
+        "size": { "type": ["string", "null"] },
+        "switch": { "type": "boolean" },
+        "circular": { "type": "boolean" },
+        "stacked": { "type": "boolean" },
+        "imageWidth": { "type": "integer" },
+        "imageHeight": { "type": "integer" },
+        "defaultImageUrl": { "type": ["string", "null"] },
+        "relation": { "type": "string" },
+        "displayAttribute": { "type": ["string", "null"] },
+        "aggregate": { "type": ["string", "null"] },
+        "columnGroup": { "type": "string" },
+        "summaries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["count", "sum", "average", "range", "custom"]
+              },
+              "label": { "type": "string" },
+              "format": { "type": ["string", "null"] }
+            },
+            "required": ["type", "label"],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": ["name", "type", "label", "sortable", "searchable", "visible", "badge", "toggleable", "hiddenByDefault", "filterable", "meta", "litMeta", "alignment", "width"],
+      "additionalProperties": true
+    },
+    "filter": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["select", "boolean", "ternary", "trashed", "date_range"]
+        },
+        "label": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "default": {},
+        "operator": { "type": "string" },
+        "options": { "type": "object" },
+        "multiple": { "type": "boolean" },
+        "placeholder": { "type": ["string", "null"] },
+        "searchable": { "type": "boolean" },
+        "trueLabel": { "type": ["string", "null"] },
+        "falseLabel": { "type": ["string", "null"] },
+        "triState": { "type": "boolean" },
+        "allLabel": { "type": ["string", "null"] },
+        "activeLabel": { "type": ["string", "null"] },
+        "trashedLabel": { "type": ["string", "null"] },
+        "fromLabel": { "type": ["string", "null"] },
+        "toLabel": { "type": ["string", "null"] }
+      },
+      "required": ["name", "type", "label", "visible", "default", "operator"],
+      "additionalProperties": true
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "danger": { "type": "boolean" },
+        "requiresConfirmation": { "type": "boolean" },
+        "executionMode": { "type": "string", "enum": ["optimistic", "pessimistic"] },
+        "modalForm": { "type": ["string", "null"] },
+        "bulk": { "type": "boolean" },
+        "icon": { "type": ["string", "null"] },
+        "authorized": { "type": "boolean" },
+        "reason": { "type": ["string", "null"] },
+        "visible": { "type": "boolean" },
+        "hostOwned": { "type": "boolean" },
+        "authorization": { "type": "string", "enum": ["framework", "handler-owned"] },
+        "transition": {
+          "type": ["object", "null"],
+          "properties": {
+            "field": { "type": "string" },
+            "from": { "type": "string" },
+            "to": { "type": "string" }
+          },
+          "required": ["field", "from", "to"],
+          "additionalProperties": true
+        }
+      },
+      "required": ["name", "label", "danger", "requiresConfirmation", "executionMode", "modalForm", "bulk", "icon", "authorized", "reason", "visible"],
+      "additionalProperties": true
+    }
+  },
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "resource": { "type": "string" },
+    "columns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/column" }
+    },
+    "filters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/filter" }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "bulkActions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "rendererPlugins": {
+      "type": "array",
+      "items": { "$ref": "renderer-plugin.json" }
+    },
+    "nested": {
+      "type": "object",
+      "properties": {
+        "parentResource": { "type": "string" },
+        "parentRelationship": { "type": "string" },
+        "parentTitleAttribute": { "type": "string" },
+        "foreignKey": { "type": "string" }
+      },
+      "required": ["parentResource", "parentRelationship", "parentTitleAttribute", "foreignKey"],
+      "additionalProperties": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "column": { "type": "string" }
+        },
+        "required": ["name", "type", "column"],
+        "additionalProperties": true
+      }
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "defaultSort": { "type": ["string", "null"] },
+        "pagination": { "type": "string" },
+        "perPageOptions": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "stickyHeader": { "type": "boolean" },
+        "expandableRelation": { "type": ["string", "null"] },
+        "groupBy": { "type": ["string", "null"] },
+        "groupsOnly": { "type": "boolean" },
+        "emptyMessage": { "type": ["string", "null"] },
+        "emptyDescription": { "type": ["string", "null"] }
+      },
+      "required": ["defaultSort", "pagination", "perPageOptions", "stickyHeader", "expandableRelation", "groupBy", "emptyMessage", "emptyDescription"],
+      "additionalProperties": true
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "initial": { "type": "string" },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": { "type": "string" },
+                "to": { "type": "string" },
+                "action": { "type": "string" }
+              },
+              "required": ["from", "to", "action"],
+              "additionalProperties": true
+            }
+          },
+          "lockAfter": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "required": ["initial", "transitions", "lockAfter"],
+        "additionalProperties": true
+      }
+    },
+    "import": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["enabled"],
+      "additionalProperties": true
+    }
+  },
+  "required": ["schemaVersion", "resource", "columns", "filters", "actions", "relations", "query"],
+  "additionalProperties": true
+}

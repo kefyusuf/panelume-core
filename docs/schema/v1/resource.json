@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fastpanel.dev/schema/v1/resource.json",
+  "title": "Resource Schema v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": ["slug", "label"],
+      "additionalProperties": true
+    },
+    "endpoints": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "table": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": ["schema", "table", "data"],
+      "additionalProperties": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "object",
+            "properties": {
+              "table": {
+                "type": "object"
+              },
+              "form": {
+                "type": "object"
+              },
+              "actions": {
+                "type": "array",
+                "items": { "$ref": "table.json#/$defs/action" }
+              }
+            },
+            "required": ["table", "form", "actions"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["slug", "label", "schema"],
+        "additionalProperties": false
+      }
+    },
+    "userCan": {
+      "type": "object",
+      "properties": {
+        "viewAny": {
+          "type": "boolean"
+        },
+        "view": {
+          "type": "boolean"
+        },
+        "create": {
+          "type": "boolean"
+        },
+        "update": {
+          "type": "boolean"
+        },
+        "delete": {
+          "type": "boolean"
+        }
+      },
+      "required": ["viewAny", "view", "create", "update", "delete"],
+      "additionalProperties": true
+    }
+  },
+  "required": ["schemaVersion", "resource", "endpoints"],
+  "additionalProperties": true
+}
