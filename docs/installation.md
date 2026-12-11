@@ -4,35 +4,44 @@
 
 - PHP 8.3+
 - Laravel 12 or 13. See [Compatibility](compatibility.md) for existing Laravel 11 installations.
-- Node.js 20+ (for UI assets via Vite)
 - Composer 2.x
+- A database supported by Laravel migrations. For a local SQLite app, enable PDO SQLite.
 
 ## Install into an existing Laravel application
 
 ```bash
-composer require panelume/panelume
+composer require panelume/panelume:2.0.1
 php artisan panelume:install
 ```
 
-The installer publishes the bundled Panelume assets and runs the package migrations. For a fresh application, install [the Starter](https://packagist.org/packages/panelume/starter) with `composer create-project panelume/starter my-panel 2.0.0`.
+The installer publishes the bundled browser assets and configuration and runs the package migrations. For a fresh application, follow the [Starter installation guide](https://github.com/kefyusuf/panelume-starter/blob/main/docs/installation.md).
 
-## Install from a source checkout
+## Sign in as an administrator
 
-The source preview requires GitHub access to the Panelume repository.
-
-From a Panelume checkout, build the bundled UI and install Core into a disposable Laravel app:
+Use an existing user from your application's trusted provisioning. To create a user for a disposable local app, run the following command and enter a password at the prompt.
 
 ```bash
-npm ci
-npm run build
-composer create-project laravel/laravel test-results/local-panel --no-interaction
-php scripts/fresh-install-configure-composer.php test-results/local-panel/composer.json ../../packages/panelume
-composer --working-dir=test-results/local-panel require panelume/panelume:dev-master --no-interaction
-cd test-results/local-panel
-php artisan panelume:install
+php artisan panelume:make-user --name="Panel Admin" --email=admin@example.test
 ```
 
-The installer publishes the package's compiled browser assets and configuration and runs migrations. Visit `/admin/login` after starting the Laravel app.
+Core uses the host's `accessFastPanel` Gate to admit authenticated users. Define the Gate in `app/Providers/AppServiceProvider.php` using your application's administrator rule. In a disposable app with Laravel's default integer user IDs, look up the account you created.
+
+```bash
+php artisan tinker --execute="echo \App\Models\User::query()->where('email', 'admin@example.test')->value('id');"
+```
+
+Import `Illuminate\Support\Facades\Gate` and `Panelume\Panel\Panel`. Add this Gate to the provider's `boot()` method and replace `1` with the ID from your database.
+
+```php
+Gate::define('accessFastPanel', static fn ($user, Panel $panel): bool =>
+    $panel->id === 'admin' && $user->getAuthIdentifier() === 1);
+```
+
+```bash
+php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+```
+
+Open [the login page](http://127.0.0.1:8000/admin/login) and sign in. The dashboard is available at `/admin/dashboard`. Define resource policies as you add application data to the panel.
 
 ## Quick Start
 
@@ -49,7 +58,7 @@ Visit `/admin/users` in your browser.
 
 ## Vite Configuration
 
-The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, build the UI tarball with `npm run smoke:npm` in the checkout and install the generated `panelume-ui-*.tgz` into the frontend. Add the Panelume UI import to your `resources/js/app.js`:
+The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, install the verified public UI with `npm install @panelume/ui@4.0.0`. Use Node.js 20.19 or later in the 20.x line, or 22.12 or later. Add the Panelume UI import to your `resources/js/app.js`:
 
 ```js
 import '@panelume/ui';
@@ -101,7 +110,7 @@ php artisan panelume:install
 
 ### Assets not loading
 
-Build from the Panelume checkout before installing or refreshing the local Composer copy. In the Laravel app, then republish the compiled assets:
+Republish the compiled assets from the installed Composer package:
 
 ```bash
 php artisan vendor:publish --tag=fastpanel-assets --force
