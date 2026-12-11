@@ -12,7 +12,12 @@ See [Compatibility](docs/compatibility.md) for the tested matrix and optional in
 
 ## Installation
 
-See the [source installation guide](docs/installation.md) for the currently supported preview. Public package availability is tracked in [issue #51](https://github.com/kefyusuf/panelume/issues/51).
+```bash
+composer require panelume/panelume
+php artisan panelume:install
+```
+
+Read the [installation guide](docs/installation.md) for the public Starter, source preview, and panel configuration.
 
 ## Resources and headless API
 
