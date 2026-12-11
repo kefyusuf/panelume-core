@@ -7,9 +7,18 @@
 - Node.js 20+ (for UI assets via Vite)
 - Composer 2.x
 
+## Install into an existing Laravel application
+
+```bash
+composer require panelume/panelume
+php artisan panelume:install
+```
+
+The installer publishes the bundled Panelume assets and runs the package migrations. For a fresh application, install [the Starter](https://packagist.org/packages/panelume/starter) with `composer create-project panelume/starter my-panel 2.0.0`.
+
 ## Install from a source checkout
 
-Panelume's public Packagist and npm packages are currently unavailable. Follow [issue #51](https://github.com/kefyusuf/panelume/issues/51) for the public installation channel. The local preview requires GitHub access to the Panelume repository.
+The source preview requires GitHub access to the Panelume repository.
 
 From a Panelume checkout, build the bundled UI and install Core into a disposable Laravel app:
 
