@@ -6,18 +6,18 @@ Panelume Core provides Laravel resources, versioned JSON schemas, REST endpoints
 
 - PHP 8.3 or newer and Laravel 12 or 13.
 - Composer 2.
-- Node.js for building assets from a checkout. The packaged Core ships the built panel assets.
+- A database supported by Laravel migrations. The Packagist package includes built browser assets.
 
 See [Compatibility](docs/compatibility.md) for the tested matrix and optional integrations.
 
 ## Installation
 
 ```bash
-composer require panelume/panelume
+composer require panelume/panelume:2.0.1
 php artisan panelume:install
 ```
 
-Read the [installation guide](docs/installation.md) for the public Starter, source preview, and panel configuration.
+Follow the [installation guide](docs/installation.md) to grant panel access and sign in. For a new application, see [Panelume Starter](https://github.com/kefyusuf/panelume-starter).
 
 ## Resources and headless API
 
@@ -43,6 +43,10 @@ See the `docs/` directory for package guides:
 - `docs/ai.md` — AI content enhancement
 - `docs/compatibility.md` — Version compatibility
 - `docs/sse-deployment.md` — SSE deployment notes
+
+## Support
+
+Open a [public issue](https://github.com/kefyusuf/panelume-core/issues/new) for Core installation questions and bug reports. Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/kefyusuf/panelume-core/security/advisories/new).
 
 ## License
 
