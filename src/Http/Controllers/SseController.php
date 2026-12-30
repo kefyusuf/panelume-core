@@ -47,7 +47,7 @@ class SseController extends Controller
                 }
                 set_time_limit(0);
 
-                foreach ($this->pollEvents($userId, $duration) as $event) {
+                foreach ($this->pollEvents($userId, $lease, $duration) as $event) {
                     $this->frameEmitter->emit($event['type'], $event['data']);
                 }
 
@@ -75,7 +75,7 @@ class SseController extends Controller
     /**
      * @return \Generator<int, array{type: string, data: mixed}>
      */
-    private function pollEvents(int $userId, int $duration): \Generator
+    private function pollEvents(int $userId, string $lease, int $duration): \Generator
     {
         $deadline = microtime(true) + $duration;
         $lastHeartbeat = 0;
@@ -83,7 +83,7 @@ class SseController extends Controller
         $refreshInterval = max(1, (int) config('fastpanel.notifications.sse.refresh_interval', 500));
 
         while (! connection_aborted() && microtime(true) < $deadline) {
-            foreach ($this->eventBus->poll($userId) as $event) {
+            foreach ($this->eventBus->pollConnection($userId, $lease) as $event) {
                 yield $event;
             }
 

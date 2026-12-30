@@ -117,7 +117,7 @@ class ExportRequestHandler
 
     /**
      * Ownership: the requester must match the job owner when the job recorded
-     * a user. Tenant: when both sides have a tenant id, they must match.
+     * a user. Tenant: a recorded tenant requires the same requester tenant.
      * Jobs created before user_id existed (null owner) remain downloadable by
      * any authorized viewAny principal for that resource — documented legacy window.
      *
@@ -126,12 +126,12 @@ class ExportRequestHandler
     private function assertDownloadAccess(object $status, ?int $requesterId, ?string $requesterTenantId): void
     {
         $ownerId = $status->getAttribute('user_id');
-        if ($ownerId !== null && $requesterId !== null && (int) $ownerId !== $requesterId) {
+        if ($ownerId !== null && (int) $ownerId !== $requesterId) {
             throw new NotFoundHttpException('Export file not found.');
         }
 
         $jobTenant = $status->getAttribute('tenant_id');
-        if ($jobTenant !== null && $requesterTenantId !== null && (string) $jobTenant !== (string) $requesterTenantId) {
+        if ($jobTenant !== null && (string) $jobTenant !== $requesterTenantId) {
             throw new NotFoundHttpException('Export file not found.');
         }
     }

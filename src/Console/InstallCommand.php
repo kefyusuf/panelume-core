@@ -15,40 +15,53 @@ class InstallCommand extends Command
 
     public function handle(): int
     {
-        $this->call('vendor:publish', ['--tag' => 'fastpanel-config']);
-        $this->call('vendor:publish', ['--tag' => 'fastpanel-assets', '--force' => true]);
+        $status = $this->call('vendor:publish', ['--tag' => 'fastpanel-config']);
+        if ($status !== self::SUCCESS) {
+            return $status;
+        }
+
+        $status = $this->call('vendor:publish', ['--tag' => 'fastpanel-assets', '--force' => true]);
+        if ($status !== self::SUCCESS) {
+            return $status;
+        }
 
         // Fresh installs need Panelume's tables; skip inside automated test
         // environments where the host suite owns the database lifecycle.
         if (!app()->environment('testing')) {
-            $this->call('migrate', ['--force' => true]);
+            $status = $this->call('migrate', ['--force' => true]);
+            if ($status !== self::SUCCESS) {
+                return $status;
+            }
         }
 
         if (!$this->option('headless')) {
             $this->info('Panelume installed in full-stack mode.');
             $this->line('Next: generate your first resource with php artisan panelume:from-model');
         } else {
-            $this->configureHeadlessMode(config_path('fastpanel.php'));
+            if (!$this->configureHeadlessMode(config_path('fastpanel.php'))) {
+                return self::FAILURE;
+            }
+
             $this->info('Panelume installed in headless mode (API only).');
         }
 
         return self::SUCCESS;
     }
 
-    private function configureHeadlessMode(string $configPath): void
+    private function configureHeadlessMode(string $configPath): bool
     {
         if (!is_file($configPath)) {
-            $this->warn("Panelume config was not found at [{$configPath}].");
+            $this->error("Panelume config was not found at [{$configPath}].");
 
-            return;
+            return false;
         }
 
         $config = file_get_contents($configPath);
 
         if ($config === false) {
-            $this->warn("Panelume config at [{$configPath}] could not be read.");
+            $this->error("Panelume config at [{$configPath}] could not be read.");
 
-            return;
+            return false;
         }
 
         $config = str_replace(
@@ -73,6 +86,12 @@ class InstallCommand extends Command
             1
         ) ?? $config;
 
-        file_put_contents($configPath, $config);
+        if (file_put_contents($configPath, $config) === false) {
+            $this->error("Panelume config at [{$configPath}] could not be written.");
+
+            return false;
+        }
+
+        return true;
     }
 }

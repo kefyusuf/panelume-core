@@ -18,6 +18,7 @@ use Panelume\Tables\Query\ResolvedTableExportData;
 use Panelume\Tables\Query\TablePdfExporter;
 use Panelume\Tables\Query\TableQueryBuilder;
 use Panelume\Tables\Query\TableXlsxExporter;
+use Panelume\Tenancy\TenancyAdapter;
 use Panelume\Tenancy\TenantQueryScope;
 
 /**
@@ -62,9 +63,14 @@ class ResourceExportJob implements ShouldQueue
                 return;
             }
 
+            if ($resource->tenantAware() && ($this->jobTenantId === null || $this->jobTenantId === ''
+                || app(TenancyAdapter::class)->tenantId() !== $this->jobTenantId)) {
+                throw new \RuntimeException('The export worker does not have the original tenant context.');
+            }
+
             $query = (new TableQueryBuilder($resource->getTable(), resourceSlug: $resource->slug()))
                 ->prepare(
-                    $tenantScope->apply($resource, $resource->model()::query()),
+                    $tenantScope->apply($resource, $resource->model()::query(), requireTenant: true),
                     $this->parameters,
                 );
 
