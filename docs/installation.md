@@ -10,13 +10,11 @@
 ## Install into an existing Laravel application
 
 ```bash
-composer require panelume/panelume:2.0.3
+composer require panelume/panelume:2.0.11
 php artisan panelume:install
 ```
 
 The installer publishes the bundled browser assets and configuration and runs the package migrations. For a fresh application, follow the [Starter installation guide](https://github.com/kefyusuf/panelume-starter/blob/main/docs/installation.md).
-
-Synchronous exports for tenant-aware resources use the application's tenancy adapter. Configure it to resolve the active tenant from your application. In Core 2.0.3, requests without tenant context receive HTTP 403 before the export starts.
 
 ## Sign in as an administrator
 
@@ -56,11 +54,11 @@ php artisan panelume:from-model User
 The generator writes the resource class to `app/Panelume/Resources`, which is
 auto-discovered on boot — no manual registration needed.
 
-Grant the administrator `viewAny` on your `User` model through a Laravel policy, then visit `/admin/users` in your browser.
+Visit `/admin/users` in your browser.
 
 ## Vite Configuration
 
-The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, install the verified public UI with `npm install @panelume/ui@4.0.0`. Use Node.js 20.19 or later in the 20.x line, or 22.12 or later. Add the Panelume UI import to your `resources/js/app.js`:
+The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, install the release UI with `npm install @panelume/ui@4.0.11`. Use Node.js 20.19 or later in the 20.x line, or 22.12 or later. Add the Panelume UI import to your `resources/js/app.js`:
 
 ```js
 import '@panelume/ui';
@@ -137,8 +135,6 @@ For the admin panel, use the bundled login route and grant the authenticated act
 See the [deployment guide](deployment.md) for shared hosting, Docker, Forge, and Vapor setup.
 
 ## Scaffold panel classes and users
-
-The resource example uses an existing `Product` model.
 
 ```bash
 php artisan panelume:make-resource Product --model=Product

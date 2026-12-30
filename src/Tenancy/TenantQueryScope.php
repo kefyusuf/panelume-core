@@ -14,10 +14,14 @@ final class TenantQueryScope
 {
     public function __construct(private TenancyAdapter $adapter) {}
 
-    public function apply(Resource $resource, Builder $query): Builder
+    public function apply(Resource $resource, Builder $query, bool $requireTenant = false): Builder
     {
         if (! $resource->tenantAware()) {
             return $query;
+        }
+
+        if ($requireTenant && in_array($this->adapter->tenantId(), [null, ''], true)) {
+            throw new TenantIsolationException;
         }
 
         return $this->adapter->scopeQuery($query);

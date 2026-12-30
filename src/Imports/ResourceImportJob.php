@@ -72,8 +72,8 @@ class ResourceImportJob implements ShouldQueue
         if ($resource === null) {
             throw new RuntimeException("Resource [{$this->resourceSlug}] is no longer registered.");
         }
-        if ($resource->tenantAware() && $this->jobTenantId !== null
-            && app(TenancyAdapter::class)->tenantId() !== $this->jobTenantId) {
+        if ($resource->tenantAware() && ($this->jobTenantId === null || $this->jobTenantId === ''
+            || app(TenancyAdapter::class)->tenantId() !== $this->jobTenantId)) {
             throw new RuntimeException('The import worker does not have the original tenant context.');
         }
 

@@ -7,6 +7,7 @@ namespace Panelume\Notifications;
 use Illuminate\Support\Facades\App;
 use Panelume\Notifications\Buses\CacheEventBus;
 use Panelume\Notifications\Buses\RedisPubSubBus;
+use Panelume\Notifications\Contracts\ConnectionEventBus;
 use Panelume\Notifications\Contracts\ConnectionLeaseStore;
 use Panelume\Notifications\Contracts\EventBus;
 
@@ -50,6 +51,15 @@ class SseEventBus implements EventBus
     public function poll(int $userId): array
     {
         return $this->driver()->poll($userId);
+    }
+
+    public function pollConnection(int $userId, string $lease): array
+    {
+        $driver = $this->driver();
+
+        return $driver instanceof ConnectionEventBus
+            ? $driver->pollConnection($userId, $lease)
+            : $driver->poll($userId);
     }
 
     public function registerConnection(int $userId): void

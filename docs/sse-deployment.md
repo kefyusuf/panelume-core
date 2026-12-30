@@ -310,9 +310,25 @@ Enable SSE debug logging by setting log level to debug:
 
 ## Stream expiry and event delivery
 
-At the configured duration limit the server emits a named `close` frame with reason `timeout`. The mounted notification client closes that connection and opens a fresh one after the initial one-second delay. Recoverable transport failures use the existing exponential delay capped at 30 seconds. A terminal transport failure can trigger a check of the current notification access; a confirmed HTTP 401 or 403 stops retries. Unmounting the notification center cancels pending reconnects and closes the stream.
+At the configured duration limit the server emits a named `close` frame with reason `timeout`. The mounted notification client closes that connection and opens a fresh one after the initial one-second delay. Recoverable transport failures use exponential delays of 1, 2, 4, 8 and then at most 10 seconds between attempts. This shorter cap limits the remaining timer wait after a long service outage; it also increases sustained retry traffic from roughly one attempt per 30 seconds to one per 10 seconds per disconnected manager. Network establishment and access checks add their own time, so the cap is not an end-to-end recovery guarantee. A heartbeat resets the delay. A terminal transport failure can trigger a check of the current notification access; a confirmed HTTP 401 or 403 stops retries. Unmounting the notification center cancels pending reconnects and closes the stream.
 
 Notification SSE is best-effort live delivery. Notification frames carry no replay cursor. After a gap, use the persisted notification list and unread count to reconcile what the actor can currently see.
+
+Each new EventSource has a ten-second establishment timer. If it remains `CONNECTING` without an `open` or `error`, the manager closes it and starts a fresh attempt immediately: the elapsed establishment window already paced that attempt. An `open` clears the timer, so healthy open streams keep their configured server duration. Transport failure, disconnect and replacement also clear it; stale events cannot clear a newer source's timer. A server that legitimately takes more than ten seconds to return SSE headers may now be retried. Browser timer throttling and network/server work can still add time; this is not a hard end-to-end recovery guarantee.
+
+### Multiple tabs with the cache SSE driver
+
+With `notifications.sse.driver = cache`, each active connection lease receives its own copy of new events addressed to its authenticated actor. Each tab keeps its own stream; closing the first tab does not transfer ownership or interrupt the others. The configured per-user connection limit still applies (three by default). A fourth tab may receive 429.
+
+Pending copies are removed when their connection polls or releases its lease. Idle queues expire after at most one minute, capped by the remaining lease lifetime. A temporary cache-lock timeout leaves the queue untouched for the next poll. This is live fan-out, not durable delivery or replay across disconnected sessions. An offline backlog is handed to the first new connection; tabs that connect later do not replay it.
+
+Cache-backed lease release records the released UUID in one per-actor journal, independently of the actor admission mutex. Journal updates use their own short mutex to preserve concurrent releases; they do not acquire or remove another request's admission lock. Active counts exclude recorded UUIDs, and the registry is pruned on subsequent reservations. Entries are valid only for the original lease lifetime and are pruned when the journal is updated. This avoids both admission-lock starvation during cleanup and a separate database-cache row for every released UUID. A late release cannot remove a replacement lease or another actor's slot. Cache outages, journal-lock timeout or eviction remain operational limits. Reload stream workers together: older workers do not understand the journal and can conservatively count released entries until their original expiry.
+
+Use a cache store shared by the publishing process and all stream workers, with Laravel atomic-lock support. File cache was covered by PHP tests and database cache by the three-tab browser drill. Array cache is process-local and unsuitable for cross-process delivery. Redis-backed cache with the explicit `cache` SSE driver was not runtime-qualified here. The separate `redis`/auto-selected Redis pub/sub driver is unchanged; this qualification does not establish its delivery behavior or add a subscription loop to the polling endpoint.
+
+Reload long-lived publishing and stream workers together when adopting this change. Older publishing code does not populate the new lease queues, so mixed worker versions do not provide the qualified fan-out behavior.
+
+See the source repository's `docs/project/sse-multi-tab-delivery.md` for retained three-tab evidence, driver scope and the isolated reproduction procedure.
 
 ## Troubleshooting
 

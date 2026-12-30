@@ -1,12 +1,12 @@
 const Mr = {
-  "fp-ai-assistant": () => import("./ai-assistant-D3mBICn1.js"),
-  "fp-code-editor-field": () => import("./code-editor-field-C8zoWbZG.js"),
-  "fp-form-builder": () => import("./form-builder-Bbj8mO3e.js"),
-  "fp-icon-picker-field": () => import("./icon-picker-field-yLhhQd-8.js"),
-  "fp-media-picker-field": () => import("./media-picker-field-CTXOvpnz.js"),
-  "fp-repeater": () => import("./repeater-zeQVwgna.js"),
-  "fp-rich-editor": () => import("./rich-editor-BQERnY01.js"),
-  "fp-theme-editor": () => import("./theme-editor-DciiLJPZ.js")
+  "fp-ai-assistant": () => import("./ai-assistant-DFij7-o8.js"),
+  "fp-code-editor-field": () => import("./code-editor-field-DInDSSdv.js"),
+  "fp-form-builder": () => import("./form-builder-Bw6AdfI4.js"),
+  "fp-icon-picker-field": () => import("./icon-picker-field-DoQ_o92A.js"),
+  "fp-media-picker-field": () => import("./media-picker-field-vkuC0zM-.js"),
+  "fp-repeater": () => import("./repeater-Bw6D74gY.js"),
+  "fp-rich-editor": () => import("./rich-editor-CPN-QdmE.js"),
+  "fp-theme-editor": () => import("./theme-editor-BAxrqlAJ.js")
 }, Wt = /* @__PURE__ */ new Map();
 function jr(e) {
   if (customElements.get(e))
@@ -20,14 +20,14 @@ function jr(e) {
   });
   return Wt.set(e, r), r;
 }
-function gi(e) {
+function mi(e) {
   const r = Object.keys(Mr).join(","), i = (o) => {
     const a = Array.from(o.querySelectorAll(r));
     o instanceof Element && o.matches(r) && a.push(o);
     for (const l of a) {
-      const c = l.localName;
-      customElements.get(c) || jr(c).catch(() => {
-        !l.isConnected || customElements.get(c) || (l.setAttribute("role", "alert"), l.textContent = "This component could not be loaded.");
+      const d = l.localName;
+      customElements.get(d) || jr(d).catch(() => {
+        !l.isConnected || customElements.get(d) || (l.setAttribute("role", "alert"), l.textContent = "This component could not be loaded.");
       });
     }
   };
@@ -37,20 +37,20 @@ function gi(e) {
         l instanceof Element && i(l);
   }).observe(e, { childList: !0, subtree: !0 });
 }
-function Tt(e) {
+function Dt(e) {
   return typeof e == "object" && e !== null && !Array.isArray(e);
 }
 function Fe(e, t) {
   const r = e[t];
   return typeof r == "string" && r !== "" ? r : null;
 }
-function mi(e) {
-  if (!Tt(e)) return null;
+function gi(e) {
+  if (!Dt(e)) return null;
   const t = (r) => {
     if (!Array.isArray(r)) return [];
     const i = [];
     for (const s of r) {
-      if (!Tt(s)) continue;
+      if (!Dt(s)) continue;
       const o = Fe(s, "type"), a = Fe(s, "element");
       o && a && /^[a-z][a-z0-9._]*-[a-z0-9._-]+$/.test(a) && i.push({ type: o, element: a });
     }
@@ -62,7 +62,7 @@ function mi(e) {
   };
 }
 function bi(e) {
-  if (!Tt(e))
+  if (!Dt(e))
     return { ok: !1, error: "Renderer plugin manifest must be an object" };
   const t = Fe(e, "id");
   if (!t) return { ok: !1, error: "Renderer plugin manifest requires id" };
@@ -74,32 +74,32 @@ function bi(e) {
   if (!s) return { ok: !1, error: `Renderer plugin [${t}] requires renderer` };
   const o = Fe(e, "rendererRange");
   if (!o) return { ok: !1, error: `Renderer plugin [${t}] requires rendererRange` };
-  const a = mi(e.contributes);
+  const a = gi(e.contributes);
   if (!a) return { ok: !1, error: `Renderer plugin [${t}] requires contributes` };
   if (a.fieldTypes.length === 0 && a.columnTypes.length === 0)
     return { ok: !1, error: `Renderer plugin [${t}] must contribute at least one field or column type` };
   const l = e.assets;
   if (!Array.isArray(l) || l.length === 0)
     return { ok: !1, error: `Renderer plugin [${t}] requires at least one asset` };
-  const c = [];
-  for (let u = 0; u < l.length; u++) {
-    const f = l[u];
-    if (!Tt(f))
-      return { ok: !1, error: `Renderer plugin [${t}] asset [${u}] must be an object` };
-    const _ = Fe(f, "url");
-    if (!_)
-      return { ok: !1, error: `Renderer plugin [${t}] asset [${u}] is missing url` };
-    const y = { url: _ };
-    if (f.integrity !== void 0) {
-      if (typeof f.integrity != "string") return { ok: !1, error: "Invalid asset integrity metadata" };
-      y.integrity = f.integrity;
-    }
-    c.push(y);
-  }
   const d = [];
+  for (let f = 0; f < l.length; f++) {
+    const u = l[f];
+    if (!Dt(u))
+      return { ok: !1, error: `Renderer plugin [${t}] asset [${f}] must be an object` };
+    const _ = Fe(u, "url");
+    if (!_)
+      return { ok: !1, error: `Renderer plugin [${t}] asset [${f}] is missing url` };
+    const y = { url: _ };
+    if (u.integrity !== void 0) {
+      if (typeof u.integrity != "string") return { ok: !1, error: "Invalid asset integrity metadata" };
+      y.integrity = u.integrity;
+    }
+    d.push(y);
+  }
+  const h = [];
   if (Array.isArray(e.capabilities))
-    for (const u of e.capabilities)
-      typeof u == "string" && d.push(u);
+    for (const f of e.capabilities)
+      typeof f == "string" && h.push(f);
   return {
     ok: !0,
     manifest: {
@@ -109,8 +109,8 @@ function bi(e) {
       renderer: s,
       rendererRange: o,
       contributes: a,
-      assets: c,
-      capabilities: d
+      assets: d,
+      capabilities: h
     }
   };
 }
@@ -118,12 +118,12 @@ function qr() {
   return new $i({ litVersion: "3.3.3" });
 }
 function vi(e, t) {
-  const r = t.trim().split(/\s+/), i = e.split(".").map((d) => parseInt(d, 10) || 0), s = i[0] ?? 0, o = i[1] ?? 0, a = i[2] ?? 0, l = (d, u, f) => d * 1e6 + u * 1e3 + f, c = l(s, o, a);
-  for (const d of r) {
-    const u = /^(>=|<=|>|<|=)?(\d+)\.(\d+)\.(\d+)$/.exec(d);
-    if (!u) return !1;
-    const f = u[1] ?? "=", _ = l(parseInt(u[2], 10), parseInt(u[3], 10), parseInt(u[4], 10));
-    if (f === ">=" && !(c >= _) || f === "<=" && !(c <= _) || f === ">" && !(c > _) || f === "<" && !(c < _) || f === "=" && c !== _) return !1;
+  const r = t.trim().split(/\s+/), i = e.split(".").map((h) => parseInt(h, 10) || 0), s = i[0] ?? 0, o = i[1] ?? 0, a = i[2] ?? 0, l = (h, f, u) => h * 1e6 + f * 1e3 + u, d = l(s, o, a);
+  for (const h of r) {
+    const f = /^(>=|<=|>|<|=)?(\d+)\.(\d+)\.(\d+)$/.exec(h);
+    if (!f) return !1;
+    const u = f[1] ?? "=", _ = l(parseInt(f[2], 10), parseInt(f[3], 10), parseInt(f[4], 10));
+    if (u === ">=" && !(d >= _) || u === "<=" && !(d <= _) || u === ">" && !(d > _) || u === "<" && !(d < _) || u === "=" && d !== _) return !1;
   }
   return !0;
 }
@@ -176,11 +176,11 @@ class $i {
     const i = r.manifest, s = this.manifests.get(i.id);
     if (s && JSON.stringify(s) === JSON.stringify(i)) return !0;
     for (const a of ["field", "column"]) {
-      const l = a === "field" ? "fieldTypes" : "columnTypes", c = a === "field" ? this.fieldMap : this.columnMap;
-      for (const d of (s == null ? void 0 : s.contributes[l]) ?? [])
-        ((o = c.get(d.type)) == null ? void 0 : o.manifest) === s && c.delete(d.type), this.failures.delete(a + ":" + d.type);
-      for (const d of i.contributes[l])
-        c.set(d.type, { element: d.element, manifest: i }), this.failures.delete(a + ":" + d.type);
+      const l = a === "field" ? "fieldTypes" : "columnTypes", d = a === "field" ? this.fieldMap : this.columnMap;
+      for (const h of (s == null ? void 0 : s.contributes[l]) ?? [])
+        ((o = d.get(h.type)) == null ? void 0 : o.manifest) === s && d.delete(h.type), this.failures.delete(a + ":" + h.type);
+      for (const h of i.contributes[l])
+        d.set(h.type, { element: h.element, manifest: i }), this.failures.delete(a + ":" + h.type);
     }
     return s && this.loads.delete(s.id), this.manifests.set(i.id, i), !0;
   }
@@ -204,24 +204,24 @@ class $i {
   }
   async ensureLoaded(t, r, i) {
     this.registerAll(r);
-    const s = i ?? (this.fieldMap.has(t) ? "field" : "column"), a = (s === "field" ? this.fieldMap : this.columnMap).get(t), l = (f) => {
+    const s = i ?? (this.fieldMap.has(t) ? "field" : "column"), a = (s === "field" ? this.fieldMap : this.columnMap).get(t), l = (u) => {
       const _ = this.failureKey(t, s);
-      return this.failures.has(_) || console.error("[fastpanel]", f), this.failures.set(_, f), { ok: !1, reason: f };
+      return this.failures.has(_) || console.error("[fastpanel]", u), this.failures.set(_, u), { ok: !1, reason: u };
     };
     if (!a) return l("No renderer contribution registered for type [" + t + "].");
-    const { element: c, manifest: d } = a;
-    if (d.renderer === "lit" && !vi(this.options.litVersion, d.rendererRange))
-      return l("Renderer version " + this.options.litVersion + " does not satisfy " + d.rendererRange + " for [" + d.id + "].");
-    for (const f of d.capabilities ?? [])
-      if (this.options.supportedCapabilities && !this.options.supportedCapabilities.has(f))
-        return l("Unknown required capability [" + f + "] for [" + d.id + "].");
-    let u = this.loads.get(d.id);
-    u || (u = this.loadAssets(d.assets), this.loads.set(d.id, u));
+    const { element: d, manifest: h } = a;
+    if (h.renderer === "lit" && !vi(this.options.litVersion, h.rendererRange))
+      return l("Renderer version " + this.options.litVersion + " does not satisfy " + h.rendererRange + " for [" + h.id + "].");
+    for (const u of h.capabilities ?? [])
+      if (this.options.supportedCapabilities && !this.options.supportedCapabilities.has(u))
+        return l("Unknown required capability [" + u + "] for [" + h.id + "].");
+    let f = this.loads.get(h.id);
+    f || (f = this.loadAssets(h.assets), this.loads.set(h.id, f));
     try {
-      return await u, { ok: !0, element: c };
-    } catch (f) {
-      const _ = f instanceof Error ? f.message : String(f);
-      return l("Failed to load asset for [" + d.id + "]: " + _);
+      return await f, { ok: !0, element: d };
+    } catch (u) {
+      const _ = u instanceof Error ? u.message : String(u);
+      return l("Failed to load asset for [" + h.id + "]: " + _);
     }
   }
   async loadAssets(t) {
@@ -235,8 +235,8 @@ class $i {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const yt = globalThis, ur = (e) => e, It = yt.trustedTypes, fr = It ? It.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Nr = "$lit$", Ue = `lit$${Math.random().toFixed(9).slice(2)}$`, Br = "?" + Ue, wi = `<${Br}>`, Qe = document, wt = () => Qe.createComment(""), kt = (e) => e === null || typeof e != "object" && typeof e != "function", ar = Array.isArray, ki = (e) => ar(e) || typeof (e == null ? void 0 : e[Symbol.iterator]) == "function", Kt = `[ 	
-\f\r]`, vt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, gr = /-->/g, mr = />/g, He = RegExp(`>|${Kt}(?:([^\\s"'>=/]+)(${Kt}*=${Kt}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), br = /'/g, vr = /"/g, Vr = /^(?:script|style|textarea|title)$/i, Si = (e) => (t, ...r) => ({ _$litType$: e, strings: t, values: r }), n = Si(1), F = Symbol.for("lit-noChange"), g = Symbol.for("lit-nothing"), _r = /* @__PURE__ */ new WeakMap(), Ge = Qe.createTreeWalker(Qe, 129);
+\f\r]`, vt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, mr = /-->/g, gr = />/g, He = RegExp(`>|${Kt}(?:([^\\s"'>=/]+)(${Kt}*=${Kt}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), br = /'/g, vr = /"/g, Vr = /^(?:script|style|textarea|title)$/i, Si = (e) => (t, ...r) => ({ _$litType$: e, strings: t, values: r }), n = Si(1), F = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), _r = /* @__PURE__ */ new WeakMap(), Ge = Qe.createTreeWalker(Qe, 129);
 function Hr(e, t) {
   if (!ar(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return fr !== void 0 ? fr.createHTML(t) : t;
@@ -245,11 +245,11 @@ const Ci = (e, t) => {
   const r = e.length - 1, i = [];
   let s, o = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", a = vt;
   for (let l = 0; l < r; l++) {
-    const c = e[l];
-    let d, u, f = -1, _ = 0;
-    for (; _ < c.length && (a.lastIndex = _, u = a.exec(c), u !== null); ) _ = a.lastIndex, a === vt ? u[1] === "!--" ? a = gr : u[1] !== void 0 ? a = mr : u[2] !== void 0 ? (Vr.test(u[2]) && (s = RegExp("</" + u[2], "g")), a = He) : u[3] !== void 0 && (a = He) : a === He ? u[0] === ">" ? (a = s ?? vt, f = -1) : u[1] === void 0 ? f = -2 : (f = a.lastIndex - u[2].length, d = u[1], a = u[3] === void 0 ? He : u[3] === '"' ? vr : br) : a === vr || a === br ? a = He : a === gr || a === mr ? a = vt : (a = He, s = void 0);
+    const d = e[l];
+    let h, f, u = -1, _ = 0;
+    for (; _ < d.length && (a.lastIndex = _, f = a.exec(d), f !== null); ) _ = a.lastIndex, a === vt ? f[1] === "!--" ? a = mr : f[1] !== void 0 ? a = gr : f[2] !== void 0 ? (Vr.test(f[2]) && (s = RegExp("</" + f[2], "g")), a = He) : f[3] !== void 0 && (a = He) : a === He ? f[0] === ">" ? (a = s ?? vt, u = -1) : f[1] === void 0 ? u = -2 : (u = a.lastIndex - f[2].length, h = f[1], a = f[3] === void 0 ? He : f[3] === '"' ? vr : br) : a === vr || a === br ? a = He : a === mr || a === gr ? a = vt : (a = He, s = void 0);
     const y = a === He && e[l + 1].startsWith("/>") ? " " : "";
-    o += a === vt ? c + wi : f >= 0 ? (i.push(d), c.slice(0, f) + Nr + c.slice(f) + Ue + y) : c + Ue + (f === -2 ? l : y);
+    o += a === vt ? d + wi : u >= 0 ? (i.push(h), d.slice(0, u) + Nr + d.slice(u) + Ue + y) : d + Ue + (u === -2 ? l : y);
   }
   return [Hr(e, o + (e[r] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
@@ -258,29 +258,29 @@ let tr = class Wr {
     let s;
     this.parts = [];
     let o = 0, a = 0;
-    const l = t.length - 1, c = this.parts, [d, u] = Ci(t, r);
-    if (this.el = Wr.createElement(d, i), Ge.currentNode = this.el.content, r === 2 || r === 3) {
-      const f = this.el.content.firstChild;
-      f.replaceWith(...f.childNodes);
+    const l = t.length - 1, d = this.parts, [h, f] = Ci(t, r);
+    if (this.el = Wr.createElement(h, i), Ge.currentNode = this.el.content, r === 2 || r === 3) {
+      const u = this.el.content.firstChild;
+      u.replaceWith(...u.childNodes);
     }
-    for (; (s = Ge.nextNode()) !== null && c.length < l; ) {
+    for (; (s = Ge.nextNode()) !== null && d.length < l; ) {
       if (s.nodeType === 1) {
-        if (s.hasAttributes()) for (const f of s.getAttributeNames()) if (f.endsWith(Nr)) {
-          const _ = u[a++], y = s.getAttribute(f).split(Ue), S = /([.?@])?(.*)/.exec(_);
-          c.push({ type: 1, index: o, name: S[2], strings: y, ctor: S[1] === "." ? Ai : S[1] === "?" ? zi : S[1] === "@" ? Pi : jt }), s.removeAttribute(f);
-        } else f.startsWith(Ue) && (c.push({ type: 6, index: o }), s.removeAttribute(f));
+        if (s.hasAttributes()) for (const u of s.getAttributeNames()) if (u.endsWith(Nr)) {
+          const _ = f[a++], y = s.getAttribute(u).split(Ue), S = /([.?@])?(.*)/.exec(_);
+          d.push({ type: 1, index: o, name: S[2], strings: y, ctor: S[1] === "." ? Ai : S[1] === "?" ? zi : S[1] === "@" ? Pi : jt }), s.removeAttribute(u);
+        } else u.startsWith(Ue) && (d.push({ type: 6, index: o }), s.removeAttribute(u));
         if (Vr.test(s.tagName)) {
-          const f = s.textContent.split(Ue), _ = f.length - 1;
+          const u = s.textContent.split(Ue), _ = u.length - 1;
           if (_ > 0) {
             s.textContent = It ? It.emptyScript : "";
-            for (let y = 0; y < _; y++) s.append(f[y], wt()), Ge.nextNode(), c.push({ type: 2, index: ++o });
-            s.append(f[_], wt());
+            for (let y = 0; y < _; y++) s.append(u[y], wt()), Ge.nextNode(), d.push({ type: 2, index: ++o });
+            s.append(u[_], wt());
           }
         }
-      } else if (s.nodeType === 8) if (s.data === Br) c.push({ type: 2, index: o });
+      } else if (s.nodeType === 8) if (s.data === Br) d.push({ type: 2, index: o });
       else {
-        let f = -1;
-        for (; (f = s.data.indexOf(Ue, f + 1)) !== -1; ) c.push({ type: 7, index: o }), f += Ue.length - 1;
+        let u = -1;
+        for (; (u = s.data.indexOf(Ue, u + 1)) !== -1; ) d.push({ type: 7, index: o }), u += Ue.length - 1;
       }
       o++;
     }
@@ -310,13 +310,13 @@ class Ei {
   u(t) {
     const { el: { content: r }, parts: i } = this._$AD, s = ((t == null ? void 0 : t.creationScope) ?? Qe).importNode(r, !0);
     Ge.currentNode = s;
-    let o = Ge.nextNode(), a = 0, l = 0, c = i[0];
-    for (; c !== void 0; ) {
-      if (a === c.index) {
-        let d;
-        c.type === 2 ? d = new ft(o, o.nextSibling, this, t) : c.type === 1 ? d = new c.ctor(o, c.name, c.strings, this, t) : c.type === 6 && (d = new Ri(o, this, t)), this._$AV.push(d), c = i[++l];
+    let o = Ge.nextNode(), a = 0, l = 0, d = i[0];
+    for (; d !== void 0; ) {
+      if (a === d.index) {
+        let h;
+        d.type === 2 ? h = new ft(o, o.nextSibling, this, t) : d.type === 1 ? h = new d.ctor(o, d.name, d.strings, this, t) : d.type === 6 && (h = new Ri(o, this, t)), this._$AV.push(h), d = i[++l];
       }
-      a !== (c == null ? void 0 : c.index) && (o = Ge.nextNode(), a++);
+      a !== (d == null ? void 0 : d.index) && (o = Ge.nextNode(), a++);
     }
     return Ge.currentNode = Qe, s;
   }
@@ -331,7 +331,7 @@ class ft {
     return ((t = this._$AM) == null ? void 0 : t._$AU) ?? this._$Cv;
   }
   constructor(t, r, i, s) {
-    this.type = 2, this._$AH = g, this._$AN = void 0, this._$AA = t, this._$AB = r, this._$AM = i, this.options = s, this._$Cv = (s == null ? void 0 : s.isConnected) ?? !0;
+    this.type = 2, this._$AH = m, this._$AN = void 0, this._$AA = t, this._$AB = r, this._$AM = i, this.options = s, this._$Cv = (s == null ? void 0 : s.isConnected) ?? !0;
   }
   get parentNode() {
     let t = this._$AA.parentNode;
@@ -345,7 +345,7 @@ class ft {
     return this._$AB;
   }
   _$AI(t, r = this) {
-    t = lt(this, t, r), kt(t) ? t === g || t == null || t === "" ? (this._$AH !== g && this._$AR(), this._$AH = g) : t !== this._$AH && t !== F && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : ki(t) ? this.k(t) : this._(t);
+    t = lt(this, t, r), kt(t) ? t === m || t == null || t === "" ? (this._$AH !== m && this._$AR(), this._$AH = m) : t !== this._$AH && t !== F && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : ki(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -354,7 +354,7 @@ class ft {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== g && kt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Qe.createTextNode(t)), this._$AH = t;
+    this._$AH !== m && kt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Qe.createTextNode(t)), this._$AH = t;
   }
   $(t) {
     var o;
@@ -396,7 +396,7 @@ class jt {
     return this._$AM._$AU;
   }
   constructor(t, r, i, s, o) {
-    this.type = 1, this._$AH = g, this._$AN = void 0, this.element = t, this.name = r, this._$AM = s, this.options = o, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = g;
+    this.type = 1, this._$AH = m, this._$AN = void 0, this.element = t, this.name = r, this._$AM = s, this.options = o, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = m;
   }
   _$AI(t, r = this, i, s) {
     const o = this.strings;
@@ -404,13 +404,13 @@ class jt {
     if (o === void 0) t = lt(this, t, r, 0), a = !kt(t) || t !== this._$AH && t !== F, a && (this._$AH = t);
     else {
       const l = t;
-      let c, d;
-      for (t = o[0], c = 0; c < o.length - 1; c++) d = lt(this, l[i + c], r, c), d === F && (d = this._$AH[c]), a || (a = !kt(d) || d !== this._$AH[c]), d === g ? t = g : t !== g && (t += (d ?? "") + o[c + 1]), this._$AH[c] = d;
+      let d, h;
+      for (t = o[0], d = 0; d < o.length - 1; d++) h = lt(this, l[i + d], r, d), h === F && (h = this._$AH[d]), a || (a = !kt(h) || h !== this._$AH[d]), h === m ? t = m : t !== m && (t += (h ?? "") + o[d + 1]), this._$AH[d] = h;
     }
     a && !s && this.j(t);
   }
   j(t) {
-    t === g ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+    t === m ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
 class Ai extends jt {
@@ -418,7 +418,7 @@ class Ai extends jt {
     super(...arguments), this.type = 3;
   }
   j(t) {
-    this.element[this.name] = t === g ? void 0 : t;
+    this.element[this.name] = t === m ? void 0 : t;
   }
 }
 class zi extends jt {
@@ -426,7 +426,7 @@ class zi extends jt {
     super(...arguments), this.type = 4;
   }
   j(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== g);
+    this.element.toggleAttribute(this.name, !!t && t !== m);
   }
 }
 class Pi extends jt {
@@ -434,8 +434,8 @@ class Pi extends jt {
     super(t, r, i, s, o), this.type = 5;
   }
   _$AI(t, r = this) {
-    if ((t = lt(this, t, r, 0) ?? g) === F) return;
-    const i = this._$AH, s = t === g && i !== g || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, o = t !== g && (i === g || s);
+    if ((t = lt(this, t, r, 0) ?? m) === F) return;
+    const i = this._$AH, s = t === m && i !== m || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, o = t !== m && (i === m || s);
     s && this.element.removeEventListener(this.name, this, i), o && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
@@ -456,7 +456,7 @@ class Ri {
 }
 const Oi = { I: ft }, Gt = yt.litHtmlPolyfillSupport;
 Gt == null || Gt(tr, ft), (yt.litHtmlVersions ?? (yt.litHtmlVersions = [])).push("3.3.3");
-const Di = (e, t, r) => {
+const Ti = (e, t, r) => {
   const i = (r == null ? void 0 : r.renderBefore) ?? t;
   let s = i._$litPart$;
   if (s === void 0) {
@@ -471,7 +471,7 @@ const Di = (e, t, r) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const de = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4 }, Xe = (e) => (...t) => ({ _$litDirective$: e, values: t });
-let gt = class {
+let mt = class {
   constructor(t) {
   }
   get _$AU() {
@@ -492,7 +492,7 @@ let gt = class {
  * Copyright 2018 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Kr = "important", Ti = " !" + Kr, P = Xe(class extends gt {
+const Kr = "important", Di = " !" + Kr, P = Xe(class extends mt {
   constructor(e) {
     var t;
     if (super(e), e.type !== de.ATTRIBUTE || e.name !== "style" || ((t = e.strings) == null ? void 0 : t.length) > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
@@ -511,7 +511,7 @@ const Kr = "important", Ti = " !" + Kr, P = Xe(class extends gt {
       const s = t[i];
       if (s != null) {
         this.ft.add(i);
-        const o = typeof s == "string" && s.endsWith(Ti);
+        const o = typeof s == "string" && s.endsWith(Di);
         i.includes("-") || o ? r.setProperty(i, o ? s.slice(0, -11) : s, o ? Kr : "") : r[i] = s;
       }
     }
@@ -523,7 +523,7 @@ const Kr = "important", Ti = " !" + Kr, P = Xe(class extends gt {
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Dt = globalThis, nr = Dt.ShadowRoot && (Dt.ShadyCSS === void 0 || Dt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, lr = Symbol(), yr = /* @__PURE__ */ new WeakMap();
+const Tt = globalThis, nr = Tt.ShadowRoot && (Tt.ShadyCSS === void 0 || Tt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, lr = Symbol(), yr = /* @__PURE__ */ new WeakMap();
 let Gr = class {
   constructor(t, r, i) {
     if (this._$cssResult$ = !0, i !== lr) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -552,7 +552,7 @@ const Ii = (e) => new Gr(typeof e == "string" ? e : e + "", void 0, lr), w = (e,
 }, Fi = (e, t) => {
   if (nr) e.adoptedStyleSheets = t.map((r) => r instanceof CSSStyleSheet ? r : r.styleSheet);
   else for (const r of t) {
-    const i = document.createElement("style"), s = Dt.litNonce;
+    const i = document.createElement("style"), s = Tt.litNonce;
     s !== void 0 && i.setAttribute("nonce", s), i.textContent = r.cssText, e.appendChild(i);
   }
 }, xr = nr ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
@@ -712,10 +712,10 @@ class ot extends HTMLElement {
     var o, a;
     const i = this.constructor, s = i._$Eh.get(t);
     if (s !== void 0 && this._$Em !== s) {
-      const l = i.getPropertyOptions(s), c = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((o = l.converter) == null ? void 0 : o.fromAttribute) !== void 0 ? l.converter : Ft;
+      const l = i.getPropertyOptions(s), d = typeof l.converter == "function" ? { fromAttribute: l.converter } : ((o = l.converter) == null ? void 0 : o.fromAttribute) !== void 0 ? l.converter : Ft;
       this._$Em = s;
-      const d = c.fromAttribute(r, l.type);
-      this[s] = d ?? ((a = this._$Ej) == null ? void 0 : a.get(s)) ?? d, this._$Em = null;
+      const h = d.fromAttribute(r, l.type);
+      this[s] = h ?? ((a = this._$Ej) == null ? void 0 : a.get(s)) ?? h, this._$Em = null;
     }
   }
   requestUpdate(t, r, i, s = !1, o) {
@@ -753,8 +753,8 @@ class ot extends HTMLElement {
       }
       const s = this.constructor.elementProperties;
       if (s.size > 0) for (const [o, a] of s) {
-        const { wrapped: l } = a, c = this[o];
-        l !== !0 || this._$AL.has(o) || c === void 0 || this.C(o, void 0, a, c);
+        const { wrapped: l } = a, d = this[o];
+        l !== !0 || this._$AL.has(o) || d === void 0 || this.C(o, void 0, a, d);
       }
     }
     let t = !1;
@@ -816,7 +816,7 @@ let x = class extends ot {
   }
   update(t) {
     const r = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Di(r, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Ti(r, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     var t;
@@ -856,8 +856,8 @@ const Vi = { attribute: !0, type: String, converter: Ft, reflect: !1, hasChanged
   if (o === void 0 && globalThis.litPropertyMetadata.set(s, o = /* @__PURE__ */ new Map()), i === "setter" && ((e = Object.create(e)).wrapped = !0), o.set(r.name, e), i === "accessor") {
     const { name: a } = r;
     return { set(l) {
-      const c = t.get.call(this);
-      t.set.call(this, l), this.requestUpdate(a, c, e, !0, l);
+      const d = t.get.call(this);
+      t.set.call(this, l), this.requestUpdate(a, d, e, !0, l);
     }, init(l) {
       return l !== void 0 && this.C(a, void 0, e, l), l;
     } };
@@ -865,13 +865,13 @@ const Vi = { attribute: !0, type: String, converter: Ft, reflect: !1, hasChanged
   if (i === "setter") {
     const { name: a } = r;
     return function(l) {
-      const c = this[a];
-      t.call(this, l), this.requestUpdate(a, c, e, !0, l);
+      const d = this[a];
+      t.call(this, l), this.requestUpdate(a, d, e, !0, l);
     };
   }
   throw Error("Unsupported decorator location: " + i);
 };
-function h(e) {
+function p(e) {
   return (t, r) => typeof r == "object" ? Hi(e, t, r) : ((i, s, o) => {
     const a = s.hasOwnProperty(o);
     return s.constructor.createProperty(o, i), a ? Object.getOwnPropertyDescriptor(s, o) : void 0;
@@ -882,8 +882,8 @@ function h(e) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function p(e) {
-  return h({ ...e, state: !0, attribute: !1 });
+function c(e) {
+  return p({ ...e, state: !0, attribute: !1 });
 }
 /**
  * @license
@@ -904,16 +904,16 @@ function Jr(e, t) {
     };
     {
       const { get: a, set: l } = typeof i == "object" ? r : s ?? (() => {
-        const c = Symbol();
+        const d = Symbol();
         return { get() {
-          return this[c];
-        }, set(d) {
-          this[c] = d;
+          return this[d];
+        }, set(h) {
+          this[d] = h;
         } };
       })();
       return Wi(r, i, { get() {
-        let c = a.call(this);
-        return c === void 0 && (c = o(this), (c !== null || this.hasUpdated) && l.call(this, c)), c;
+        let d = a.call(this);
+        return d === void 0 && (d = o(this), (d !== null || this.hasUpdated) && l.call(this, d)), d;
       } });
     }
   };
@@ -956,14 +956,14 @@ function Xr(e) {
 function Ut(e = "/admin") {
   return Ki() ?? Gi() ?? Ji() ?? Xr(e);
 }
-function D(e, t = "/admin") {
+function T(e, t = "/admin") {
   if (/^(https?:)?\/\//.test(e))
     return e;
   const r = e.startsWith("/") ? e : `/${e}`, i = Ut(t);
   return i !== "/" && (r === i || r.startsWith(`${i}/`)) ? r : r.startsWith("/api/") || r.startsWith("/schema/") || r.startsWith("/panel/") ? i === "/" ? r : `${i}${r}` : r;
 }
 function Qi(e = "/admin") {
-  return D("/panel/config", e);
+  return T("/panel/config", e);
 }
 const Xi = /* @__PURE__ */ new Set([
   "FP_AUTHENTICATION_REQUIRED",
@@ -1001,10 +1001,10 @@ class ne {
     return new ne(t.prefix || "/admin");
   }
   async fetchJson(t, r, i = 15e3) {
-    var c, d, u;
-    const s = new AbortController(), o = setTimeout(() => s.abort(), i), a = this.buildUrl(t), l = ((c = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : c.getAttribute("content")) ?? "";
+    var d, h, f;
+    const s = new AbortController(), o = setTimeout(() => s.abort(), i), a = this.buildUrl(t), l = ((d = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : d.getAttribute("content")) ?? "";
     try {
-      const f = await fetch(a, {
+      const u = await fetch(a, {
         ...r,
         signal: s.signal,
         credentials: "include",
@@ -1016,20 +1016,20 @@ class ne {
           ...r == null ? void 0 : r.headers
         }
       });
-      if (!f.ok) {
-        const y = await f.json().catch(() => {
-        }), S = rr(y) ? y : {}, v = ((u = (d = f.headers) == null ? void 0 : d.get) == null ? void 0 : u.call(d, "content-type")) ?? "";
-        return Zi(v) ? { error: this.classifyProblem(f.status, f.statusText, S) } : {
+      if (!u.ok) {
+        const y = await u.json().catch(() => {
+        }), S = rr(y) ? y : {}, v = ((f = (h = u.headers) == null ? void 0 : h.get) == null ? void 0 : f.call(h, "content-type")) ?? "";
+        return Zi(v) ? { error: this.classifyProblem(u.status, u.statusText, S) } : {
           error: this.classifyError(
-            f.status,
-            We(S.message) ?? f.statusText,
+            u.status,
+            We(S.message) ?? u.statusText,
             kr(S.errors)
           )
         };
       }
-      return { data: await f.json() };
-    } catch (f) {
-      return f instanceof DOMException && f.name === "AbortError" ? { error: { status: 0, message: "Request timed out.", retryable: !0 } } : { error: { status: 0, message: "Network error. Check your connection.", retryable: !0 } };
+      return { data: await u.json() };
+    } catch (u) {
+      return u instanceof DOMException && u.name === "AbortError" ? { error: { status: 0, message: "Request timed out.", retryable: !0 } } : { error: { status: 0, message: "Network error. Check your connection.", retryable: !0 } };
     } finally {
       clearTimeout(o);
     }
@@ -1054,26 +1054,26 @@ class ne {
     return { status: t, message: r, retryable: s, errors: i };
   }
   classifyProblem(t, r, i) {
-    const s = We(i.type), o = We(i.title), a = We(i.detail), l = We(i.instance), c = Yi(i.code), d = We(i.request_id), u = kr(i.errors), f = rr(i.current) ? i.current : void 0;
+    const s = We(i.type), o = We(i.title), a = We(i.detail), l = We(i.instance), d = Yi(i.code), h = We(i.request_id), f = kr(i.errors), u = rr(i.current) ? i.current : void 0;
     return {
       status: t,
       ...s === void 0 ? {} : { type: s },
       ...o === void 0 ? {} : { title: o },
       ...a === void 0 ? {} : { detail: a },
       ...l === void 0 ? {} : { instance: l },
-      ...c === void 0 ? {} : { code: c },
-      ...d === void 0 ? {} : { request_id: d },
+      ...d === void 0 ? {} : { code: d },
+      ...h === void 0 ? {} : { request_id: h },
       message: We(i.message) ?? a ?? r,
-      retryable: c === void 0 && (t >= 500 || t === 429),
-      ...u === void 0 ? {} : { errors: u },
-      ...f === void 0 ? {} : { current: f }
+      retryable: d === void 0 && (t >= 500 || t === 429),
+      ...f === void 0 ? {} : { errors: f },
+      ...u === void 0 ? {} : { current: u }
     };
   }
   buildUrl(t) {
     if (/^(https?:)?\/\//.test(t))
       return t;
     const r = t.startsWith("/") ? t : `/${t}`;
-    return this.baseUrl !== null ? r === this.baseUrl || r.startsWith(`${this.baseUrl}/`) ? r : r.startsWith("/api/") || r.startsWith("/schema/") || r.startsWith("/panel/") ? `${this.baseUrl}${r}` : r : D(r);
+    return this.baseUrl !== null ? r === this.baseUrl || r.startsWith(`${this.baseUrl}/`) ? r : r.startsWith("/api/") || r.startsWith("/schema/") || r.startsWith("/panel/") ? `${this.baseUrl}${r}` : r : T(r);
   }
 }
 class cr {
@@ -1322,9 +1322,9 @@ function os(e) {
 }
 function $(e, t) {
   const r = ce[St] ?? {}, i = t == null ? void 0 : t.count, s = typeof i == "number" && Number.isFinite(i), o = s ? r[e + "." + Cr(St, i)] : void 0, a = s ? Sr[e + "." + Cr(zt, i)] : void 0, l = o ?? r[e] ?? a ?? Sr[e] ?? e;
-  return t ? l.replaceAll(/\{([\w-]+)\}|:([\w-]+)/g, (c, d, u) => {
-    const f = d ?? u;
-    return Object.hasOwn(t, f) ? String(t[f]) : c;
+  return t ? l.replaceAll(/\{([\w-]+)\}|:([\w-]+)/g, (d, h, f) => {
+    const u = h ?? f;
+    return Object.hasOwn(t, u) ? String(t[u]) : d;
   }) : l;
 }
 function Zr(e) {
@@ -1341,7 +1341,7 @@ function as() {
 async function ir(e) {
   if (!ce[e])
     try {
-      const t = await fetch(D(`/api/translations/${e}`));
+      const t = await fetch(T(`/api/translations/${e}`));
       if (!t.ok)
         throw new Error(`HTTP ${t.status}`);
       const r = await t.json();
@@ -1523,7 +1523,7 @@ let Q = class extends x {
                         <div class="chart-series-label">${o.label}</div>
                         ${r === "line" ? this._renderLineDataset(o, i, o.color || s[a % s.length]) : n`
                         <div class="chart-bars">
-                            ${o.data.map((l, c) => n`
+                            ${o.data.map((l, d) => n`
                                 <div class="chart-category">
                                     <span class="chart-value">${l}</span>
                                     <div class="chart-bar" part="chart-bar" style=${P({ "--fp-chart-bar-height": (i > 0 ? l / i * 40 : 0) + "px", "--fp-chart-series-color": o.color || s[a % s.length] })}></div>
@@ -1555,7 +1555,7 @@ let Q = class extends x {
     const r = e.datasets[0], i = r.data.map((v) => Math.max(0, Number(v) || 0)), s = i.reduce((v, I) => v + I, 0), a = [...r.colors ?? (r.color ? [r.color] : []), ...Er], l = e.labels ?? i.map((v, I) => `#${I + 1}`);
     if (s <= 0)
       return n`<div class="empty-widget">No data</div>`;
-    const c = 120, d = c / 2, u = c / 2, f = c / 2 - 2, _ = t ? f * 0.55 : 0;
+    const d = 120, h = d / 2, f = d / 2, u = d / 2 - 2, _ = t ? u * 0.55 : 0;
     let y = -Math.PI / 2;
     const S = [];
     for (let v = 0; v < i.length; v++) {
@@ -1563,17 +1563,17 @@ let Q = class extends x {
       if (I <= 0) continue;
       const R = I / s * Math.PI * 2, E = y, W = y + R;
       y = W;
-      const A = d + f * Math.cos(E), ge = u + f * Math.sin(E), me = d + f * Math.cos(W), Ie = u + f * Math.sin(W), Ce = R > Math.PI ? 1 : 0;
+      const A = h + u * Math.cos(E), me = f + u * Math.sin(E), ge = h + u * Math.cos(W), Ie = f + u * Math.sin(W), Ce = R > Math.PI ? 1 : 0;
       let Ee;
       if (t) {
-        const Pt = d + _ * Math.cos(E), Rt = u + _ * Math.sin(E), te = d + _ * Math.cos(W), st = u + _ * Math.sin(W);
-        Ee = `M ${A} ${ge} A ${f} ${f} 0 ${Ce} 1 ${me} ${Ie} L ${te} ${st} A ${_} ${_} 0 ${Ce} 0 ${Pt} ${Rt} Z`;
-      } else R >= Math.PI * 2 - 1e-3 ? Ee = `M ${d - f} ${u} A ${f} ${f} 0 1 1 ${d + f} ${u} A ${f} ${f} 0 1 1 ${d - f} ${u} Z` : Ee = `M ${d} ${u} L ${A} ${ge} A ${f} ${f} 0 ${Ce} 1 ${me} ${Ie} Z`;
+        const Pt = h + _ * Math.cos(E), Rt = f + _ * Math.sin(E), te = h + _ * Math.cos(W), st = f + _ * Math.sin(W);
+        Ee = `M ${A} ${me} A ${u} ${u} 0 ${Ce} 1 ${ge} ${Ie} L ${te} ${st} A ${_} ${_} 0 ${Ce} 0 ${Pt} ${Rt} Z`;
+      } else R >= Math.PI * 2 - 1e-3 ? Ee = `M ${h - u} ${f} A ${u} ${u} 0 1 1 ${h + u} ${f} A ${u} ${u} 0 1 1 ${h - u} ${f} Z` : Ee = `M ${h} ${f} L ${A} ${me} A ${u} ${u} 0 ${Ce} 1 ${ge} ${Ie} Z`;
       S.push({ d: Ee, color: a[v % a.length], label: l[v] ?? `#${v + 1}`, value: I });
     }
     return n`
             <div class="pie-chart" data-fp-chart=${t ? "doughnut" : "pie"}>
-                <svg width=${c} height=${c} viewBox="0 0 ${c} ${c}" role="img" aria-label=${e.label}>
+                <svg width=${d} height=${d} viewBox="0 0 ${d} ${d}" role="img" aria-label=${e.label}>
                     ${S.map((v) => n`<path d=${v.d} fill=${v.color} stroke="var(--fp-card-bg, #fff)" stroke-width="1" />`)}
                 </svg>
                 <div part="chart-legend" class="pie-legend" data-fp-pie-legend>
@@ -1608,15 +1608,15 @@ let Q = class extends x {
         `, "table");
   }
   _renderLineDataset(e, t, r) {
-    const o = Math.max(e.data.length, 1), a = e.data.map((l, c) => {
-      const d = o === 1 ? 120 : c / (o - 1) * 240, u = t > 0 ? 60 - l / t * 56 - 2 : 58;
-      return `${d},${u}`;
+    const o = Math.max(e.data.length, 1), a = e.data.map((l, d) => {
+      const h = o === 1 ? 120 : d / (o - 1) * 240, f = t > 0 ? 60 - l / t * 56 - 2 : 58;
+      return `${h},${f}`;
     }).join(" ");
     return n`<svg data-fp-line-chart width="100%" height=${60} viewBox="0 0 ${240} ${60}" preserveAspectRatio="none" role="img" aria-label=${e.label}>
             <polyline fill="none" stroke=${r} stroke-width="2" points=${a} />
-            ${e.data.map((l, c) => {
-      const d = o === 1 ? 120 : c / (o - 1) * 240, u = t > 0 ? 60 - l / t * 56 - 2 : 58;
-      return n`<circle cx=${d} cy=${u} r="2.5" fill=${r} />`;
+            ${e.data.map((l, d) => {
+      const h = o === 1 ? 120 : d / (o - 1) * 240, f = t > 0 ? 60 - l / t * 56 - 2 : 58;
+      return n`<circle cx=${h} cy=${f} r="2.5" fill=${r} />`;
     })}
         </svg>`;
   }
@@ -2143,10 +2143,10 @@ Q.styles = w`
         .pie-swatch { background: var(--fp-chart-series-color); }
     `;
 he([
-  h({ type: String, attribute: "dashboard-url" })
+  p({ type: String, attribute: "dashboard-url" })
 ], Q.prototype, "dashboardUrl", 2);
 he([
-  h({
+  p({
     attribute: "initial-widgets",
     converter: {
       fromAttribute: (e) => {
@@ -2161,28 +2161,28 @@ he([
   })
 ], Q.prototype, "initialWidgets", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_state", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_error", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_widgets", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_editMode", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_filtersSchema", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_filterValues", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_dirtyFilters", 2);
 he([
-  p()
+  c()
 ], Q.prototype, "_applyingFilters", 2);
 Q = he([
   k("fp-dashboard")
@@ -2355,11 +2355,11 @@ let be = class extends x {
             class="entry-link" part="link">${i}</a>` : n`<span>${i}</span>`;
   }
   _renderBooleanValue(e, t) {
-    var c;
+    var d;
     const r = t === !0 || t === 1 || t === "1" || t === "true", i = e.trueIcon || "✓", s = e.falseIcon || "✗";
     if (e.switch) {
-      const d = ((c = e.colors) == null ? void 0 : c.on) || "var(--fp-primary-color,#3b82f6)";
-      return n`<span class="entry-switch" part="switch" ?data-on=${r} style=${P({ "--fp-entry-color": d })}>
+      const h = ((d = e.colors) == null ? void 0 : d.on) || "var(--fp-primary-color,#3b82f6)";
+      return n`<span class="entry-switch" part="switch" ?data-on=${r} style=${P({ "--fp-entry-color": h })}>
                 <span class="entry-switch-knob"></span>
             </span>`;
     }
@@ -2596,25 +2596,25 @@ be.styles = w`
         .html-entry { line-height: 1.6; font-size: 0.875rem; }
     `;
 qe([
-  h({ type: String, attribute: "schema-url" })
+  p({ type: String, attribute: "schema-url" })
 ], be.prototype, "schemaUrl", 2);
 qe([
-  h({ type: String, attribute: "data-url" })
+  p({ type: String, attribute: "data-url" })
 ], be.prototype, "dataUrl", 2);
 qe([
-  h({ type: Number })
+  p({ type: Number })
 ], be.prototype, "columns", 2);
 qe([
-  p()
+  c()
 ], be.prototype, "_state", 2);
 qe([
-  p()
+  c()
 ], be.prototype, "_error", 2);
 qe([
-  p()
+  c()
 ], be.prototype, "_schema", 2);
 qe([
-  p()
+  c()
 ], be.prototype, "_data", 2);
 be = qe([
   k("fp-infolist")
@@ -2631,21 +2631,21 @@ const { I: hs } = Oi, Ar = (e) => e, us = (e) => e === null || typeof e != "obje
     const a = i.insertBefore(zr(), s), l = i.insertBefore(zr(), s);
     r = new hs(a, l, e, e.options);
   } else {
-    const a = r._$AB.nextSibling, l = r._$AM, c = l !== e;
-    if (c) {
-      let d;
-      (o = r._$AQ) == null || o.call(r, e), r._$AM = e, r._$AP !== void 0 && (d = e._$AU) !== l._$AU && r._$AP(d);
+    const a = r._$AB.nextSibling, l = r._$AM, d = l !== e;
+    if (d) {
+      let h;
+      (o = r._$AQ) == null || o.call(r, e), r._$AM = e, r._$AP !== void 0 && (h = e._$AU) !== l._$AU && r._$AP(h);
     }
-    if (a !== s || c) {
-      let d = r._$AA;
-      for (; d !== a; ) {
-        const u = Ar(d).nextSibling;
-        Ar(i).insertBefore(d, s), d = u;
+    if (a !== s || d) {
+      let h = r._$AA;
+      for (; h !== a; ) {
+        const f = Ar(h).nextSibling;
+        Ar(i).insertBefore(h, s), h = f;
       }
     }
   }
   return r;
-}, Ke = (e, t, r = e) => (e._$AI(t, r), e), fs = {}, ri = (e, t = fs) => e._$AH = t, gs = (e) => e._$AH, Xt = (e) => {
+}, Ke = (e, t, r = e) => (e._$AI(t, r), e), fs = {}, ri = (e, t = fs) => e._$AH = t, ms = (e) => e._$AH, Xt = (e) => {
   e._$AR(), e._$AA.remove();
 };
 /**
@@ -2673,7 +2673,7 @@ const $t = (e, t) => {
     r.add(e), vs(t);
   }
 };
-function ms(e) {
+function gs(e) {
   this._$AN !== void 0 ? (Lt(this), this._$AM = e, ii(this)) : this._$AM = e;
 }
 function bs(e, t = !1, r = 0) {
@@ -2683,9 +2683,9 @@ function bs(e, t = !1, r = 0) {
   else $t(this, e);
 }
 const vs = (e) => {
-  e.type == de.CHILD && (e._$AP ?? (e._$AP = bs), e._$AQ ?? (e._$AQ = ms));
+  e.type == de.CHILD && (e._$AP ?? (e._$AP = bs), e._$AQ ?? (e._$AQ = gs));
 };
-class si extends gt {
+class si extends mt {
   constructor() {
     super(...arguments), this._$AN = void 0;
   }
@@ -2723,10 +2723,10 @@ class ys extends si {
     const [r, i, s, o, a] = t, l = JSON.stringify([r, i, s]);
     if (l === this.key) return this.state ? a(this.state) : F;
     this.key = l, this.state = { options: o, pending: !0 };
-    const c = ++this.generation;
-    return _s.post(r, { field: i, values: s }).then((d) => {
-      var u, f;
-      c === this.generation && (this.state = (u = d.data) != null && u.options ? { options: d.data.options } : { options: o, retry: () => this.reload() }, this.setValue((f = this.args) == null ? void 0 : f[4](this.state)));
+    const d = ++this.generation;
+    return _s.post(r, { field: i, values: s }).then((h) => {
+      var f, u;
+      d === this.generation && (this.state = (f = h.data) != null && f.options ? { options: h.data.options } : { options: o, retry: () => this.reload() }, this.setValue((u = this.args) == null ? void 0 : u[4](this.state)));
     }), a(this.state);
   }
   reload() {
@@ -2862,14 +2862,14 @@ let Ss = class extends si {
     const o = this._$CK, a = this._$CX;
     this.isConnected || this.disconnected();
     for (let l = 0; l < r.length && !(l > this._$Cwt); l++) {
-      const c = r[l];
-      if (!Pr(c)) return this._$Cwt = l, c;
-      l < s && c === i[l] || (this._$Cwt = Rr, s = 0, Promise.resolve(c).then(async (d) => {
+      const d = r[l];
+      if (!Pr(d)) return this._$Cwt = l, d;
+      l < s && d === i[l] || (this._$Cwt = Rr, s = 0, Promise.resolve(d).then(async (h) => {
         for (; a.get(); ) await a.get();
-        const u = o.deref();
-        if (u !== void 0) {
-          const f = u._$Cbt.indexOf(c);
-          f > -1 && f < u._$Cwt && (u._$Cwt = f, u.setValue(d));
+        const f = o.deref();
+        if (f !== void 0) {
+          const u = f._$Cbt.indexOf(d);
+          u > -1 && u < f._$Cwt && (f._$Cwt = u, f.setValue(h));
         }
       }));
     }
@@ -2894,14 +2894,14 @@ const ni = Symbol.for(""), Cs = (e) => {
   const i = r.length;
   let s, o;
   const a = [], l = [];
-  let c, d = 0, u = !1;
-  for (; d < i; ) {
-    for (c = t[d]; d < i && (o = r[d], (s = Cs(o)) !== void 0); ) c += s + t[++d], u = !0;
-    d !== i && l.push(o), a.push(c), d++;
+  let d, h = 0, f = !1;
+  for (; h < i; ) {
+    for (d = t[h]; h < i && (o = r[h], (s = Cs(o)) !== void 0); ) d += s + t[++h], f = !0;
+    h !== i && l.push(o), a.push(d), h++;
   }
-  if (d === i && a.push(t[i]), u) {
-    const f = a.join("$$lit$$");
-    (t = Or.get(f)) === void 0 && (a.raw = a, Or.set(f, t = a)), r = l;
+  if (h === i && a.push(t[i]), f) {
+    const u = a.join("$$lit$$");
+    (t = Or.get(u)) === void 0 && (a.raw = a, Or.set(u, t = a)), r = l;
   }
   return e(t, ...r);
 }, di = Es(n);
@@ -2910,12 +2910,12 @@ const ni = Symbol.for(""), Cs = (e) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-let or = class extends gt {
+let or = class extends mt {
   constructor(t) {
-    if (super(t), this.it = g, t.type !== de.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
+    if (super(t), this.it = m, t.type !== de.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
   }
   render(t) {
-    if (t === g || t == null) return this._t = void 0, this.it = t;
+    if (t === m || t == null) return this._t = void 0, this.it = t;
     if (t === F) return t;
     if (typeof t != "string") throw Error(this.constructor.directiveName + "() called with a non-string value");
     if (t === this.it) return this._t;
@@ -2931,7 +2931,7 @@ const As = Xe(or);
  * Copyright 2018 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const q = Xe(class extends gt {
+const q = Xe(class extends mt {
   constructor(e) {
     var t;
     if (super(e), e.type !== de.ATTRIBUTE || e.name !== "class" || ((t = e.strings) == null ? void 0 : t.length) > 2) throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.");
@@ -2960,7 +2960,7 @@ const q = Xe(class extends gt {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Mt = Xe(class extends gt {
+const Mt = Xe(class extends mt {
   constructor(e) {
     if (super(e), e.type !== de.PROPERTY && e.type !== de.ATTRIBUTE && e.type !== de.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
     if (!ti(e)) throw Error("`live` bindings can only contain a single expression");
@@ -2969,7 +2969,7 @@ const Mt = Xe(class extends gt {
     return e;
   }
   update(e, [t]) {
-    if (t === F || t === g) return t;
+    if (t === F || t === m) return t;
     const r = e.element, i = e.name;
     if (e.type === de.PROPERTY) {
       if (t === r[i]) return F;
@@ -2984,7 +2984,7 @@ const Mt = Xe(class extends gt {
  * Copyright 2018 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const C = (e) => e ?? g;
+const C = (e) => e ?? m;
 var zs = Object.defineProperty, Ps = Object.getOwnPropertyDescriptor, Ne = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? Ps(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
@@ -3035,7 +3035,7 @@ let ve = class extends x {
   render() {
     return n`
             <div class="container">
-                ${this.value.length === 0 ? n`<span class="empty">Nothing selected</span>` : g}
+                ${this.value.length === 0 ? n`<span class="empty">Nothing selected</span>` : m}
                 ${this.value.map((e) => n`
                     <span class="chip">
                         ${this._labelFor(e)}
@@ -3049,10 +3049,10 @@ let ve = class extends x {
   }
   _renderPicker() {
     var e;
-    if (this.disabled) return n`${g}`;
+    if (this.disabled) return n`${m}`;
     if (this._options.length > 0) {
       const t = this._options.filter((r) => !this.value.some((i) => String(i) === String(r.id)));
-      return t.length === 0 ? n`${g}` : n`
+      return t.length === 0 ? n`${m}` : n`
                 <select class="picker" @change=${(r) => {
         const i = r.target, s = i.value;
         i.value = "", this._add(s);
@@ -3088,31 +3088,31 @@ ve.styles = w`
         .empty { font-size: 0.75rem; color: var(--fp-muted-color, #94a3b8); }
     `;
 Ne([
-  h({ type: String })
+  p({ type: String })
 ], ve.prototype, "name", 2);
 Ne([
-  h({ type: Object })
+  p({ type: Object })
 ], ve.prototype, "field", 2);
 Ne([
-  h({ type: Array })
+  p({ type: Array })
 ], ve.prototype, "value", 2);
 Ne([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ve.prototype, "disabled", 2);
 Ne([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ve.prototype, "required", 2);
 Ne([
-  p()
+  c()
 ], ve.prototype, "_options", 2);
 Ne([
-  p()
+  c()
 ], ve.prototype, "_loadFailed", 2);
 ve = Ne([
   k("fp-belongs-to-many-select-field")
 ], ve);
-var Os = Object.defineProperty, Ds = Object.getOwnPropertyDescriptor, qt = (e, t, r, i) => {
-  for (var s = i > 1 ? void 0 : i ? Ds(t, r) : t, o = e.length - 1, a; o >= 0; o--)
+var Os = Object.defineProperty, Ts = Object.getOwnPropertyDescriptor, qt = (e, t, r, i) => {
+  for (var s = i > 1 ? void 0 : i ? Ts(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && Os(t, r, s), s;
 };
@@ -3142,13 +3142,13 @@ dt.styles = w`
         strong { display: block; margin-bottom: 4px; }
     `;
 qt([
-  h({ type: String })
+  p({ type: String })
 ], dt.prototype, "pluginId", 2);
 qt([
-  h({ type: String })
+  p({ type: String })
 ], dt.prototype, "reason", 2);
 qt([
-  h({ type: String })
+  p({ type: String })
 ], dt.prototype, "fieldType", 2);
 dt = qt([
   k("fp-plugin-diagnostic")
@@ -3167,7 +3167,7 @@ const ci = w`
     }
     textarea[part~="input"] { resize: vertical; }
     [part~="currency-input"] { padding-inline-start: 28px; }
-`, Ts = /* @__PURE__ */ new Map([
+`, Ds = /* @__PURE__ */ new Map([
   ["builder", "fp-form-builder"],
   ["code", "fp-code-editor-field"],
   ["icon", "fp-icon-picker-field"],
@@ -3200,16 +3200,16 @@ const ci = w`
 ]), Fs = /* @__PURE__ */ new Set(["hidden", "placeholder", "view"]);
 function pi(e) {
   var I;
-  const t = $s(e.field, e.values), r = e.errors[t.name], i = !!(r != null && r.length), s = e.values[t.name] ?? "", o = "fp-field-" + encodeURIComponent(t.name), a = o + "-label", l = o + "-hint", c = o + "-error", d = [t.hint ? l : "", i ? c : ""].filter(Boolean).join(" "), u = e.rendererPlugins, f = u == null ? void 0 : u.fieldElement(t.type), _ = !!f || Is.has(t.type), y = n`<span class=${q({ required: t.required ?? !1 })}>${t.label}</span>`, S = Fs.has(t.type) ? g : _ ? n`<span class="field-label" part="label" id=${a}>${y}</span>` : n`<label part="label" for=${o}>${y}</label>`;
+  const t = $s(e.field, e.values), r = e.errors[t.name], i = !!(r != null && r.length), s = e.values[t.name] ?? "", o = "fp-field-" + encodeURIComponent(t.name), a = o + "-label", l = o + "-hint", d = o + "-error", h = [t.hint ? l : "", i ? d : ""].filter(Boolean).join(" "), f = e.rendererPlugins, u = f == null ? void 0 : f.fieldElement(t.type), _ = !!u || Is.has(t.type), y = n`<span class=${q({ required: t.required ?? !1 })}>${t.label}</span>`, S = Fs.has(t.type) ? m : _ ? n`<span class="field-label" part="label" id=${a}>${y}</span>` : n`<label part="label" for=${o}>${y}</label>`;
   let v;
-  if (u && f) {
+  if (f && u) {
     const R = (A) => n`<fp-plugin-diagnostic
             .pluginId=${t.type}
             .fieldType=${t.type}
             .reason=${A}></fp-plugin-diagnostic>`, E = () => {
-      if (!customElements.get(f))
-        return R("The asset did not register " + f + ".");
-      const A = li(f);
+      if (!customElements.get(u))
+        return R("The asset did not register " + u + ".");
+      const A = li(u);
       return di`<${A}
                 name=${t.name}
                 .value=${s}
@@ -3219,33 +3219,33 @@ function pi(e) {
                 ?required=${t.required ?? !1}
                 @input=${e.onInput}
                 @value-change=${e.onCustomInput}></${A}>`;
-    }, W = u.failureFor(t.type, "field");
+    }, W = f.failureFor(t.type, "field");
     v = W ? R(W) : sr(
-      u.ensureLoaded(t.type, void 0, "field").then((A) => A.ok ? E() : R(A.reason)),
+      f.ensureLoaded(t.type, void 0, "field").then((A) => A.ok ? E() : R(A.reason)),
       R("Loading renderer contribution…")
     );
   } else {
     switch (t.type) {
       case "select":
       case "belongs_to_select": {
-        const E = ({ options: A, pending: ge, retry: me }) => {
+        const E = ({ options: A, pending: me, retry: ge }) => {
           var Ie;
           return n`
                     <select part="input select" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)}
-                        aria-describedby=${C(d || void 0)}
+                        aria-describedby=${C(h || void 0)}
                         name=${t.name}
                         class=${q({ error: i })}
-                        ?disabled=${!!(t.disabled || e.readonly || ge || me)}
+                        ?disabled=${!!(t.disabled || e.readonly || me || ge)}
                         ?required=${t.required ?? !1}
                         ?data-dependent-options=${!!(e.dependentOptionsUrl && ((Ie = t.dependsOn) != null && Ie.length))}
-                        ?data-options-unavailable=${!!(!t.disabled && !e.readonly && (ge || me))}
-                        aria-busy=${C(ge ? "true" : void 0)}
+                        ?data-options-unavailable=${!!(!t.disabled && !e.readonly && (me || ge))}
+                        aria-busy=${C(me ? "true" : void 0)}
                         @input=${e.onInput}>
                         <option value="" .selected=${Mt(!Object.hasOwn(A, String(s)))}>Select...</option>
                         ${Object.entries(A).map(([Ce, Ee]) => n`<option value=${Ce} .selected=${Mt(String(s) === Ce)}>${Ee}</option>`)}
                     </select>
-                    ${ge ? n`<span part="hint" role="status">${$("form.options_loading")}</span>` : g}
-                    ${me ? n`<div><span part="error" role="alert">${$("form.options_failed")}</span> <button class="option-retry" type="button" @click=${me}>${$("data.retry")}</button></div>` : g}
+                    ${me ? n`<span part="hint" role="status">${$("form.options_loading")}</span>` : m}
+                    ${ge ? n`<div><span part="error" role="alert">${$("form.options_failed")}</span> <button class="option-retry" type="button" @click=${ge}>${$("data.retry")}</button></div>` : m}
                 `;
         }, W = t.options ?? {};
         v = e.dependentOptionsUrl && ((I = t.dependsOn) != null && I.length) ? xs(e.dependentOptionsUrl, t.name, Object.fromEntries(
@@ -3255,7 +3255,7 @@ function pi(e) {
       }
       case "number":
         v = n`
-                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="number" name=${t.name} .value=${s}
+                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="number" name=${t.name} .value=${s}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                         ?readonly=${t.readonly ?? !1}
@@ -3267,7 +3267,7 @@ function pi(e) {
         break;
       case "date":
         v = n`
-                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="date" name=${t.name} .value=${s}
+                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="date" name=${t.name} .value=${s}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                         ?readonly=${t.readonly ?? !1}
@@ -3278,7 +3278,7 @@ function pi(e) {
         break;
       case "textarea":
         v = n`
-                    <textarea part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} name=${t.name} rows=${t.rows ?? 4}
+                    <textarea part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} name=${t.name} rows=${t.rows ?? 4}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                         ?readonly=${t.readonly ?? !1}
@@ -3288,8 +3288,8 @@ function pi(e) {
                 `;
         break;
       case "file":
-        v = n`<fp-file-upload upload-url=${t.uploadUrl ?? D("/api/upload")}
-                    delete-url=${t.deleteUrl ?? D("/api/media/")}
+        v = n`<fp-file-upload upload-url=${t.uploadUrl ?? T("/api/upload")}
+                    delete-url=${t.deleteUrl ?? T("/api/media/")}
                     ?multiple=${t.multiple ?? !1} accepted=${t.accepted ?? ""}
                     max-size-kb=${t.maxSizeKb ?? 0}
                     resource=${t.resource ?? ""} model-id=${t.modelId ?? 0}
@@ -3305,7 +3305,7 @@ function pi(e) {
       case "password": {
         v = n`
                     <div class="password-wrapper">
-                        <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="password" name=${t.name} .value=${s}
+                        <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="password" name=${t.name} .value=${s}
                             class=${q({ error: i })}
                             ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                             ?readonly=${t.readonly ?? !1}
@@ -3318,7 +3318,7 @@ function pi(e) {
                                 data-target=${o} title="Toggle password visibility">
                                 &#128065;
                             </button>
-                        ` : g}
+                        ` : m}
                     </div>
                 `;
         break;
@@ -3332,7 +3332,7 @@ function pi(e) {
         break;
       case "time":
         v = n`
-                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="time" name=${t.name} .value=${s}
+                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="time" name=${t.name} .value=${s}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                         ?readonly=${t.readonly ?? !1}
@@ -3344,7 +3344,7 @@ function pi(e) {
       case "slug":
         v = n`
                     <div class="slug-wrapper">
-                        <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="text" name=${t.name} .value=${s}
+                        <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="text" name=${t.name} .value=${s}
                             class=${q({ error: i })}
                             ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                             ?readonly=${t.readonly ?? !1}
@@ -3358,7 +3358,7 @@ function pi(e) {
                                 title="Generate slug from ${t.source}">
                                 Auto
                             </button>
-                        ` : g}
+                        ` : m}
                     </div>
                 `;
         break;
@@ -3367,7 +3367,7 @@ function pi(e) {
         v = n`
                     <div class="currency-wrapper">
                         <span class="currency-prefix">${E}</span>
-                        <input part="input currency-input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type="number" name=${t.name} .value=${s}
+                        <input part="input currency-input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type="number" name=${t.name} .value=${s}
                             class=${q({ error: i })}
                             ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                             ?readonly=${t.readonly ?? !1}
@@ -3381,7 +3381,7 @@ function pi(e) {
       }
       case "datetime":
         v = n`
-                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type=${t.withTime !== !1 ? "datetime-local" : "date"}
+                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type=${t.withTime !== !1 ? "datetime-local" : "date"}
                         name=${t.name} .value=${s}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
@@ -3642,8 +3642,8 @@ function pi(e) {
                     <fp-multi-file-upload-field
                         name=${t.name}
                         .value=${e.values[t.name] ?? []}
-                        .uploadUrl=${t.uploadUrl ?? D("/api/upload")}
-                        .deleteUrl=${t.deleteUrl ?? D("/api/media/")}
+                        .uploadUrl=${t.uploadUrl ?? T("/api/upload")}
+                        .deleteUrl=${t.deleteUrl ?? T("/api/media/")}
                         .accepted=${t.accepted ?? ""}
                         .maxSizeKb=${t.maxSizeKb ?? 0}
                         ?sortable=${t.sortable ?? !1}
@@ -3696,9 +3696,9 @@ function pi(e) {
                         .value=${e.values[t.name] ?? []}
                         .collection=${t.collection ?? t.mediaCollection ?? ""}
                         .conversionThumb=${t.conversionThumb ?? ""}
-                        .uploadUrl=${t.uploadUrl ?? D("/api/upload")}
-                        .deleteUrl=${t.deleteUrl ?? D("/api/media/")}
-                        .libraryUrl=${t.libraryUrl ?? D("/api/media")}
+                        .uploadUrl=${t.uploadUrl ?? T("/api/upload")}
+                        .deleteUrl=${t.deleteUrl ?? T("/api/media/")}
+                        .libraryUrl=${t.libraryUrl ?? T("/api/media")}
                         ?multiple=${t.multiple ?? !0}
                         ?enableConversions=${t.enableConversions ?? !0}
                         ?disabled=${!!(t.disabled || t.readonly || e.readonly)}
@@ -3711,7 +3711,7 @@ function pi(e) {
         break;
       default:
         v = n`
-                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(d || void 0)} type=${t.email ? "email" : "text"} name=${t.name} .value=${s}
+                    <input part="input" ?data-conditional-required=${!!t.requiredIf} id=${o} aria-invalid=${C(i ? "true" : void 0)} aria-describedby=${C(h || void 0)} type=${t.email ? "email" : "text"} name=${t.name} .value=${s}
                         class=${q({ error: i })}
                         ?required=${t.required ?? !1} ?disabled=${!!(t.disabled || e.readonly)}
                         ?readonly=${t.readonly ?? !1}
@@ -3720,7 +3720,7 @@ function pi(e) {
                         @input=${e.onInput}/>
                 `;
     }
-    const R = Ts.get(t.type);
+    const R = Ds.get(t.type);
     if (R && !customElements.get(R)) {
       const E = v;
       v = sr(
@@ -3733,12 +3733,12 @@ function pi(e) {
         <div class="field" part="field"
             role=${C(_ ? "group" : void 0)}
             aria-labelledby=${C(_ ? a : void 0)}
-            aria-describedby=${C(_ && d ? d : void 0)}
+            aria-describedby=${C(_ && h ? h : void 0)}
             aria-invalid=${C(_ && i ? "true" : void 0)}>
             ${S}
             ${v}
-            ${t.hint ? n`<div class="hint" part="hint" id=${l}>${t.hint}</div>` : g}
-            ${i ? n`<div class="error-text" part="error" id=${c}>${r[0]}</div>` : g}
+            ${t.hint ? n`<div class="hint" part="hint" id=${l}>${t.hint}</div>` : m}
+            ${i ? n`<div class="error-text" part="error" id=${d}>${r[0]}</div>` : m}
         </div>
     `;
 }
@@ -3750,10 +3750,10 @@ function Us(e, t) {
   s && (s.type = s.type === "password" ? "text" : "password");
 }
 function Ls(e, t) {
-  var c;
+  var d;
   const r = t.currentTarget, i = r.getAttribute("data-source"), s = r.getAttribute("data-target");
   if (!i || !s) return;
-  const a = String(e.values[i] ?? "").toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, ""), l = (c = e.shadowRoot) == null ? void 0 : c.querySelector(`[name="${s}"]`);
+  const a = String(e.values[i] ?? "").toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, ""), l = (d = e.shadowRoot) == null ? void 0 : d.querySelector(`[name="${s}"]`);
   l && (l.value = a, e.onInput(new Event("input", { bubbles: !0 })));
 }
 function Ms(e) {
@@ -3806,7 +3806,7 @@ class js {
   }
 }
 const O = new js();
-var qs = Object.defineProperty, Ns = Object.getOwnPropertyDescriptor, Te = (e, t, r, i) => {
+var qs = Object.defineProperty, Ns = Object.getOwnPropertyDescriptor, De = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? Ns(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && qs(t, r, s), s;
@@ -3881,7 +3881,7 @@ let pe = class extends x {
                 </div>
                 <p class="copy-status" role="status" aria-live="polite">${this.copyStatus}</p>
             </div>
-        ` : g;
+        ` : m;
   }
   renderContent(e) {
     const t = this.copy;
@@ -3900,10 +3900,10 @@ let pe = class extends x {
                             ${this.isOpeningSignIn ? "Opening sign in…" : "Go to sign in"}
                         </button>
                     </div>
-                ` : g}
+                ` : m}
             ${this.error.code === "FP_AUTHENTICATION_REQUIRED" && this.signInAvailable ? n`
                     <p data-navigation-feedback role="status" aria-live="polite">${this.navigationFeedback}</p>
-                ` : g}
+                ` : m}
             ${this.renderSupportReference()}
         `;
   }
@@ -3916,7 +3916,7 @@ let pe = class extends x {
                     <h2 id=${e} data-access-heading>${t.heading}</h2>
                     <p>${t.body}</p>
                 </section>
-                ${this.error.request_id ? n`<div class="inline-support">${this.renderSupportReference()}</div>` : g}
+                ${this.error.request_id ? n`<div class="inline-support">${this.renderSupportReference()}</div>` : m}
             `;
     }
     return n`
@@ -4098,58 +4098,58 @@ pe.styles = w`
             }
         }
     `;
-Te([
-  h({ attribute: !1 })
+De([
+  p({ attribute: !1 })
 ], pe.prototype, "error", 2);
-Te([
-  h({ reflect: !0 })
+De([
+  p({ reflect: !0 })
 ], pe.prototype, "variant", 2);
-Te([
-  h({ type: Boolean, attribute: "sign-in-available" })
+De([
+  p({ type: Boolean, attribute: "sign-in-available" })
 ], pe.prototype, "signInAvailable", 2);
-Te([
-  h({ attribute: !1 })
+De([
+  p({ attribute: !1 })
 ], pe.prototype, "focusTarget", 2);
-Te([
-  h({ attribute: !1 })
+De([
+  p({ attribute: !1 })
 ], pe.prototype, "navigationHandler", 2);
-Te([
-  p()
+De([
+  c()
 ], pe.prototype, "copyStatus", 2);
-Te([
-  p()
+De([
+  c()
 ], pe.prototype, "navigationFeedback", 2);
-Te([
-  p()
+De([
+  c()
 ], pe.prototype, "isOpeningSignIn", 2);
-pe = Te([
+pe = De([
   k("fp-access-state")
 ], pe);
-async function Dr(e, t, r, i, s, o = "create") {
-  var f;
+async function Tr(e, t, r, i, s, o = "create") {
+  var u;
   const a = new FormData();
   a.append("file", r), Object.keys(i).length > 0 && a.append("mapping", JSON.stringify(i)), a.append("options", JSON.stringify({ delimiter: s, mode: o }));
-  const l = t === "preview" ? "import/preview" : "import", c = ((f = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : f.getAttribute("content")) ?? "", d = await fetch(`/admin/api/${e}/${l}`, {
+  const l = t === "preview" ? "import/preview" : "import", d = ((u = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : u.getAttribute("content")) ?? "", h = await fetch(`/admin/api/${e}/${l}`, {
     method: "POST",
     headers: {
-      "X-CSRF-TOKEN": c,
+      "X-CSRF-TOKEN": d,
       "X-Requested-With": "XMLHttpRequest",
       Accept: "application/json"
     },
     body: a,
     credentials: "include"
-  }), u = await d.json().catch(() => null);
-  if (!d.ok) {
-    const _ = u == null ? void 0 : u.errors;
+  }), f = await h.json().catch(() => null);
+  if (!h.ok) {
+    const _ = f == null ? void 0 : f.errors;
     throw new Error(
-      _ ? Object.values(_).flat().join(", ") : `Import request failed (${d.status}).`
+      _ ? Object.values(_).flat().join(", ") : `Import request failed (${h.status}).`
     );
   }
-  return u ?? {};
+  return f ?? {};
 }
 class hi {
-  constructor(t = D("/api/sse/notifications"), r) {
-    this.canReconnect = r, this.eventSource = null, this.reconnectAttempts = 0, this.maxReconnectDelay = 3e4, this.listeners = /* @__PURE__ */ new Map(), this.fallbackInterval = null, this.destroyed = !1, this.reconnectTimer = null, this.url = t;
+  constructor(t = T("/api/sse/notifications"), r) {
+    this.canReconnect = r, this.eventSource = null, this.reconnectAttempts = 0, this.maxReconnectDelay = 1e4, this.listeners = /* @__PURE__ */ new Map(), this.fallbackInterval = null, this.destroyed = !1, this.reconnectTimer = null, this.connectionTimer = null, this.url = t;
   }
   connect() {
     this.eventSource && this.eventSource.readyState !== EventSource.CLOSED || (this.destroyed = !1, this.clearReconnectTimer(), this.reconnectAttempts = 0, this.initEventSource());
@@ -4167,7 +4167,11 @@ class hi {
   initEventSource() {
     this.closeEventSource();
     const t = new EventSource(this.url);
-    this.eventSource = t, t.addEventListener("notification.new", (r) => {
+    this.eventSource = t, this.connectionTimer = setTimeout(() => {
+      this.destroyed || this.eventSource !== t || (this.connectionTimer = null, t.readyState === EventSource.CONNECTING && (this.reconnectAttempts++, this.initEventSource()));
+    }, 1e4), t.addEventListener("open", () => {
+      this.eventSource === t && this.clearConnectionTimer();
+    }), t.addEventListener("notification.new", (r) => {
       this.dispatch("notification.new", JSON.parse(r.data));
     }), t.addEventListener("job.progress", (r) => {
       this.dispatch("job.progress", JSON.parse(r.data));
@@ -4241,8 +4245,12 @@ class hi {
     this.fallbackInterval !== null && (clearInterval(this.fallbackInterval), this.fallbackInterval = null);
   }
   closeEventSource() {
+    this.clearConnectionTimer();
     const t = this.eventSource;
     this.eventSource = null, t == null || t.close();
+  }
+  clearConnectionTimer() {
+    this.connectionTimer !== null && (clearTimeout(this.connectionTimer), this.connectionTimer = null);
   }
 }
 class Hs {
@@ -4292,7 +4300,7 @@ function Yt(e) {
 }
 function Gs(e) {
   const t = (i) => Array.from(i.children).flatMap((s) => s instanceof HTMLSlotElement ? s.assignedElements({ flatten: !0 }).flatMap(r) : r(s)), r = (i) => !(i instanceof HTMLElement) || !i.getClientRects().length || getComputedStyle(i).visibility === "hidden" || i.inert ? [] : [...i.tabIndex >= 0 && !i.matches(":disabled") ? [i] : [], ...t(i.shadowRoot ?? i)];
-  return e == null ? void 0 : e.assignedElements({ flatten: !0 }).flatMap(r).at(-1);
+  return t(e);
 }
 let ct = class extends x {
   constructor() {
@@ -4327,10 +4335,16 @@ let ct = class extends x {
     this._opener = null, t != null && t.isConnected && Yt(this.ownerDocument) === this.ownerDocument.body && t.focus();
   }
   _onKeydown(e) {
-    var a, l, c;
+    var l;
     if (e.key !== "Tab" || e.defaultPrevented) return;
-    const t = (a = this.shadowRoot) == null ? void 0 : a.querySelector(".close-btn"), r = ((l = this.shadowRoot) == null ? void 0 : l.querySelector('slot[name="actions"]')) ?? null, i = Gs(r) ?? ((c = this.shadowRoot) == null ? void 0 : c.querySelector(".btn-secondary")), s = Yt(this.ownerDocument), o = e.shiftKey && s === t ? i : !e.shiftKey && s === i ? t : null;
-    o && (e.preventDefault(), o.focus());
+    const t = (l = this.shadowRoot) == null ? void 0 : l.querySelector("dialog");
+    if (!t || !this.open) return;
+    const r = Gs(t);
+    if (!r.length) return;
+    const i = Yt(this.ownerDocument), s = r.findIndex((d) => d === i);
+    if (!(e.shiftKey ? s === 0 : s === r.length - 1)) return;
+    const a = e.shiftKey ? r.length - 1 : 0;
+    e.preventDefault(), r[a].focus();
   }
   _onCancel(e) {
     e.preventDefault(), this.close();
@@ -4429,13 +4443,13 @@ ct.styles = w`
         }
     `;
 Nt([
-  h({ type: Boolean, reflect: !0 })
+  p({ type: Boolean, reflect: !0 })
 ], ct.prototype, "open", 2);
 Nt([
-  h({ type: String })
+  p({ type: String })
 ], ct.prototype, "heading", 2);
 Nt([
-  h({ type: String, reflect: !0 })
+  p({ type: String, reflect: !0 })
 ], ct.prototype, "placement", 2);
 ct = Nt([
   k("fp-modal")
@@ -4468,7 +4482,7 @@ let U = class extends x {
     if (t) {
       this._error = "";
       try {
-        const r = await Dr(this.resourceSlug, "preview", t, this._mapping, this._delimiter, this._mode);
+        const r = await Tr(this.resourceSlug, "preview", t, this._mapping, this._delimiter, this._mode);
         this._preview = r, this._mapping = { ...r.mapping ?? {} }, this._step = e;
       } catch (r) {
         this._error = (r == null ? void 0 : r.message) ?? "Preview failed.";
@@ -4480,7 +4494,7 @@ let U = class extends x {
     if (e) {
       this._error = "", this._submitting = !0;
       try {
-        const t = await Dr(this.resourceSlug, "start", e, this._mapping, this._delimiter, this._mode);
+        const t = await Tr(this.resourceSlug, "start", e, this._mapping, this._delimiter, this._mode);
         this._job = { id: String(t.jobId), status: "pending", progress: 0 }, this._step = "running", this.watcher.watch(String(t.jobId), {
           onUpdate: () => {
             this._job = this.watcher.currentJob;
@@ -4515,7 +4529,7 @@ let U = class extends x {
                 ${this._step === "running" ? this._renderRunning() : ""}
                 ${this._step === "done" ? this._renderDone() : ""}
             </fp-modal>
-        ` : g;
+        ` : m;
   }
   _renderUpload() {
     return n`
@@ -4659,13 +4673,13 @@ U.styles = w`
         a.failed { display: inline-block; margin-top: 10px; font-size: 0.85rem; color: var(--fp-primary-color, #3b82f6); }
     `;
 V([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], U.prototype, "open", 2);
 V([
-  h({ type: String, attribute: "resource-slug" })
+  p({ type: String, attribute: "resource-slug" })
 ], U.prototype, "resourceSlug", 2);
 V([
-  h({
+  p({
     attribute: "import-modes",
     converter: {
       fromAttribute: (e) => {
@@ -4681,37 +4695,37 @@ V([
   })
 ], U.prototype, "importModes", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_step", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_preview", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_mapping", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_file", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_delimiter", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_mode", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_importModes", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_job", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_outcome", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_error", 2);
 V([
-  p()
+  c()
 ], U.prototype, "_submitting", 2);
 U = V([
   k("fp-import-dialog")
@@ -4721,8 +4735,8 @@ var Xs = Object.defineProperty, Ys = Object.getOwnPropertyDescriptor, b = (e, t,
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && Xs(t, r, s), s;
 };
-const Tr = "fp:columns:", Zs = 300;
-let m = class extends x {
+const Dr = "fp:columns:", Zs = 300;
+let g = class extends x {
   constructor() {
     super(...arguments), this.api = new ne(), this._schemaRendererPlugins = qr(), this.retry = new cr(this, { maxAttempts: 5, baseDelayMs: 500 }), this.schemaUrl = "", this.dataUrl = "", this.initialData = null, this.relationConfig = null, this.parentId = 0, this.parentResource = "", this.formUrl = "", this.resourceLabel = "Record", this.resourceSlug = "", this.canEdit = !1, this.canDelete = !1, this._state = "initial", this._error = null, this._operationError = null, this._columns = [], this._data = [], this._total = 0, this._page = 1, this._perPage = 15, this._sortField = "", this._sortDir = "asc", this._selected = /* @__PURE__ */ new Set(), this._searchQuery = "", this._cursorMode = !1, this._nextCursor = null, this._prevCursor = null, this._currentCursor = null, this._cursorDirection = "next", this._columnVisibility = {}, this._columnOrder = [], this._columnWidths = {}, this._showColumnsMenu = !1, this._resizing = null, this._showFilters = !1, this._columnFilters = {}, this._filterDebounceTimers = {}, this._searchDebounceTimer = null, this._draggedColumn = null, this._inlineEditing = null, this._inlineValue = "", this._inlineError = null, this._inlineSaving = !1, this._expandedRows = /* @__PURE__ */ new Set(), this._expandedData = {}, this._groupBy = null, this._collapsedGroups = /* @__PURE__ */ new Set(), this._groupsOnly = !1, this._summaries = null, this._summaryScope = "page", this.canImport = !1, this._importEnabled = !1, this._importModes = ["create"], this._showImportModal = !1, this._importDirty = !1, this._showCreateModal = !1, this._showEditModal = !1, this._showDeleteConfirm = !1, this._editingRecord = null, this._deletingRecord = null, this._modalFormData = {}, this._modalErrors = {}, this._modalGeneralError = "", this._modalSubmitting = !1, this._stickyHeader = !0, this._actions = [], this._bulkActionSchemas = [], this._showActionConfirm = !1, this._pendingAction = null, this._actionLoading = !1, this._prepareLoading = !1, this._prepareError = "", this._prepareConfirm = null, this._prepareState = null, this._prepareReady = !1, this._actionConflict = null, this._inFlightActionId = null, this._resourceStates = {}, this._relationFormSchema = [], this._currentResource = "";
   }
@@ -4746,7 +4760,7 @@ let m = class extends x {
     const e = this._currentResource;
     if (e)
       try {
-        const t = localStorage.getItem(`${Tr}${e}`);
+        const t = localStorage.getItem(`${Dr}${e}`);
         if (t) {
           const r = JSON.parse(t);
           r.visibility && (this._columnVisibility = r.visibility), r.order && (this._columnOrder = r.order), r.widths && (this._columnWidths = r.widths), r.filters && (this._columnFilters = r.filters);
@@ -4765,7 +4779,7 @@ let m = class extends x {
       filters: this._columnFilters
     };
     try {
-      localStorage.setItem(`${Tr}${e}`, JSON.stringify(t));
+      localStorage.setItem(`${Dr}${e}`, JSON.stringify(t));
     } catch {
     }
     this.api.post("/api/preferences/columns", {
@@ -4806,7 +4820,7 @@ let m = class extends x {
     return (e == null ? void 0 : e.deleted_at) != null && e.deleted_at !== "";
   }
   async load() {
-    var l, c, d, u, f, _, y, S, v, I, R, E, W, A, ge, me, Ie, Ce, Ee, Pt, Rt;
+    var l, d, h, f, u, _, y, S, v, I, R, E, W, A, me, ge, Ie, Ce, Ee, Pt, Rt;
     if (this._state = this._data.length > 0 ? "reloading" : "loading", this._error = null, !this.schemaUrl || !this.dataUrl) {
       console.error("Panelume: schemaUrl or dataUrl is empty", { schemaUrl: this.schemaUrl, dataUrl: this.dataUrl }), this._state = "schemaError", this._error = { status: 0, message: "Component attributes missing: schema-url or data-url not set.", retryable: !1 };
       return;
@@ -4817,9 +4831,9 @@ let m = class extends x {
       this._state = "schemaError", this._error = e.error, e.error.retryable && (this.retry.reset(), this.retry.retry(() => this.load()));
       return;
     }
-    this._schemaRendererPlugins.registerAll((l = e.data) == null ? void 0 : l.rendererPlugins), this._columns = ((c = e.data) == null ? void 0 : c.columns) || [], this._initColumnState();
-    const t = ((u = (d = e.data) == null ? void 0 : d.query) == null ? void 0 : u.pagination) || "page";
-    if (this._cursorMode = t === "cursor", ((_ = (f = e.data) == null ? void 0 : f.query) == null ? void 0 : _.stickyHeader) !== void 0 && (this._stickyHeader = e.data.query.stickyHeader), (S = (y = e.data) == null ? void 0 : y.query) != null && S.groupBy && (this._groupBy = e.data.query.groupBy), this._groupsOnly = ((I = (v = e.data) == null ? void 0 : v.query) == null ? void 0 : I.groupsOnly) === !0, this._applyGroupsOnly(), this._importEnabled = ((E = (R = e.data) == null ? void 0 : R.import) == null ? void 0 : E.enabled) === !0 || this.canImport, this._importModes = Array.isArray((A = (W = e.data) == null ? void 0 : W.import) == null ? void 0 : A.modes) && e.data.import.modes.length > 0 ? e.data.import.modes.map(String) : ["create"], (me = (ge = e.data) == null ? void 0 : ge.query) != null && me.expandableRelation && (this.__expandableRelation = e.data.query.expandableRelation), this._actions = ((Ie = e.data) == null ? void 0 : Ie.actions) || [], this._bulkActionSchemas = (((Ce = e.data) == null ? void 0 : Ce.actions) || []).filter((te) => te.bulk), this._resourceStates = ((Ee = e.data) == null ? void 0 : Ee.states) || {}, (Pt = this.relationConfig) != null && Pt.formSchema && (this._relationFormSchema = this.relationConfig.formSchema), !this.relationConfig && this.formUrl) {
+    this._schemaRendererPlugins.registerAll((l = e.data) == null ? void 0 : l.rendererPlugins), this._columns = ((d = e.data) == null ? void 0 : d.columns) || [], this._initColumnState();
+    const t = ((f = (h = e.data) == null ? void 0 : h.query) == null ? void 0 : f.pagination) || "page";
+    if (this._cursorMode = t === "cursor", ((_ = (u = e.data) == null ? void 0 : u.query) == null ? void 0 : _.stickyHeader) !== void 0 && (this._stickyHeader = e.data.query.stickyHeader), (S = (y = e.data) == null ? void 0 : y.query) != null && S.groupBy && (this._groupBy = e.data.query.groupBy), this._groupsOnly = ((I = (v = e.data) == null ? void 0 : v.query) == null ? void 0 : I.groupsOnly) === !0, this._applyGroupsOnly(), this._importEnabled = ((E = (R = e.data) == null ? void 0 : R.import) == null ? void 0 : E.enabled) === !0 || this.canImport, this._importModes = Array.isArray((A = (W = e.data) == null ? void 0 : W.import) == null ? void 0 : A.modes) && e.data.import.modes.length > 0 ? e.data.import.modes.map(String) : ["create"], (ge = (me = e.data) == null ? void 0 : me.query) != null && ge.expandableRelation && (this.__expandableRelation = e.data.query.expandableRelation), this._actions = ((Ie = e.data) == null ? void 0 : Ie.actions) || [], this._bulkActionSchemas = (((Ce = e.data) == null ? void 0 : Ce.actions) || []).filter((te) => te.bulk), this._resourceStates = ((Ee = e.data) == null ? void 0 : Ee.states) || {}, (Pt = this.relationConfig) != null && Pt.formSchema && (this._relationFormSchema = this.relationConfig.formSchema), !this.relationConfig && this.formUrl) {
       const te = await this.api.get(this.formUrl);
       if (te.error) {
         if (this._handleAccessError(te.error)) return;
@@ -4934,8 +4948,8 @@ let m = class extends x {
     this._resizing = { column: t, startX: e.clientX, startWidth: i };
     const o = (l) => {
       if (!this._resizing) return;
-      const c = s * (l.clientX - this._resizing.startX), d = Math.max(40, this._resizing.startWidth + c);
-      this._columnWidths = { ...this._columnWidths, [t]: d }, this.requestUpdate();
+      const d = s * (l.clientX - this._resizing.startX), h = Math.max(40, this._resizing.startWidth + d);
+      this._columnWidths = { ...this._columnWidths, [t]: h }, this.requestUpdate();
     }, a = () => {
       this._resizing = null, this._saveColumnState(), document.removeEventListener("mousemove", o), document.removeEventListener("mouseup", a);
     };
@@ -5002,14 +5016,28 @@ let m = class extends x {
     return this._expandedRows.has(e);
   }
   // ---- CRUD Modal Methods ----
-  _openCreateModal() {
-    this._modalFormData = {}, this._modalErrors = {}, this._modalGeneralError = "", this._showCreateModal = !0;
+  get _canCreate() {
+    return this.relationConfig ? !!this.relationConfig.creatable : !!this.formUrl;
+  }
+  /** A server-rendered table skips the form schema request on first paint. */
+  _needsFormSchema() {
+    return this.relationConfig ? (this._relationFormSchema = this.relationConfig.formSchema ?? [], !1) : this._relationFormSchema.length === 0 && !!this.formUrl;
+  }
+  /** @returns false when an access problem was reported and the form must stay closed. */
+  async _loadFormSchema() {
+    var t;
+    this._beginAccessControlledOperation();
+    const e = await this.api.get(this.formUrl);
+    return e.error ? this._handleAccessError(e.error) ? !1 : (this._modalGeneralError = e.error.message || "Failed to load the form.", !0) : (this._relationFormSchema = ((t = e.data) == null ? void 0 : t.fields) ?? [], !0);
+  }
+  async _openCreateModal() {
+    this._modalFormData = {}, this._modalErrors = {}, this._modalGeneralError = "", !(this._needsFormSchema() && !await this._loadFormSchema()) && (this._showCreateModal = !0);
   }
   _closeCreateModal() {
     this._showCreateModal = !1;
   }
-  _openEditModal(e) {
-    this._editingRecord = e, this._modalFormData = { ...e }, this._modalErrors = {}, this._modalGeneralError = "", this._showEditModal = !0;
+  async _openEditModal(e) {
+    this._modalErrors = {}, this._modalGeneralError = "", !(this._needsFormSchema() && !await this._loadFormSchema()) && (this._editingRecord = e, this._modalFormData = { ...e }, this._showEditModal = !0);
   }
   _closeEditModal() {
     this._showEditModal = !1, this._editingRecord = null;
@@ -5089,7 +5117,7 @@ let m = class extends x {
   }
   _renderModalForm() {
     if (!this._relationFormSchema.length)
-      return n`<p class="missing-form">No form fields configured.</p>`;
+      return this._modalGeneralError ? n`<div role="alert" part="form-error" class="general-error">${this._modalGeneralError}</div>` : n`<p class="missing-form">No form fields configured.</p>`;
     const e = this._lockedFieldsForCurrentRow();
     return n`
             <div part="form" class="modal-form">
@@ -5141,8 +5169,8 @@ let m = class extends x {
     (o = r == null ? void 0 : r.focus) == null || o.call(r);
   }
   _renderModalField(e, t = /* @__PURE__ */ new Set()) {
-    var d, u, f;
-    const r = this._modalFormData[e.name] ?? "", i = this._modalErrors[e.name], s = i && i.length > 0, o = t.has(e.name), a = String(((d = this._editingRecord) == null ? void 0 : d.status) ?? ((u = this._modalFormData) == null ? void 0 : u.status) ?? "");
+    var h, f, u;
+    const r = this._modalFormData[e.name] ?? "", i = this._modalErrors[e.name], s = i && i.length > 0, o = t.has(e.name), a = String(((h = this._editingRecord) == null ? void 0 : h.status) ?? ((f = this._modalFormData) == null ? void 0 : f.status) ?? "");
     if (o)
       return n`
                 <div class="field locked-field" data-locked-field=${e.name}>
@@ -5153,9 +5181,9 @@ let m = class extends x {
                         .value=${r} disabled aria-disabled="true" />
                 </div>
             `;
-    const l = (f = this._editingRecord) == null ? void 0 : f.id, c = e.type === "media" && typeof l == "number" ? { ...e, resource: e.resource ?? this._getResourceSlug(), modelId: e.modelId ?? l } : e;
+    const l = (u = this._editingRecord) == null ? void 0 : u.id, d = e.type === "media" && typeof l == "number" ? { ...e, resource: e.resource ?? this._getResourceSlug(), modelId: e.modelId ?? l } : e;
     return pi({
-      field: c,
+      field: d,
       dependentOptionsUrl: this.relationConfig || this.parentResource ? void 0 : oi(this._getResourceSlug(), l),
       value: r,
       values: this._modalFormData,
@@ -5200,6 +5228,9 @@ let m = class extends x {
                 <div class="empty-icon">-</div>
                 <div class="error-title">No records found</div>
                 <div class="error-detail">Try adjusting your search or filters.</div>
+                ${this._canCreate ? n`
+                    <button part="create" class="btn-create" @click=${this._openCreateModal}>+ Create</button>
+                ` : m}
             </div>
         `;
   }
@@ -5251,7 +5282,7 @@ let m = class extends x {
   }
   _renderSummaryFooter(e, t, r, i) {
     const s = this._summaries;
-    return !s || !e.some((o) => (s[o.name] ?? []).length > 0) ? g : n`
+    return !s || !e.some((o) => (s[o.name] ?? []).length > 0) ? m : n`
             <tfoot data-fp-summary>
                 <tr>
                     ${r ? n`<td></td>` : ""}
@@ -5306,17 +5337,17 @@ let m = class extends x {
     }
   }
   render() {
-    return this._state === "initial" || this._state === "loading" ? this._renderSkeleton() : this._state === "schemaError" ? this._renderSchemaError() : this._state === "error" ? this._renderError() : this._state === "empty" ? this._renderEmpty() : n`
+    return this._state === "initial" || this._state === "loading" ? this._renderSkeleton() : this._state === "schemaError" ? this._renderSchemaError() : this._state === "error" ? this._renderError() : n`
             ${this._operationError ? n`
                 <fp-access-state
                     variant="inline"
                     .error=${this._operationError}
                     .focusTarget=${this._operationTrigger}
                 ></fp-access-state>
-            ` : g}
+            ` : m}
             ${this._renderActionConflict()}
-            ${this._renderTable()}
-            ${this._state === "reloading" ? this._renderSkeleton() : g}
+            ${this._state === "empty" ? this._renderEmpty() : this._renderTable()}
+            ${this._state === "reloading" ? this._renderSkeleton() : m}
             ${this._renderCreateModal()}
             ${this._renderEditModal()}
             ${this._renderDeleteConfirm()}
@@ -5337,7 +5368,6 @@ let m = class extends x {
         `;
   }
   _renderTable() {
-    var c;
     const e = this._data.length > 0 && "id" in this._data[0], t = [10, 15, 25, 50, 100], r = this.relationConfig ? !!(this.relationConfig.creatable || this.relationConfig.editable || this.relationConfig.deletable || this.relationConfig.detachable) : !!(this.canEdit || this.canDelete), i = this._getVisibleColumns(), o = !!this.__expandableRelation, a = !!this._groupBy, l = a ? this._getGroupedData() : null;
     return n`
             <div part="toolbar" class="toolbar">
@@ -5346,9 +5376,9 @@ let m = class extends x {
                         <input class="table-search" part="search" type="search"
                             .value=${this._searchQuery}
                             @input=${(d) => {
-      const u = d.target.value;
+      const h = d.target.value;
       this._searchDebounceTimer && clearTimeout(this._searchDebounceTimer), this._searchDebounceTimer = setTimeout(() => {
-        this._searchQuery = u, this._page = 1, this._currentCursor = null, this.load();
+        this._searchQuery = h, this._page = 1, this._currentCursor = null, this.load();
       }, 400);
     }}
                             placeholder="Search...">
@@ -5357,7 +5387,7 @@ let m = class extends x {
                         ${this._cursorMode ? $("table.records", { count: this._data.length }) : n`${$("table.records", { count: this._total })}
                             ${this._selected.size > 0 ? ` · ${$("table.selected", { count: this._selected.size })}` : ""}`}
                     </span>
-                    ${(c = this.relationConfig) != null && c.creatable || !this.relationConfig && this.formUrl ? n`
+                    ${this._canCreate ? n`
                         <button part="create" class="btn-create" @click=${this._openCreateModal}>+ Create</button>
                     ` : ""}
                 </div>
@@ -5372,8 +5402,8 @@ let m = class extends x {
                     ${this._selected.size > 0 ? n`
                         <div class="bulk-actions-dropdown bulk-menu-anchor" data-fp-bulk-bar>
                             <button part="bulk-toggle" class="bulk-actions-toggle" @click=${(d) => {
-      const u = d.target.nextElementSibling;
-      u && u.classList.toggle("open");
+      const h = d.target.nextElementSibling;
+      h && h.classList.toggle("open");
     }}>
                                 Bulk Actions (${this._selected.size}) ▾
                             </button>
@@ -5461,17 +5491,17 @@ let m = class extends x {
                                         ${d.filterable ? n`
                                             ${d.type === "select" || d.selectOptions ? n`
                                                 <select class="filter-select"
-                                                    @change=${(u) => this._onColumnFilterInput(d.name, u.target.value)}
-                                                    @click=${(u) => u.stopPropagation()}>
+                                                    @change=${(h) => this._onColumnFilterInput(d.name, h.target.value)}
+                                                    @click=${(h) => h.stopPropagation()}>
                                                     <option value="">All</option>
-                                                    ${d.selectOptions ? Object.entries(d.selectOptions).map(([u, f]) => n`
-                                                        <option value=${u} ?selected=${this._columnFilters[d.name] === u}>${f}</option>
+                                                    ${d.selectOptions ? Object.entries(d.selectOptions).map(([h, f]) => n`
+                                                        <option value=${h} ?selected=${this._columnFilters[d.name] === h}>${f}</option>
                                                     `) : ""}
                                                 </select>
                                             ` : d.type === "boolean" ? n`
                                                 <select class="filter-select"
-                                                    @change=${(u) => this._onColumnFilterInput(d.name, u.target.value)}
-                                                    @click=${(u) => u.stopPropagation()}>
+                                                    @change=${(h) => this._onColumnFilterInput(d.name, h.target.value)}
+                                                    @click=${(h) => h.stopPropagation()}>
                                                     <option value="">All</option>
                                                     <option value="1" ?selected=${this._columnFilters[d.name] === "1"}>Yes</option>
                                                     <option value="0" ?selected=${this._columnFilters[d.name] === "0"}>No</option>
@@ -5479,19 +5509,19 @@ let m = class extends x {
                                             ` : d.type === "date" ? n`
                                                 <input class="filter-input" type="date"
                                                     .value=${this._columnFilters[d.name] || ""}
-                                                    @input=${(u) => this._onColumnFilterInput(d.name, u.target.value)}
-                                                    @click=${(u) => u.stopPropagation()}>
+                                                    @input=${(h) => this._onColumnFilterInput(d.name, h.target.value)}
+                                                    @click=${(h) => h.stopPropagation()}>
                                             ` : n`
                                                 <input class="filter-input" type="text"
                                                     .value=${this._columnFilters[d.name] || ""}
                                                     placeholder="Filter..."
-                                                    @input=${(u) => this._onColumnFilterInput(d.name, u.target.value)}
-                                                    @click=${(u) => u.stopPropagation()}>
+                                                    @input=${(h) => this._onColumnFilterInput(d.name, h.target.value)}
+                                                    @click=${(h) => h.stopPropagation()}>
                                             `}
                                             ${this._columnFilters[d.name] ? n`
                                                 <button class="remove-filter"
-                                                    @click=${(u) => {
-      u.stopPropagation(), this._clearColumnFilter(d.name);
+                                                    @click=${(h) => {
+      h.stopPropagation(), this._clearColumnFilter(d.name);
     }}>✕</button>
                                             ` : ""}
                                         ` : ""}
@@ -5511,7 +5541,7 @@ let m = class extends x {
             <div part="pagination" class="pagination">
                 <div part="page-size" class="pagination-left">
                     <span class="toolbar-note">Per page:</span>
-                    <select class="per-page-select" .value=${String(this._perPage)} @change=${(d) => this._setPerPage(Number(d.target.value))}>
+                    <select aria-label="Rows per page" class="per-page-select" .value=${String(this._perPage)} @change=${(d) => this._setPerPage(Number(d.target.value))}>
                         ${t.map((d) => n`<option value=${d} ?selected=${this._perPage === d}>${d}</option>`)}
                     </select>
                 </div>
@@ -5537,7 +5567,7 @@ let m = class extends x {
   }
   _renderHeaderRows(e, t, r, i) {
     const s = this._columnGroupRuns(e), o = n`
-            <input class="selection-control" type="checkbox" .checked=${this._selected.size === this._data.length && this._data.length > 0}
+            <input aria-label="Select all rows on this page" class="selection-control" type="checkbox" .checked=${this._selected.size === this._data.length && this._data.length > 0}
                 @change=${this._toggleSelectAll}>
         `;
     return s ? n`
@@ -5581,7 +5611,7 @@ let m = class extends x {
   _renderColumnHeader(e, t) {
     const r = this._sortField === e.name, i = this._sortDir === "asc" ? "ascending" : "descending";
     return n`
-            <th scope="col" rowspan=${t ?? g} aria-sort=${r ? i : g}
+            <th scope="col" rowspan=${t ?? m} aria-sort=${r ? i : m}
                 part="header-cell" class="column-heading" ?data-sticky=${e.sticky} style=${P({ "--fp-column-width": this._columnWidths[e.name] ? this._columnWidths[e.name] + "px" : void 0 })}>
                 <span class="drag-handle" draggable="true" aria-hidden="true"
                     @dragstart=${(s) => this._onDragStart(s, e.name)}
@@ -5600,7 +5630,7 @@ let m = class extends x {
                     <button type="button" class="filter-icon-btn ${this._columnFilters[e.name] ? "active" : ""}"
                         @click=${this._toggleFilterRow}
                         aria-label=${"Filter " + e.label}>▼</button>
-                ` : g}
+                ` : m}
                 <span class="resize-handle" @mousedown=${(s) => this._startResize(s, e.name)}></span>
             </th>
         `;
@@ -5648,7 +5678,7 @@ let m = class extends x {
                         @click=${() => this._toggleExpand(o.id)}>▶</button>
                 </td>` : ""}
                 ${r ? n`<td part="selection-cell" class="selection-cell">
-                    <input class="selection-control" type="checkbox" .checked=${this._selected.has(o.id)} @change=${() => this._toggleSelect(o.id)}>
+                    <input aria-label=${`Select row ${o.id}`} class="selection-control" type="checkbox" .checked=${this._selected.has(o.id)} @change=${() => this._toggleSelect(o.id)}>
                 </td>` : ""}
                 ${t.map((l) => this._renderCell(o, l))}
                 ${s || this._actions.length > 0 ? n`
@@ -5718,7 +5748,7 @@ let m = class extends x {
     const s = t.editable && i !== void 0, o = this._columnWidths[r];
     return n`<td part="cell" class=${s ? "data-cell editable-cell" : "data-cell"} ?data-sticky=${t.sticky}
             style=${P({ "--fp-column-width": o ? o + "px" : void 0, "--fp-column-min-width": !o && t.width != null ? t.width + "px" : void 0, "--fp-cell-alignment": t.alignment })}
-            tabindex=${s ? 0 : g}
+            tabindex=${s ? 0 : m}
             @keydown=${(a) => {
       s && a.target === a.currentTarget && (a.key === "Enter" || a.key === "F2") && (a.preventDefault(), this._startInlineEdit(e, r));
     }}
@@ -5730,18 +5760,18 @@ let m = class extends x {
   _renderCellContent(e, t) {
     const r = t.name, i = e[r] ?? "", s = t.type ?? "text", o = this._renderers, a = o.columnElement(s);
     if (a) {
-      const l = (u) => n`<fp-plugin-diagnostic
+      const l = (f) => n`<fp-plugin-diagnostic
                 .pluginId=${s}
                 .fieldType=${s}
-                .reason=${u}
-            ></fp-plugin-diagnostic>`, c = () => {
+                .reason=${f}
+            ></fp-plugin-diagnostic>`, d = () => {
         if (!customElements.get(a))
           return l("The asset did not register " + a + ".");
-        const u = li(a);
-        return di`<${u} .value=${i} .column=${t} .row=${e}></${u}>`;
-      }, d = o.failureFor(s, "column");
-      return d ? l(d) : sr(
-        o.ensureLoaded(s, void 0, "column").then((u) => u.ok ? c() : l(u.reason)),
+        const f = li(a);
+        return di`<${f} .value=${i} .column=${t} .row=${e}></${f}>`;
+      }, h = o.failureFor(s, "column");
+      return h ? l(h) : sr(
+        o.ensureLoaded(s, void 0, "column").then((f) => f.ok ? d() : l(f.reason)),
         l("Loading renderer contribution…")
       );
     }
@@ -5762,17 +5792,17 @@ let m = class extends x {
   }
   _renderProgressCell(e, t) {
     const r = Number(e ?? 0), i = Number.isFinite(r) ? r : 0, s = Number(t.max ?? 100) || 100, o = Math.max(0, Math.min(100, i / s * 100)), a = !!t.showLabel, l = t.thresholds ?? [];
-    let c = t.color || "var(--fp-primary-color,#3b82f6)";
-    for (const d of l)
-      if (i <= Number(d.max)) {
-        c = d.color;
+    let d = t.color || "var(--fp-primary-color,#3b82f6)";
+    for (const h of l)
+      if (i <= Number(h.max)) {
+        d = h.color;
         break;
       }
     return n`<span class="progress-cell" data-fp-progress>
             <span class="progress-track">
-                <span class="progress-fill" style=${P({ "--fp-progress-width": o + "%", "--fp-progress-color": c })}></span>
+                <span class="progress-fill" style=${P({ "--fp-progress-width": o + "%", "--fp-progress-color": d })}></span>
             </span>
-            ${a ? n`<span class="progress-label">${i}</span>` : g}
+            ${a ? n`<span class="progress-label">${i}</span>` : m}
         </span>`;
   }
   /** Inline boolean toggle write (D3) — authorized PATCH, same as update. */
@@ -5783,43 +5813,43 @@ let m = class extends x {
       return;
     const o = !(e[r] === !0 || e[r] === 1 || e[r] === "1" || e[r] === "true"), a = `${this.dataUrl.replace(/\/$/, "")}/${i}`;
     try {
-      const c = ((l = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : l.getAttribute("content")) ?? "", d = await fetch(a, {
+      const d = ((l = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : l.getAttribute("content")) ?? "", h = await fetch(a, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          ...c ? { "X-CSRF-TOKEN": c } : {}
+          ...d ? { "X-CSRF-TOKEN": d } : {}
         },
         body: JSON.stringify({ [r]: o })
       });
-      if (!d.ok)
-        throw new Error(`Toggle failed: ${d.status}`);
+      if (!h.ok)
+        throw new Error(`Toggle failed: ${h.status}`);
       e[r] = o, this._data = [...this._data], this.requestUpdate();
-    } catch (c) {
-      console.error("Panelume toggle failed", c);
+    } catch (d) {
+      console.error("Panelume toggle failed", d);
     }
   }
   _renderBooleanCell(e, t, r) {
-    var d;
+    var h;
     const i = e === !0 || e === 1 || e === "1" || e === "true", s = t.trueIcon || "✓", o = t.falseIcon || "✗";
     if (t.switch) {
-      const u = ((d = t.colors) == null ? void 0 : d.on) || "var(--fp-primary-color,#3b82f6)";
+      const f = ((h = t.colors) == null ? void 0 : h.on) || "var(--fp-primary-color,#3b82f6)";
       return !!t.toggle && (r == null ? void 0 : r.id) !== void 0 ? n`<button
                     type="button"
                     data-fp-toggle
                     aria-pressed=${i ? "true" : "false"}
-                    class="cell-switch" ?data-on=${i} style=${P({ "--fp-switch-on-color": u })}
+                    class="cell-switch" ?data-on=${i} style=${P({ "--fp-switch-on-color": f })}
                     @click=${(_) => {
         _.stopPropagation(), this._toggleBooleanField(r, t);
       }}
                 >
                     <span class="cell-switch-knob"></span>
-                </button>` : n`<span class="cell-switch" ?data-on=${i} style=${P({ "--fp-switch-on-color": u })}>
+                </button>` : n`<span class="cell-switch" ?data-on=${i} style=${P({ "--fp-switch-on-color": f })}>
                 <span class="cell-switch-knob"></span>
             </span>`;
     }
-    const a = i ? s : o, l = String(e), c = t.colors && (t.colors[l] || t.colors[i ? "1" : "0"]) || "inherit";
-    return n`<span class="cell-icon" style=${P({ "--fp-cell-icon-color": c })}>${a}</span>`;
+    const a = i ? s : o, l = String(e), d = t.colors && (t.colors[l] || t.colors[i ? "1" : "0"]) || "inherit";
+    return n`<span class="cell-icon" style=${P({ "--fp-cell-icon-color": d })}>${a}</span>`;
   }
   _renderImageCell(e, t) {
     const r = t.imageWidth ?? 40, i = t.imageHeight ?? 40;
@@ -5895,7 +5925,7 @@ let m = class extends x {
                     </button>
                 </div>
             </fp-modal>
-        ` : g;
+        ` : m;
   }
   _renderEditModal() {
     var e;
@@ -5909,11 +5939,11 @@ let m = class extends x {
                     </button>
                 </div>
             </fp-modal>
-        ` : g;
+        ` : m;
   }
   _renderDeleteConfirm() {
     var i, s, o;
-    if (!this._showDeleteConfirm || !this._deletingRecord) return g;
+    if (!this._showDeleteConfirm || !this._deletingRecord) return m;
     const e = ((i = this.relationConfig) == null ? void 0 : i.detachable) && !((s = this.relationConfig) != null && s.deletable), t = e ? "detach" : "delete", r = String(this._deletingRecord[((o = this._columns[0]) == null ? void 0 : o.name) || "id"] ?? "");
     return n`
             <fp-modal exportparts="dialog, header:dialog-header, title:dialog-title, body:dialog-body, footer:dialog-actions" .open=${this._showDeleteConfirm} heading="${e ? "Detach" : "Delete"} Record"
@@ -6057,7 +6087,7 @@ let m = class extends x {
     }
   }
   _renderActionConfirm() {
-    if (!this._pendingAction || !this._showActionConfirm) return g;
+    if (!this._pendingAction || !this._showActionConfirm) return m;
     const { action: e, rows: t } = this._pendingAction, r = this._prepareConfirm || e.confirm || `Are you sure you want to ${e.label.toLowerCase()} ${t.length === 1 ? "this record" : `${t.length} records`}?`, i = this._prepareState ? `Status will change from ${this._prepareState.from} to ${this._prepareState.to}.` : "", s = this._prepareLoading ? "Loading…" : this._actionLoading ? "Processing…" : e.label, o = this._actionLoading || this._prepareLoading || !this._prepareReady || !!this._prepareError;
     return n`
             <div class="modal-overlay action-overlay" @click=${this._cancelAction}
@@ -6104,7 +6134,7 @@ let m = class extends x {
                 <strong>Action not applied.</strong>
                 This record's status changed before the action was applied. The list now shows the current status.
             </div>
-        ` : g;
+        ` : m;
   }
   async _export(e) {
     var r, i;
@@ -6146,8 +6176,8 @@ let m = class extends x {
       if (o.error) return;
       const a = (i = o.data) == null ? void 0 : i.status;
       if (a === "completed") {
-        const l = ((s = o.data) == null ? void 0 : s.output_url) || `/api/${this._getResourceSlug()}/export/${e}/download`, c = document.createElement("a");
-        c.href = l, c.download = `export.${t}`, document.body.appendChild(c), c.click(), c.remove(), O.success("Export ready — download started.");
+        const l = ((s = o.data) == null ? void 0 : s.output_url) || `/api/${this._getResourceSlug()}/export/${e}/download`, d = document.createElement("a");
+        d.href = l, d.download = `export.${t}`, document.body.appendChild(d), d.click(), d.remove(), O.success("Export ready — download started.");
         return;
       }
       if (a === "failed") {
@@ -6157,7 +6187,7 @@ let m = class extends x {
     }
   }
 };
-m.styles = [w`
+g.styles = [w`
         :host { display: block; font-family: var(--fp-font-family, system-ui, sans-serif); color: var(--fp-text-color, #1e293b); }
         .table-scroll-container { max-height: calc(100vh - 200px); overflow-y: auto; border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: var(--fp-radius, 6px); }
         table { width: 100%; border-collapse: collapse; }
@@ -6181,11 +6211,11 @@ m.styles = [w`
         .schema-error-card { max-width: 480px; margin: 60px auto; padding: 32px; background: var(--fp-card-bg, #fff); border-radius: 8px; box-shadow: var(--fp-shadow-md, 0 4px 6px rgba(0,0,0,0.07)); text-align: center; color: var(--fp-text-color, #1e293b); }
 
         /* CRUD buttons */
-        .btn-create { padding: 6px 14px; background: var(--fp-primary-color, #3b82f6); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; }
-        .btn-create:hover { background: var(--fp-primary-hover, #2563eb); }
+        .btn-create { padding: 6px 14px; background: var(--fp-action-bg, #1d4ed8); color: var(--fp-action-text, #fff); border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 500; }
+        .btn-create:hover { background: var(--fp-action-hover, #1e40af); }
         .action-btn { padding: 4px 10px; border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: 4px; cursor: pointer; font-size: 0.78rem; background: var(--fp-card-bg, #fff); color: var(--fp-text-color, #1e293b); margin-inline-end: 4px; transition: background 0.1s; }
         .action-btn:hover { background: var(--fp-header-bg, #f8fafc); }
-        .action-btn.danger { color: var(--fp-error-color, #ef4444); border-color: var(--fp-error-color, #ef4444); }
+        .action-btn.danger { color: var(--fp-error-text, #991b1b); border-color: var(--fp-error-color, #ef4444); }
         .action-btn.danger:hover { background: #fef2f2; }
 
         /* Column resize handle */
@@ -6277,10 +6307,10 @@ m.styles = [w`
             box-sizing: border-box; background: var(--fp-card-bg, #fff); color: var(--fp-text-color, #1e293b);
         }
         .modal-form .field input.error, .modal-form .field select.error, .modal-form .field textarea.error { border-color: var(--fp-error-color, #ef4444); }
-        .modal-form .field .error-text { color: var(--fp-error-color, #ef4444); font-size: 0.78rem; margin-top: 4px; }
+        .modal-form .field .error-text { color: var(--fp-error-text, #991b1b); font-size: 0.78rem; margin-top: 4px; }
         .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
-        .btn-primary { padding: 8px 18px; background: var(--fp-primary-color, #3b82f6); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
-        .btn-primary:hover { background: var(--fp-primary-hover, #2563eb); }
+        .btn-primary { padding: 8px 18px; background: var(--fp-action-bg, #1d4ed8); color: var(--fp-action-text, #fff); border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+        .btn-primary:hover { background: var(--fp-action-hover, #1e40af); }
         .btn-secondary { padding: 8px 18px; background: var(--fp-card-bg, #fff); color: var(--fp-text-color, #1e293b); border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
         .btn-secondary:hover { background: var(--fp-header-bg, #f8fafc); }
         .btn-danger { padding: 8px 18px; background: var(--fp-error-color, #ef4444); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
@@ -6328,7 +6358,7 @@ m.styles = [w`
 
         .toolbar-note {
             font-size: 0.8rem;
-            color: var(--fp-muted-color,#94a3b8);
+            color: var(--fp-text-color, #1e293b);
         }
 
         .bulk-menu-anchor {
@@ -6638,230 +6668,230 @@ m.styles = [w`
         .cell-image[data-stacked] { margin-inline-start: -8px; }
     `, ci];
 b([
-  h({ type: String, attribute: "schema-url" })
-], m.prototype, "schemaUrl", 2);
+  p({ type: String, attribute: "schema-url" })
+], g.prototype, "schemaUrl", 2);
 b([
-  h({ type: String, attribute: "data-url" })
-], m.prototype, "dataUrl", 2);
+  p({ type: String, attribute: "data-url" })
+], g.prototype, "dataUrl", 2);
 b([
-  h({ type: Object })
-], m.prototype, "initialData", 2);
+  p({ type: Object })
+], g.prototype, "initialData", 2);
 b([
-  h({ type: Object, attribute: "relation-config" })
-], m.prototype, "relationConfig", 2);
+  p({ type: Object, attribute: "relation-config" })
+], g.prototype, "relationConfig", 2);
 b([
-  h({ attribute: !1 })
-], m.prototype, "rendererPlugins", 2);
+  p({ attribute: !1 })
+], g.prototype, "rendererPlugins", 2);
 b([
-  h({ type: Number, attribute: "parent-id" })
-], m.prototype, "parentId", 2);
+  p({ type: Number, attribute: "parent-id" })
+], g.prototype, "parentId", 2);
 b([
-  h({ type: String, attribute: "parent-resource" })
-], m.prototype, "parentResource", 2);
+  p({ type: String, attribute: "parent-resource" })
+], g.prototype, "parentResource", 2);
 b([
-  h({ type: String, attribute: "form-url" })
-], m.prototype, "formUrl", 2);
+  p({ type: String, attribute: "form-url" })
+], g.prototype, "formUrl", 2);
 b([
-  h({ type: String, attribute: "resource-label" })
-], m.prototype, "resourceLabel", 2);
+  p({ type: String, attribute: "resource-label" })
+], g.prototype, "resourceLabel", 2);
 b([
-  h({ type: String, attribute: "resource-slug" })
-], m.prototype, "resourceSlug", 2);
+  p({ type: String, attribute: "resource-slug" })
+], g.prototype, "resourceSlug", 2);
 b([
-  h({ type: Boolean, attribute: "can-edit" })
-], m.prototype, "canEdit", 2);
+  p({ type: Boolean, attribute: "can-edit" })
+], g.prototype, "canEdit", 2);
 b([
-  h({ type: Boolean, attribute: "can-delete" })
-], m.prototype, "canDelete", 2);
+  p({ type: Boolean, attribute: "can-delete" })
+], g.prototype, "canDelete", 2);
 b([
-  p()
-], m.prototype, "_state", 2);
+  c()
+], g.prototype, "_state", 2);
 b([
-  p()
-], m.prototype, "_error", 2);
+  c()
+], g.prototype, "_error", 2);
 b([
-  p()
-], m.prototype, "_operationError", 2);
+  c()
+], g.prototype, "_operationError", 2);
 b([
-  p()
-], m.prototype, "_columns", 2);
+  c()
+], g.prototype, "_columns", 2);
 b([
-  p()
-], m.prototype, "_data", 2);
+  c()
+], g.prototype, "_data", 2);
 b([
-  p()
-], m.prototype, "_total", 2);
+  c()
+], g.prototype, "_total", 2);
 b([
-  p()
-], m.prototype, "_page", 2);
+  c()
+], g.prototype, "_page", 2);
 b([
-  p()
-], m.prototype, "_perPage", 2);
+  c()
+], g.prototype, "_perPage", 2);
 b([
-  p()
-], m.prototype, "_sortField", 2);
+  c()
+], g.prototype, "_sortField", 2);
 b([
-  p()
-], m.prototype, "_sortDir", 2);
+  c()
+], g.prototype, "_sortDir", 2);
 b([
-  p()
-], m.prototype, "_selected", 2);
+  c()
+], g.prototype, "_selected", 2);
 b([
-  p()
-], m.prototype, "_searchQuery", 2);
+  c()
+], g.prototype, "_searchQuery", 2);
 b([
-  p()
-], m.prototype, "_cursorMode", 2);
+  c()
+], g.prototype, "_cursorMode", 2);
 b([
-  p()
-], m.prototype, "_nextCursor", 2);
+  c()
+], g.prototype, "_nextCursor", 2);
 b([
-  p()
-], m.prototype, "_prevCursor", 2);
+  c()
+], g.prototype, "_prevCursor", 2);
 b([
-  p()
-], m.prototype, "_currentCursor", 2);
+  c()
+], g.prototype, "_currentCursor", 2);
 b([
-  p()
-], m.prototype, "_cursorDirection", 2);
+  c()
+], g.prototype, "_cursorDirection", 2);
 b([
-  p()
-], m.prototype, "_columnVisibility", 2);
+  c()
+], g.prototype, "_columnVisibility", 2);
 b([
-  p()
-], m.prototype, "_columnOrder", 2);
+  c()
+], g.prototype, "_columnOrder", 2);
 b([
-  p()
-], m.prototype, "_columnWidths", 2);
+  c()
+], g.prototype, "_columnWidths", 2);
 b([
-  p()
-], m.prototype, "_showColumnsMenu", 2);
+  c()
+], g.prototype, "_showColumnsMenu", 2);
 b([
-  p()
-], m.prototype, "_resizing", 2);
+  c()
+], g.prototype, "_resizing", 2);
 b([
-  p()
-], m.prototype, "_showFilters", 2);
+  c()
+], g.prototype, "_showFilters", 2);
 b([
-  p()
-], m.prototype, "_columnFilters", 2);
+  c()
+], g.prototype, "_columnFilters", 2);
 b([
-  p()
-], m.prototype, "_inlineEditing", 2);
+  c()
+], g.prototype, "_inlineEditing", 2);
 b([
-  p()
-], m.prototype, "_inlineValue", 2);
+  c()
+], g.prototype, "_inlineValue", 2);
 b([
-  p()
-], m.prototype, "_inlineError", 2);
+  c()
+], g.prototype, "_inlineError", 2);
 b([
-  p()
-], m.prototype, "_inlineSaving", 2);
+  c()
+], g.prototype, "_inlineSaving", 2);
 b([
-  p()
-], m.prototype, "_expandedRows", 2);
+  c()
+], g.prototype, "_expandedRows", 2);
 b([
-  p()
-], m.prototype, "_expandedData", 2);
+  c()
+], g.prototype, "_expandedData", 2);
 b([
-  p()
-], m.prototype, "_groupBy", 2);
+  c()
+], g.prototype, "_groupBy", 2);
 b([
-  p()
-], m.prototype, "_collapsedGroups", 2);
+  c()
+], g.prototype, "_collapsedGroups", 2);
 b([
-  p()
-], m.prototype, "_groupsOnly", 2);
+  c()
+], g.prototype, "_groupsOnly", 2);
 b([
-  p()
-], m.prototype, "_summaries", 2);
+  c()
+], g.prototype, "_summaries", 2);
 b([
-  p()
-], m.prototype, "_summaryScope", 2);
+  c()
+], g.prototype, "_summaryScope", 2);
 b([
-  h({ type: Boolean, attribute: "can-import" })
-], m.prototype, "canImport", 2);
+  p({ type: Boolean, attribute: "can-import" })
+], g.prototype, "canImport", 2);
 b([
-  p()
-], m.prototype, "_importEnabled", 2);
+  c()
+], g.prototype, "_importEnabled", 2);
 b([
-  p()
-], m.prototype, "_importModes", 2);
+  c()
+], g.prototype, "_importModes", 2);
 b([
-  p()
-], m.prototype, "_showImportModal", 2);
+  c()
+], g.prototype, "_showImportModal", 2);
 b([
-  p()
-], m.prototype, "_importDirty", 2);
+  c()
+], g.prototype, "_importDirty", 2);
 b([
-  p()
-], m.prototype, "_showCreateModal", 2);
+  c()
+], g.prototype, "_showCreateModal", 2);
 b([
-  p()
-], m.prototype, "_showEditModal", 2);
+  c()
+], g.prototype, "_showEditModal", 2);
 b([
-  p()
-], m.prototype, "_showDeleteConfirm", 2);
+  c()
+], g.prototype, "_showDeleteConfirm", 2);
 b([
-  p()
-], m.prototype, "_editingRecord", 2);
+  c()
+], g.prototype, "_editingRecord", 2);
 b([
-  p()
-], m.prototype, "_deletingRecord", 2);
+  c()
+], g.prototype, "_deletingRecord", 2);
 b([
-  p()
-], m.prototype, "_modalFormData", 2);
+  c()
+], g.prototype, "_modalFormData", 2);
 b([
-  p()
-], m.prototype, "_modalErrors", 2);
+  c()
+], g.prototype, "_modalErrors", 2);
 b([
-  p()
-], m.prototype, "_modalGeneralError", 2);
+  c()
+], g.prototype, "_modalGeneralError", 2);
 b([
-  p()
-], m.prototype, "_modalSubmitting", 2);
+  c()
+], g.prototype, "_modalSubmitting", 2);
 b([
-  p()
-], m.prototype, "_stickyHeader", 2);
+  c()
+], g.prototype, "_stickyHeader", 2);
 b([
-  p()
-], m.prototype, "_actions", 2);
+  c()
+], g.prototype, "_actions", 2);
 b([
-  p()
-], m.prototype, "_bulkActionSchemas", 2);
+  c()
+], g.prototype, "_bulkActionSchemas", 2);
 b([
-  p()
-], m.prototype, "_showActionConfirm", 2);
+  c()
+], g.prototype, "_showActionConfirm", 2);
 b([
-  p()
-], m.prototype, "_pendingAction", 2);
+  c()
+], g.prototype, "_pendingAction", 2);
 b([
-  p()
-], m.prototype, "_actionLoading", 2);
+  c()
+], g.prototype, "_actionLoading", 2);
 b([
-  p()
-], m.prototype, "_prepareLoading", 2);
+  c()
+], g.prototype, "_prepareLoading", 2);
 b([
-  p()
-], m.prototype, "_prepareError", 2);
+  c()
+], g.prototype, "_prepareError", 2);
 b([
-  p()
-], m.prototype, "_prepareConfirm", 2);
+  c()
+], g.prototype, "_prepareConfirm", 2);
 b([
-  p()
-], m.prototype, "_prepareState", 2);
+  c()
+], g.prototype, "_prepareState", 2);
 b([
-  p()
-], m.prototype, "_prepareReady", 2);
+  c()
+], g.prototype, "_prepareReady", 2);
 b([
-  p()
-], m.prototype, "_actionConflict", 2);
+  c()
+], g.prototype, "_actionConflict", 2);
 b([
-  p()
-], m.prototype, "_inFlightActionId", 2);
-m = b([
+  c()
+], g.prototype, "_inFlightActionId", 2);
+g = b([
   k("fp-data-table")
-], m);
+], g);
 /**
  * @license
  * Copyright 2017 Google LLC
@@ -6871,7 +6901,7 @@ const Ir = (e, t, r) => {
   const i = /* @__PURE__ */ new Map();
   for (let s = t; s <= r; s++) i.set(e[s], s);
   return i;
-}, nt = Xe(class extends gt {
+}, nt = Xe(class extends mt {
   constructor(e) {
     if (super(e), e.type !== de.CHILD) throw Error("repeat() can only be used in text expressions");
   }
@@ -6887,34 +6917,34 @@ const Ir = (e, t, r) => {
     return this.dt(e, t, r).values;
   }
   update(e, [t, r, i]) {
-    const s = gs(e), { values: o, keys: a } = this.dt(t, r, i);
+    const s = ms(e), { values: o, keys: a } = this.dt(t, r, i);
     if (!Array.isArray(s)) return this.ut = a, o;
-    const l = this.ut ?? (this.ut = []), c = [];
-    let d, u, f = 0, _ = s.length - 1, y = 0, S = o.length - 1;
-    for (; f <= _ && y <= S; ) if (s[f] === null) f++;
+    const l = this.ut ?? (this.ut = []), d = [];
+    let h, f, u = 0, _ = s.length - 1, y = 0, S = o.length - 1;
+    for (; u <= _ && y <= S; ) if (s[u] === null) u++;
     else if (s[_] === null) _--;
-    else if (l[f] === a[y]) c[y] = Ke(s[f], o[y]), f++, y++;
-    else if (l[_] === a[S]) c[S] = Ke(s[_], o[S]), _--, S--;
-    else if (l[f] === a[S]) c[S] = Ke(s[f], o[S]), _t(e, c[S + 1], s[f]), f++, S--;
-    else if (l[_] === a[y]) c[y] = Ke(s[_], o[y]), _t(e, s[f], s[_]), _--, y++;
-    else if (d === void 0 && (d = Ir(a, y, S), u = Ir(l, f, _)), d.has(l[f])) if (d.has(l[_])) {
-      const v = u.get(a[y]), I = v !== void 0 ? s[v] : null;
+    else if (l[u] === a[y]) d[y] = Ke(s[u], o[y]), u++, y++;
+    else if (l[_] === a[S]) d[S] = Ke(s[_], o[S]), _--, S--;
+    else if (l[u] === a[S]) d[S] = Ke(s[u], o[S]), _t(e, d[S + 1], s[u]), u++, S--;
+    else if (l[_] === a[y]) d[y] = Ke(s[_], o[y]), _t(e, s[u], s[_]), _--, y++;
+    else if (h === void 0 && (h = Ir(a, y, S), f = Ir(l, u, _)), h.has(l[u])) if (h.has(l[_])) {
+      const v = f.get(a[y]), I = v !== void 0 ? s[v] : null;
       if (I === null) {
-        const R = _t(e, s[f]);
-        Ke(R, o[y]), c[y] = R;
-      } else c[y] = Ke(I, o[y]), _t(e, s[f], I), s[v] = null;
+        const R = _t(e, s[u]);
+        Ke(R, o[y]), d[y] = R;
+      } else d[y] = Ke(I, o[y]), _t(e, s[u], I), s[v] = null;
       y++;
     } else Xt(s[_]), _--;
-    else Xt(s[f]), f++;
+    else Xt(s[u]), u++;
     for (; y <= S; ) {
-      const v = _t(e, c[S + 1]);
-      Ke(v, o[y]), c[y++] = v;
+      const v = _t(e, d[S + 1]);
+      Ke(v, o[y]), d[y++] = v;
     }
-    for (; f <= _; ) {
-      const v = s[f++];
+    for (; u <= _; ) {
+      const v = s[u++];
       v !== null && Xt(v);
     }
-    return this.ut = a, ri(e, c), F;
+    return this.ut = a, ri(e, d), F;
   }
 });
 var eo = Object.defineProperty, to = Object.getOwnPropertyDescriptor, xe = (e, t, r, i) => {
@@ -7003,7 +7033,7 @@ let re = class extends x {
                                 aria-label="Remove ${r}">&times;</button>
                         </span>
                     `)}
-                    ${t ? g : n`
+                    ${t ? m : n`
                         <div class="input-wrapper">
                             <input
                                 class="tag-input"
@@ -7031,7 +7061,7 @@ let re = class extends x {
                 </div>
                 ${this.maxTags > 0 ? n`
                     <div class="hint-text">${this.value.length}/${this.maxTags} tags</div>
-                ` : g}
+                ` : m}
             </div>
         `;
   }
@@ -7136,28 +7166,28 @@ re.styles = w`
         }
     `;
 xe([
-  h({ type: String })
+  p({ type: String })
 ], re.prototype, "name", 2);
 xe([
-  h({ type: Array })
+  p({ type: Array })
 ], re.prototype, "value", 2);
 xe([
-  h({ type: Array })
+  p({ type: Array })
 ], re.prototype, "suggestions", 2);
 xe([
-  h({ type: Number })
+  p({ type: Number })
 ], re.prototype, "maxTags", 2);
 xe([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], re.prototype, "allowDuplicates", 2);
 xe([
-  p()
+  c()
 ], re.prototype, "_inputValue", 2);
 xe([
-  p()
+  c()
 ], re.prototype, "_showSuggestions", 2);
 xe([
-  p()
+  c()
 ], re.prototype, "_selectedSuggestionIndex", 2);
 xe([
   Jr(".tag-input")
@@ -7165,7 +7195,7 @@ xe([
 re = xe([
   k("fp-tags-input")
 ], re);
-var ro = Object.defineProperty, io = Object.getOwnPropertyDescriptor, mt = (e, t, r, i) => {
+var ro = Object.defineProperty, io = Object.getOwnPropertyDescriptor, gt = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? io(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && ro(t, r, s), s;
@@ -7345,22 +7375,22 @@ Me.styles = w`
             border-radius: var(--fp-radius, 6px);
         }
     `;
-mt([
-  h({ type: String })
+gt([
+  p({ type: String })
 ], Me.prototype, "name", 2);
-mt([
-  h({ type: Array })
+gt([
+  p({ type: Array })
 ], Me.prototype, "value", 2);
-mt([
-  h({ type: String })
+gt([
+  p({ type: String })
 ], Me.prototype, "keyLabel", 2);
-mt([
-  h({ type: String })
+gt([
+  p({ type: String })
 ], Me.prototype, "valueLabel", 2);
-mt([
-  h({ type: String })
+gt([
+  p({ type: String })
 ], Me.prototype, "addLabel", 2);
-Me = mt([
+Me = gt([
   k("fp-key-value")
 ], Me);
 var so = Object.defineProperty, oo = Object.getOwnPropertyDescriptor, Bt = (e, t, r, i) => {
@@ -7413,12 +7443,12 @@ let pt = class extends x {
                                 style="background:${t || "transparent"}"
                                 @click=${() => this._onSwatchClick(t)}
                                 title=${t}>
-                                ${t ? g : n`<span style="opacity:0.3;">?</span>`}
+                                ${t ? m : n`<span style="opacity:0.3;">?</span>`}
                             </div>
                         `;
     })}
                     </div>
-                ` : g}
+                ` : m}
             </div>
         `;
   }
@@ -7504,13 +7534,13 @@ pt.styles = w`
         }
     `;
 Bt([
-  h({ type: String })
+  p({ type: String })
 ], pt.prototype, "name", 2);
 Bt([
-  h({ type: String })
+  p({ type: String })
 ], pt.prototype, "value", 2);
 Bt([
-  h({ type: Array })
+  p({ type: Array })
 ], pt.prototype, "swatches", 2);
 pt = Bt([
   k("fp-color-picker")
@@ -7528,13 +7558,13 @@ let ht = class extends x {
     return this.step ? n`
             <div class="header">
                 <h2 class="title">
-                    ${this.step.icon ? n`<span class="icon">${this.step.icon}</span>` : g}
+                    ${this.step.icon ? n`<span class="icon">${this.step.icon}</span>` : m}
                     ${this.step.label}
                 </h2>
-                ${this.step.description ? n`<p class="description">${this.step.description}</p>` : g}
+                ${this.step.description ? n`<p class="description">${this.step.description}</p>` : m}
             </div>
             <slot></slot>
-        ` : g;
+        ` : m;
   }
 };
 ht.styles = w`
@@ -7545,13 +7575,13 @@ ht.styles = w`
         .description { font-size: 0.85rem; color: var(--fp-muted-color, #94a3b8); margin: 0; }
     `;
 Vt([
-  h({ type: Object })
+  p({ type: Object })
 ], ht.prototype, "step", 2);
 Vt([
-  h({ type: Object })
+  p({ type: Object })
 ], ht.prototype, "data", 2);
 Vt([
-  h({ type: Object })
+  p({ type: Object })
 ], ht.prototype, "errors", 2);
 ht = Vt([
   k("fp-wizard-step")
@@ -7648,7 +7678,7 @@ let Ae = class extends x {
                 <div data-fp-wizard-invalid role="alert" class="wizard-error" part="error">
                     Complete required fields: ${this._invalidFields.join(", ")}
                 </div>
-            ` : g}
+            ` : m}
             <div class="step-content" part="content" @input=${this._onFieldInput}>
                 <fp-wizard-step .step=${e} .data=${r}>
                     <fp-form-renderer .rendererPlugins=${this.rendererPlugins} .schema=${i} .data=${r}></fp-form-renderer>
@@ -7657,7 +7687,7 @@ let Ae = class extends x {
             <div class="controls" part="actions">
                 <button @click=${this._prev} ?disabled=${this._currentStep === 0}>← Back</button>
                 <div>
-                    ${e.allowSkip ? n`<button @click=${this._skip}>Skip</button>` : g}
+                    ${e.allowSkip ? n`<button @click=${this._skip}>Skip</button>` : m}
                     <button class="primary" @click=${this._next}>${t ? "Finish" : "Next →"}</button>
                 </div>
             </div>
@@ -7688,22 +7718,22 @@ Ae.styles = w`
         .wizard-error { margin-block-end: 12px; padding: 8px 12px; border-radius: var(--fp-radius, 6px); background: var(--fp-error-bg, #fef2f2); border: 1px solid var(--fp-error-border, #fecaca); color: var(--fp-error-text, #991b1b); font-size: 0.85rem; }
     `;
 Ye([
-  h({ attribute: !1 })
+  p({ attribute: !1 })
 ], Ae.prototype, "rendererPlugins", 2);
 Ye([
-  h({ type: Object })
+  p({ type: Object })
 ], Ae.prototype, "wizard", 2);
 Ye([
-  h({ type: Object })
+  p({ type: Object })
 ], Ae.prototype, "data", 2);
 Ye([
-  p()
+  c()
 ], Ae.prototype, "_currentStep", 2);
 Ye([
-  p()
+  c()
 ], Ae.prototype, "_stepData", 2);
 Ye([
-  p()
+  c()
 ], Ae.prototype, "_invalidFields", 2);
 Ae = Ye([
   k("fp-wizard-renderer")
@@ -7770,7 +7800,7 @@ let ut = class extends x {
             @input=${this._onFieldInput} />`;
   }
   render() {
-    if (!this.schema) return g;
+    if (!this.schema) return m;
     const { locales: e, field: t } = this.schema, r = this._getValue(this.currentLocale), i = this._maxLengthFor(this.currentLocale);
     return n`
             <div class="tabs" role="tablist">
@@ -7779,7 +7809,7 @@ let ut = class extends x {
       return n`
                         <button class=${`tab ${s === this.currentLocale ? "active" : ""}`}
                             role="tab" @click=${() => this._setLocale(s)}>
-                            ${s.toUpperCase()}${o ? n`<span class="required-marker">*</span>` : g}
+                            ${s.toUpperCase()}${o ? n`<span class="required-marker">*</span>` : m}
                         </button>
                     `;
     })}
@@ -7787,11 +7817,11 @@ let ut = class extends x {
             <div>
                 ${r === void 0 && e.length > 1 ? n`
                     <div class="empty">No value for ${this.currentLocale.toUpperCase()} yet — type to set it.</div>
-                ` : g}
+                ` : m}
                 ${this._renderField(t)}
                 ${i !== null ? n`
                     <div class="locale-hint">Max ${i} characters (${this.currentLocale.toUpperCase()})</div>
-                ` : g}
+                ` : m}
             </div>
         `;
   }
@@ -7807,13 +7837,13 @@ ut.styles = w`
         input, textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: var(--fp-radius, 6px); font-size: 0.875rem; font-family: inherit; box-sizing: border-box; background: var(--fp-card-bg, #fff); }
     `;
 Ht([
-  h({ type: Object })
+  p({ type: Object })
 ], ut.prototype, "schema", 2);
 Ht([
-  h({ type: Object })
+  p({ type: Object })
 ], ut.prototype, "value", 2);
 Ht([
-  p()
+  c()
 ], ut.prototype, "currentLocale", 2);
 ut = Ht([
   k("fp-translatable-field")
@@ -7901,30 +7931,30 @@ ze.styles = w`
         }
     `;
 Ze([
-  h({ type: String })
+  p({ type: String })
 ], ze.prototype, "name", 2);
 Ze([
-  h({ type: String })
+  p({ type: String })
 ], ze.prototype, "value", 2);
 Ze([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ze.prototype, "disabled", 2);
 Ze([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ze.prototype, "required", 2);
 Ze([
-  h({ type: Object })
+  p({ type: Object })
 ], ze.prototype, "field", 2);
 Ze([
-  p()
+  c()
 ], ze.prototype, "_isOn", 2);
 ze = Ze([
   k("fp-toggle-field")
 ], ze);
-var go = Object.defineProperty, mo = Object.getOwnPropertyDescriptor, Be = (e, t, r, i) => {
-  for (var s = i > 1 ? void 0 : i ? mo(t, r) : t, o = e.length - 1, a; o >= 0; o--)
+var mo = Object.defineProperty, go = Object.getOwnPropertyDescriptor, Be = (e, t, r, i) => {
+  for (var s = i > 1 ? void 0 : i ? go(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
-  return i && s && go(t, r, s), s;
+  return i && s && mo(t, r, s), s;
 };
 let _e = class extends x {
   constructor() {
@@ -7970,25 +8000,25 @@ _e.styles = w`
         input { accent-color: var(--fp-primary-color, #3b82f6); }
     `;
 Be([
-  h({ type: String })
+  p({ type: String })
 ], _e.prototype, "name", 2);
 Be([
-  h({ type: Array })
+  p({ type: Array })
 ], _e.prototype, "value", 2);
 Be([
-  h({ type: Object })
+  p({ type: Object })
 ], _e.prototype, "options", 2);
 Be([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], _e.prototype, "disabled", 2);
 Be([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], _e.prototype, "required", 2);
 Be([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], _e.prototype, "inline", 2);
 Be([
-  h({ type: Object })
+  p({ type: Object })
 ], _e.prototype, "field", 2);
 _e = Be([
   k("fp-checkbox-field")
@@ -8039,25 +8069,25 @@ ye.styles = w`
         input { accent-color: var(--fp-primary-color, #3b82f6); }
     `;
 Ve([
-  h({ type: String })
+  p({ type: String })
 ], ye.prototype, "name", 2);
 Ve([
-  h({ type: String })
+  p({ type: String })
 ], ye.prototype, "value", 2);
 Ve([
-  h({ type: Object })
+  p({ type: Object })
 ], ye.prototype, "options", 2);
 Ve([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ye.prototype, "disabled", 2);
 Ve([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ye.prototype, "required", 2);
 Ve([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ye.prototype, "inline", 2);
 Ve([
-  h({ type: Object })
+  p({ type: Object })
 ], ye.prototype, "field", 2);
 ye = Ve([
   k("fp-radio-field")
@@ -8113,31 +8143,31 @@ ie.styles = w`
         }
     `;
 $e([
-  h({ type: String })
+  p({ type: String })
 ], ie.prototype, "name", 2);
 $e([
-  h({ type: String })
+  p({ type: String })
 ], ie.prototype, "value", 2);
 $e([
-  h({ type: Number })
+  p({ type: Number })
 ], ie.prototype, "min", 2);
 $e([
-  h({ type: Number })
+  p({ type: Number })
 ], ie.prototype, "max", 2);
 $e([
-  h({ type: Number })
+  p({ type: Number })
 ], ie.prototype, "step", 2);
 $e([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ie.prototype, "disabled", 2);
 $e([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ie.prototype, "required", 2);
 $e([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ie.prototype, "showValue", 2);
 $e([
-  h({ type: Object })
+  p({ type: Object })
 ], ie.prototype, "field", 2);
 ie = $e([
   k("fp-slider-field")
@@ -8241,8 +8271,8 @@ let se = class extends x {
                             @mousedown=${() => this._select(i)}>${i}</div>
                     `)}
                 </div>
-            ` : g}
-            ${this.value ? n`<div class="hint">${this.value}</div>` : g}
+            ` : m}
+            ${this.value ? n`<div class="hint">${this.value}</div>` : m}
         `;
   }
 };
@@ -8256,31 +8286,31 @@ se.styles = w`
         .hint { font-size: 0.75rem; color: var(--fp-muted-color, #94a3b8); margin-top: 4px; }
     `;
 we([
-  h({ type: String })
+  p({ type: String })
 ], se.prototype, "name", 2);
 we([
-  h({ type: String })
+  p({ type: String })
 ], se.prototype, "value", 2);
 we([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], se.prototype, "disabled", 2);
 we([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], se.prototype, "required", 2);
 we([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], se.prototype, "searchable", 2);
 we([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], se.prototype, "allTimezones", 2);
 we([
-  h({ type: Object })
+  p({ type: Object })
 ], se.prototype, "field", 2);
 we([
-  p()
+  c()
 ], se.prototype, "_query", 2);
 we([
-  p()
+  c()
 ], se.prototype, "_open", 2);
 se = we([
   k("fp-timezone-field")
@@ -8357,13 +8387,13 @@ let oe = class extends x {
                     ${this._filtered().map((s) => n`
                         <div class=${`country-item ${s.code === this.value ? "selected" : ""}`}
                             @mousedown=${() => this._select(s.code)}>
-                            ${e === "emoji" ? n`<span>${s.flag}</span>` : g}
+                            ${e === "emoji" ? n`<span>${s.flag}</span>` : m}
                             <span>${s.name}</span>
                             <span style="margin-left:auto;opacity:0.6;">${s.code}</span>
                         </div>
                     `)}
                 </div>
-            ` : g}
+            ` : m}
         `;
   }
 };
@@ -8376,31 +8406,31 @@ oe.styles = w`
         .country-item:hover, .country-item.selected { background: var(--fp-primary-color, #3b82f6); color: #fff; }
     `;
 ke([
-  h({ type: String })
+  p({ type: String })
 ], oe.prototype, "name", 2);
 ke([
-  h({ type: String })
+  p({ type: String })
 ], oe.prototype, "value", 2);
 ke([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], oe.prototype, "disabled", 2);
 ke([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], oe.prototype, "required", 2);
 ke([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], oe.prototype, "searchable", 2);
 ke([
-  h({ type: String })
+  p({ type: String })
 ], oe.prototype, "flagMode", 2);
 ke([
-  h({ type: Object })
+  p({ type: Object })
 ], oe.prototype, "field", 2);
 ke([
-  p()
+  c()
 ], oe.prototype, "_query", 2);
 ke([
-  p()
+  c()
 ], oe.prototype, "_open", 2);
 oe = ke([
   k("fp-country-select-field")
@@ -8440,11 +8470,11 @@ let K = class extends x {
     let i = 0;
     for (const s of e.matchAll(r)) {
       t.push(e.slice(i, s.index));
-      const [, o, a, l, c, d] = s;
+      const [, o, a, l, d, h] = s;
       if (a !== void 0) {
-        const u = ei(a);
-        t.push(u ? n`<a href=${u}>${o}</a>` : o);
-      } else l !== void 0 ? t.push(n`<strong>${l}</strong>`) : c !== void 0 ? t.push(n`<em>${c}</em>`) : t.push(n`<code>${d}</code>`);
+        const f = ei(a);
+        t.push(f ? n`<a href=${f}>${o}</a>` : o);
+      } else l !== void 0 ? t.push(n`<strong>${l}</strong>`) : d !== void 0 ? t.push(n`<em>${d}</em>`) : t.push(n`<code>${h}</code>`);
       i = s.index + s[0].length;
     }
     return t.push(e.slice(i)), t;
@@ -8481,12 +8511,12 @@ let K = class extends x {
                 </div>
                 ${this._tab === "edit" ? n`
                     <div class="toolbar">
-                        ${t.includes("bold") ? n`<button @click=${() => this._wrap("**")} title="Bold"><b>B</b></button>` : g}
-                        ${t.includes("italic") ? n`<button @click=${() => this._wrap("*")} title="Italic"><i>I</i></button>` : g}
-                        ${t.includes("heading") ? n`<button @click=${() => this._wrap("## ")} title="Heading">H</button>` : g}
-                        ${t.includes("list") ? n`<button @click=${() => this._wrap("- ")} title="List">•</button>` : g}
-                        ${t.includes("link") ? n`<button @click=${() => this._wrap("[", "](url)")} title="Link">🔗</button>` : g}
-                        ${t.includes("code") ? n`<button @click=${() => this._wrap("`")} title="Code">&lt;&gt;</button>` : g}
+                        ${t.includes("bold") ? n`<button @click=${() => this._wrap("**")} title="Bold"><b>B</b></button>` : m}
+                        ${t.includes("italic") ? n`<button @click=${() => this._wrap("*")} title="Italic"><i>I</i></button>` : m}
+                        ${t.includes("heading") ? n`<button @click=${() => this._wrap("## ")} title="Heading">H</button>` : m}
+                        ${t.includes("list") ? n`<button @click=${() => this._wrap("- ")} title="List">•</button>` : m}
+                        ${t.includes("link") ? n`<button @click=${() => this._wrap("[", "](url)")} title="Link">🔗</button>` : m}
+                        ${t.includes("code") ? n`<button @click=${() => this._wrap("`")} title="Code">&lt;&gt;</button>` : m}
                     </div>
                     <div class="editor-container">
                         <textarea
@@ -8503,7 +8533,7 @@ let K = class extends x {
                     <div class=${`counter ${this.value.length > e ? "over" : ""}`}>
                         ${this.value.length}/${e}
                     </div>
-                ` : g}
+                ` : m}
             </div>
         `;
   }
@@ -8528,37 +8558,37 @@ K.styles = w`
         .counter.over { color: var(--fp-error-color, #ef4444); }
     `;
 le([
-  h({ type: String })
+  p({ type: String })
 ], K.prototype, "name", 2);
 le([
-  h({ type: String })
+  p({ type: String })
 ], K.prototype, "value", 2);
 le([
-  h({ type: Array })
+  p({ type: Array })
 ], K.prototype, "toolbar", 2);
 le([
-  h({ type: Number })
+  p({ type: Number })
 ], K.prototype, "minHeight", 2);
 le([
-  h({ type: Number })
+  p({ type: Number })
 ], K.prototype, "maxLength", 2);
 le([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], K.prototype, "disabled", 2);
 le([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], K.prototype, "required", 2);
 le([
-  h({ type: String })
+  p({ type: String })
 ], K.prototype, "previewUrl", 2);
 le([
-  h({ type: Object })
+  p({ type: Object })
 ], K.prototype, "field", 2);
 le([
-  p()
+  c()
 ], K.prototype, "_tab", 2);
 le([
-  p()
+  c()
 ], K.prototype, "_taRef", 2);
 K = le([
   k("fp-markdown-editor-field")
@@ -8626,7 +8656,7 @@ let Pe = class extends x {
                         <option value="">Presets…</option>
                         ${e.map((r) => n`<option value=${r.label}>${r.label}</option>`)}
                     </select>
-                ` : g}
+                ` : m}
             </div>
         `;
   }
@@ -8640,22 +8670,22 @@ Pe.styles = w`
         select { padding: 8px 12px; border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: var(--fp-radius, 6px); font-size: 0.85rem; font-family: inherit; background: var(--fp-card-bg, #fff); }
     `;
 et([
-  h({ type: String })
+  p({ type: String })
 ], Pe.prototype, "name", 2);
 et([
-  h({ type: Object })
+  p({ type: Object })
 ], Pe.prototype, "value", 2);
 et([
-  h({ type: Array })
+  p({ type: Array })
 ], Pe.prototype, "presets", 2);
 et([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], Pe.prototype, "disabled", 2);
 et([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], Pe.prototype, "required", 2);
 et([
-  h({ type: Object })
+  p({ type: Object })
 ], Pe.prototype, "field", 2);
 Pe = et([
   k("fp-date-range-picker-field")
@@ -8667,7 +8697,7 @@ var Po = Object.defineProperty, Ro = Object.getOwnPropertyDescriptor, Z = (e, t,
 };
 let N = class extends x {
   constructor() {
-    super(...arguments), this.name = "", this.value = [], this.uploadUrl = D("/api/upload"), this.deleteUrl = D("/api/media/"), this.sortable = !1, this.accepted = "", this.maxSizeKb = 0, this.disabled = !1, this.required = !1, this.field = null, this._files = [], this._dragover = !1;
+    super(...arguments), this.name = "", this.value = [], this.uploadUrl = T("/api/upload"), this.deleteUrl = T("/api/media/"), this.sortable = !1, this.accepted = "", this.maxSizeKb = 0, this.disabled = !1, this.required = !1, this.field = null, this._files = [], this._dragover = !1;
   }
   willUpdate(e) {
     e.has("value") && (this._files = Array.isArray(this.value) ? [...this.value] : []), e.has("field") && this.field && (this.field.disabled !== void 0 && (this.disabled = !!this.field.disabled), this.field.sortable !== void 0 && (this.sortable = !!this.field.sortable));
@@ -8742,12 +8772,12 @@ let N = class extends x {
                             ${e ? n`
                                 <button @click=${() => this._move(i, Math.max(0, i - 1))} title="Move up">↑</button>
                                 <button @click=${() => this._move(i, Math.min(this._files.length - 1, i + 1))} title="Move down">↓</button>
-                            ` : g}
+                            ` : m}
                             <button class="remove" @click=${() => this._remove(i)} title="Remove">✕</button>
                         </div>
                     `)}
                 </div>
-            ` : g}
+            ` : m}
         `;
   }
   _isImage(e) {
@@ -8777,46 +8807,46 @@ N.styles = w`
         input[type="file"] { display: none; }
     `;
 Z([
-  h({ type: String })
+  p({ type: String })
 ], N.prototype, "name", 2);
 Z([
-  h({ type: Array })
+  p({ type: Array })
 ], N.prototype, "value", 2);
 Z([
-  h({ type: String })
+  p({ type: String })
 ], N.prototype, "uploadUrl", 2);
 Z([
-  h({ type: String })
+  p({ type: String })
 ], N.prototype, "deleteUrl", 2);
 Z([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], N.prototype, "sortable", 2);
 Z([
-  h({ type: String })
+  p({ type: String })
 ], N.prototype, "accepted", 2);
 Z([
-  h({ type: Number })
+  p({ type: Number })
 ], N.prototype, "maxSizeKb", 2);
 Z([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], N.prototype, "disabled", 2);
 Z([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], N.prototype, "required", 2);
 Z([
-  h({ type: Object })
+  p({ type: Object })
 ], N.prototype, "field", 2);
 Z([
-  p()
+  c()
 ], N.prototype, "_files", 2);
 Z([
-  p()
+  c()
 ], N.prototype, "_dragover", 2);
 N = Z([
   k("fp-multi-file-upload-field")
 ], N);
-var Oo = Object.defineProperty, Do = Object.getOwnPropertyDescriptor, ee = (e, t, r, i) => {
-  for (var s = i > 1 ? void 0 : i ? Do(t, r) : t, o = e.length - 1, a; o >= 0; o--)
+var Oo = Object.defineProperty, To = Object.getOwnPropertyDescriptor, ee = (e, t, r, i) => {
+  for (var s = i > 1 ? void 0 : i ? To(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && Oo(t, r, s), s;
 };
@@ -8852,7 +8882,7 @@ let B = class extends x {
                 ${nt(this.value, (r) => r, (r) => n`
                     <span class="chip">
                         ${r}
-                        ${e ? n`<span class="type">${e}</span>` : g}
+                        ${e ? n`<span class="type">${e}</span>` : m}
                         <button type="button" class="chip-remove" @click=${(i) => {
       i.stopPropagation(), this._remove(this.value.indexOf(r));
     }}>×</button>
@@ -8867,7 +8897,7 @@ let B = class extends x {
                         @keydown=${this._onKey} />
                 </div>
             </div>
-            ${this.maxTags > 0 ? n`<div class="hint">${this.value.length}/${this.maxTags}</div>` : g}
+            ${this.maxTags > 0 ? n`<div class="hint">${this.value.length}/${this.maxTags}</div>` : m}
         `;
   }
 };
@@ -8884,37 +8914,37 @@ B.styles = w`
         .hint { font-size: 0.75rem; color: var(--fp-muted-color, #94a3b8); margin-top: 4px; }
     `;
 ee([
-  h({ type: String })
+  p({ type: String })
 ], B.prototype, "name", 2);
 ee([
-  h({ type: Array })
+  p({ type: Array })
 ], B.prototype, "value", 2);
 ee([
-  h({ type: Array })
+  p({ type: Array })
 ], B.prototype, "suggestions", 2);
 ee([
-  h({ type: Number })
+  p({ type: Number })
 ], B.prototype, "maxTags", 2);
 ee([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], B.prototype, "allowDuplicates", 2);
 ee([
-  h({ type: String })
+  p({ type: String })
 ], B.prototype, "tagType", 2);
 ee([
-  h({ type: String })
+  p({ type: String })
 ], B.prototype, "tagModelClass", 2);
 ee([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], B.prototype, "disabled", 2);
 ee([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], B.prototype, "required", 2);
 ee([
-  h({ type: Object })
+  p({ type: Object })
 ], B.prototype, "field", 2);
 ee([
-  p()
+  c()
 ], B.prototype, "_input", 2);
 ee([
   Jr("input.tag-input")
@@ -8922,10 +8952,10 @@ ee([
 B = ee([
   k("fp-spatie-tags-input-field")
 ], B);
-var To = Object.defineProperty, Io = Object.getOwnPropertyDescriptor, Se = (e, t, r, i) => {
+var Do = Object.defineProperty, Io = Object.getOwnPropertyDescriptor, Se = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? Io(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
-  return i && s && To(t, r, s), s;
+  return i && s && Do(t, r, s), s;
 };
 const Fo = /* @__PURE__ */ new Set(["section", "tabs", "fieldset"]);
 function Ot(e) {
@@ -8981,8 +9011,8 @@ let ae = class extends x {
       else if ((l == null ? void 0 : l.value) !== void 0)
         r[a.name] = l.value;
       else {
-        const c = t.get(a.name);
-        c !== null && (r[a.name] = c);
+        const d = t.get(a.name);
+        d !== null && (r[a.name] = d);
       }
     }
     return { ...r };
@@ -9011,8 +9041,8 @@ let ae = class extends x {
       readonly: this.readonly,
       rendererPlugins: this.rendererPlugins ?? this._schemaRendererPlugins,
       shadowRoot: this.renderRoot,
-      onInput: (c) => this._onInput(c),
-      onCustomInput: (c) => this._onCustomInput(c)
+      onInput: (d) => this._onInput(d),
+      onCustomInput: (d) => this._onCustomInput(d)
     });
   }
   render() {
@@ -9037,10 +9067,10 @@ let ae = class extends x {
   }
   _renderFields(e, t) {
     return e.map((r, i) => {
-      if (!ai(r, this.data)) return g;
+      if (!ai(r, this.data)) return m;
       if (!Fo.has(r.type)) return this._renderField(r);
       const s = r;
-      if (s.hidden || s.visibleWhen === !1) return g;
+      if (s.hidden || s.visibleWhen === !1) return m;
       const o = t + "-" + i;
       switch (s.type) {
         case "section":
@@ -9050,23 +9080,23 @@ let ae = class extends x {
         case "fieldset":
           return this._renderFieldset(s, o);
         default:
-          return g;
+          return m;
       }
     });
   }
   _renderSection(e, t) {
     const r = n`
-            ${e.icon ? n`<span part="section-icon" class="fp-section-icon" aria-hidden="true">${e.icon}</span>` : g}
+            ${e.icon ? n`<span part="section-icon" class="fp-section-icon" aria-hidden="true">${e.icon}</span>` : m}
             <h3 part="section-heading" class="fp-section-heading">${e.heading ?? e.label ?? ""}</h3>
         `, i = n`
-            ${e.description ? n`<p part="section-description" class="fp-section-description">${e.description}</p>` : g}
+            ${e.description ? n`<p part="section-description" class="fp-section-description">${e.description}</p>` : m}
             <div class=${Ot(e.columns)}>${this._renderFields(e.fields ?? [], t)}</div>
         `;
     return e.collapsible ? n`<details part="section" class="fp-section" ?open=${!e.collapsed}><summary part="section-toggle">${r}</summary>${i}</details>` : n`<section part="section" class="fp-section"><header part="section-header" class="fp-section-header">${r}</header>${i}</section>`;
   }
   _renderFieldset(e, t) {
     const r = n`
-            ${e.description ? n`<p part="section-description" class="fp-section-description">${e.description}</p>` : g}
+            ${e.description ? n`<p part="section-description" class="fp-section-description">${e.description}</p>` : m}
             <div class=${Ot(e.columns)}>${this._renderFields(e.fields ?? [], t)}</div>
         `;
     return e.collapsible ? n`
@@ -9085,7 +9115,7 @@ let ae = class extends x {
     this._activeTabs = new Map(this._activeTabs).set(e, t);
   }
   _onTabKeydown(e, t, r, i) {
-    var l, c;
+    var l, d;
     const s = r.indexOf(i), o = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
     let a;
     switch (e.key) {
@@ -9104,11 +9134,11 @@ let ae = class extends x {
       default:
         return;
     }
-    e.preventDefault(), this._activateTab(t, a), (c = (l = this.shadowRoot) == null ? void 0 : l.getElementById(t + "-tab-" + a)) == null || c.focus();
+    e.preventDefault(), this._activateTab(t, a), (d = (l = this.shadowRoot) == null ? void 0 : l.getElementById(t + "-tab-" + a)) == null || d.focus();
   }
   _renderTabs(e, t) {
     const r = (e.tabs ?? []).map((a, l) => ({ tab: a, index: l })).filter(({ tab: a }) => a.visibleWhen !== !1);
-    if (r.length === 0) return g;
+    if (r.length === 0) return m;
     const i = r.map(({ index: a }) => a), s = this._activeTabs.get(t) ?? e.activeTab ?? i[0], o = i.includes(s) ? s : i[0];
     return n`
             <div class=${e.contained ? "fp-tabs contained" : "fp-tabs"}>
@@ -9121,11 +9151,11 @@ let ae = class extends x {
                             aria-selected=${l === o ? "true" : "false"}
                             tabindex=${l === o ? 0 : -1}
                             @click=${() => this._activateTab(t, l)}
-                            @keydown=${(c) => this._onTabKeydown(c, t, i, l)}
+                            @keydown=${(d) => this._onTabKeydown(d, t, i, l)}
                         >
-                            ${a.icon ? n`<span aria-hidden="true">${a.icon}</span>` : g}
+                            ${a.icon ? n`<span aria-hidden="true">${a.icon}</span>` : m}
                             <span>${a.label}</span>
-                            ${a.badge ? n`<span class="fp-tab-badge">${a.badge}</span>` : g}
+                            ${a.badge ? n`<span class="fp-tab-badge">${a.badge}</span>` : m}
                         </button>
                     `)}
                 </div>
@@ -9352,31 +9382,31 @@ ae.styles = [w`
         }
     `, ci];
 Se([
-  h({ type: Object })
+  p({ type: Object })
 ], ae.prototype, "schema", 2);
 Se([
-  h({ type: Object })
+  p({ type: Object })
 ], ae.prototype, "data", 2);
 Se([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], ae.prototype, "readonly", 2);
 Se([
-  h({ attribute: !1 })
+  p({ attribute: !1 })
 ], ae.prototype, "rendererPlugins", 2);
 Se([
-  p()
+  c()
 ], ae.prototype, "_activeTabs", 2);
 Se([
-  p()
+  c()
 ], ae.prototype, "_errors", 2);
 Se([
-  p()
+  c()
 ], ae.prototype, "_generalError", 2);
 Se([
-  p()
+  c()
 ], ae.prototype, "_dirtyFields", 2);
 Se([
-  p()
+  c()
 ], ae.prototype, "_dirty", 2);
 ae = Se([
   k("fp-form-renderer")
@@ -9452,22 +9482,22 @@ Re.styles = w`
         }
     `;
 tt([
-  h({ type: String })
+  p({ type: String })
 ], Re.prototype, "toastId", 2);
 tt([
-  h({ type: String })
+  p({ type: String })
 ], Re.prototype, "type", 2);
 tt([
-  h({ type: String })
+  p({ type: String })
 ], Re.prototype, "title", 2);
 tt([
-  h({ type: String })
+  p({ type: String })
 ], Re.prototype, "message", 2);
 tt([
-  h({ type: Number })
+  p({ type: Number })
 ], Re.prototype, "duration", 2);
 tt([
-  h({ attribute: !1 })
+  p({ attribute: !1 })
 ], Re.prototype, "announce", 2);
 Re = tt([
   k("fp-toast")
@@ -9613,7 +9643,7 @@ let je = class extends x {
           <span id="fp-notification-title">${$("notifications.title")}</span>
           ${this.unreadCount > 0 ? n`
             <button type="button" @click=${this._markAllRead}>${$("notifications.mark_all_read")}</button>
-          ` : g}
+          ` : m}
         </div>
         <div part="list" class="dropdown-list">
           ${this._loading ? n`
@@ -9628,7 +9658,7 @@ let je = class extends x {
               <span aria-hidden="true" part="indicator" class="dot ${e(t.type)}"></span>
               <span part="item-content" class="notification-content">
                 <span part="item-title" class="notification-title">${t.title}</span>
-                ${t.body ? n`<span part="item-body" class="notification-body">${t.body}</span>` : g}
+                ${t.body ? n`<span part="item-body" class="notification-body">${t.body}</span>` : m}
                 <span part="item-time" class="notification-time">${this._formatTime(t.created_at)}</span>
               </span>
             </button>
@@ -9849,19 +9879,19 @@ je.styles = w`
     }
   `;
 bt([
-  h({ type: Number })
+  p({ type: Number })
 ], je.prototype, "unreadCount", 2);
 bt([
-  p()
+  c()
 ], je.prototype, "_toasts", 2);
 bt([
-  p()
+  c()
 ], je.prototype, "_showDropdown", 2);
 bt([
-  p()
+  c()
 ], je.prototype, "_notifications", 2);
 bt([
-  p()
+  c()
 ], je.prototype, "_loading", 2);
 je = bt([
   k("fp-notification-center")
@@ -9978,7 +10008,7 @@ let Oe = class extends x {
                     </div>
                 </div>
             </div>
-        ` : g;
+        ` : m;
   }
   _renderGroup(e) {
     return n`
@@ -10000,7 +10030,7 @@ let Oe = class extends x {
                                 <span class="title">${t.title}</span>
                                 ${i.length > 0 ? n`
                                     <span class="details">${i.map(([, o]) => n`<span>${o}</span>`)}</span>
-                                ` : g}
+                                ` : m}
                             </a>
                             ${s.length > 0 ? n`
                                 <div class="result-actions" data-fp-command-palette-actions>
@@ -10015,7 +10045,7 @@ let Oe = class extends x {
                                         </button>
                                     `)}
                                 </div>
-                            ` : g}
+                            ` : m}
                         </div>
                     `;
     })}
@@ -10065,27 +10095,27 @@ Oe.styles = w`
         kbd { background: var(--fp-header-bg, #f1f5f9); border: 1px solid var(--fp-border-color, #e2e8f0); border-radius: 3px; padding: 0 4px; font-size: 0.65rem; }
     `;
 rt([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], Oe.prototype, "open", 2);
 rt([
-  p()
+  c()
 ], Oe.prototype, "_query", 2);
 rt([
-  p()
+  c()
 ], Oe.prototype, "_groups", 2);
 rt([
-  p()
+  c()
 ], Oe.prototype, "_activeIndex", 2);
 rt([
-  p()
+  c()
 ], Oe.prototype, "_searching", 2);
 rt([
-  p()
+  c()
 ], Oe.prototype, "_error", 2);
 Oe = rt([
   k("fp-command-palette")
 ], Oe);
-var Wo = Object.defineProperty, Ko = Object.getOwnPropertyDescriptor, T = (e, t, r, i) => {
+var Wo = Object.defineProperty, Ko = Object.getOwnPropertyDescriptor, D = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? Ko(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && Wo(t, r, s), s;
@@ -10212,10 +10242,10 @@ let z = class extends x {
             <div part="sidebar" class="sidebar">
                 <div part="brand" class="sidebar-header"><slot name="brand">${(o = (s = this.panelConfig) == null ? void 0 : s.branding) != null && o.logo ? n`<img src="${this.panelConfig.branding.logo}" alt="Logo" part="logo" class="sidebar-logo">` : n`${((l = (a = this.panelConfig) == null ? void 0 : a.branding) == null ? void 0 : l.title) || "Panelume"}`}</div>
                 <nav part="navigation" class="sidebar-nav">
-                    ${Array.from(e.entries()).map(([c, d]) => n`
-                        ${c ? n`<div part="navigation-group" class="nav-group-label">${c}</div>` : ""}
-                        ${d.map((u) => n`
-                            <a part="navigation-link" class="nav-item" href=${u.url}>${u.label}</a>
+                    ${Array.from(e.entries()).map(([d, h]) => n`
+                        ${d ? n`<div part="navigation-group" class="nav-group-label">${d}</div>` : ""}
+                        ${h.map((f) => n`
+                            <a part="navigation-link" class="nav-item" href=${f.url}>${f.label}</a>
                         `)}
                     `)}
                 </nav>
@@ -10232,10 +10262,10 @@ let z = class extends x {
     }}>
                         ${this._showSearch ? n`
                             <div part="search-results" class="search-results">
-                                ${this._searchResults.length === 0 ? n`<div class="search-empty">${this._searching ? $("search.searching") : $("search.no_results")}</div>` : this._searchResults.map((c) => n`
-                                        <a part="search-result" class="search-result-item" href=${c.url}>
-                                            <div>${c.label}</div>
-                                            <div class="search-result-resource">${c.resourceLabel}</div>
+                                ${this._searchResults.length === 0 ? n`<div class="search-empty">${this._searching ? $("search.searching") : $("search.no_results")}</div>` : this._searchResults.map((d) => n`
+                                        <a part="search-result" class="search-result-item" href=${d.url}>
+                                            <div>${d.label}</div>
+                                            <div class="search-result-resource">${d.resourceLabel}</div>
                                         </a>
                                     `)}
                             </div>
@@ -10243,8 +10273,8 @@ let z = class extends x {
                     </div>
                     <div part="topbar-actions" class="topbar-actions">
                         <slot name="topbar-actions"></slot>
-                        <fp-theme-selector @theme-changed=${(c) => {
-      this._theme = c.detail.theme, this._applyColorTheme();
+                        <fp-theme-selector @theme-changed=${(d) => {
+      this._theme = d.detail.theme, this._applyColorTheme();
     }}></fp-theme-selector>
                         <div class="locale-dropdown">
                             <button part="topbar-button" class="icon-btn" @click=${this._toggleLocaleMenu} title=${$("locale.switcher_label")}>
@@ -10253,10 +10283,10 @@ let z = class extends x {
                             </button>
                             ${this._showLocaleMenu ? n`
                                 <div part="locale-menu" class="locale-menu">
-                                    ${t.map(([c, d]) => n`
-                                        <button class="locale-option ${c === this._activeLocale ? "active" : ""}"
-                                            @click=${() => this._switchLocale(c)}>
-                                            ${d}
+                                    ${t.map(([d, h]) => n`
+                                        <button class="locale-option ${d === this._activeLocale ? "active" : ""}"
+                                            @click=${() => this._switchLocale(d)}>
+                                            ${h}
                                         </button>
                                     `)}
                                 </div>
@@ -10477,58 +10507,58 @@ z.styles = w`
             font-size: 0.8rem;
         }
     `;
-T([
-  h({ type: Array })
+D([
+  p({ type: Array })
 ], z.prototype, "navItems", 2);
-T([
-  h({ type: String })
+D([
+  p({ type: String })
 ], z.prototype, "pageTitle", 2);
-T([
-  h({ type: Object })
+D([
+  p({ type: Object })
 ], z.prototype, "availableLocales", 2);
-T([
-  h({ type: Object, attribute: "panel-config" })
+D([
+  p({ type: Object, attribute: "panel-config" })
 ], z.prototype, "panelConfig", 2);
-T([
-  h({ type: String })
+D([
+  p({ type: String })
 ], z.prototype, "currentLocale", 2);
-T([
-  h({ type: String, reflect: !0 })
+D([
+  p({ type: String, reflect: !0 })
 ], z.prototype, "density", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_darkMode", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_searchQuery", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_searchResults", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_searching", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_showSearch", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_theme", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_showLocaleMenu", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_activeLocale", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_accessError", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_signInAvailable", 2);
-T([
-  p()
+D([
+  c()
 ], z.prototype, "_paletteOpen", 2);
-z = T([
+z = D([
   k("fp-app-shell")
 ], z);
 var Go = Object.defineProperty, Jo = Object.getOwnPropertyDescriptor, it = (e, t, r, i) => {
@@ -10536,7 +10566,7 @@ var Go = Object.defineProperty, Jo = Object.getOwnPropertyDescriptor, it = (e, t
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
   return i && s && Go(t, r, s), s;
 };
-let De = class extends x {
+let Te = class extends x {
   constructor() {
     super(...arguments), this.api = new ne(), this.pluginsUrl = "", this._plugins = [], this._lifecycle = /* @__PURE__ */ new Map(), this._expanded = /* @__PURE__ */ new Set(), this._showConfigFor = null, this._loading = !0;
   }
@@ -10593,14 +10623,14 @@ let De = class extends x {
                     <span class="badge ${e.has_config ? "badge-config has-config" : "badge-config"}">
                       ${e.has_config ? "Configured" : "Configurable"}
                     </span>
-                  ` : g}
+                  ` : m}
                 </div>
                 <div class="card-desc">${e.description}</div>
                 <div class="card-meta">
                   <span class="card-version">v${e.version}</span>
                   ${i > 0 ? n`
                     <span class="badge badge-hook">${i} hook${i !== 1 ? "s" : ""}</span>
-                  ` : g}
+                  ` : m}
                 </div>
               </div>
               <div class="right-col">
@@ -10632,13 +10662,13 @@ let De = class extends x {
                       <div class="detail-label">Registered</div>
                       <div class="detail-value">${new Date(t.registered_at).toLocaleString()}</div>
                     </div>
-                  ` : g}
+                  ` : m}
                   ${t.updated_at ? n`
                     <div class="detail-item">
                       <div class="detail-label">Last Updated</div>
                       <div class="detail-value">${new Date(t.updated_at).toLocaleString()}</div>
                     </div>
-                  ` : g}
+                  ` : m}
                   <div class="detail-item" style="grid-column: 1 / -1;">
                     <div class="detail-label">Configurable</div>
                     <div class="detail-value">${t.configurable ? "Yes" : "No"}</div>
@@ -10652,19 +10682,19 @@ let De = class extends x {
                       ${t.hooks_used.map((a) => n`<span class="hook-tag">${a}</span>`)}
                     </div>
                   </div>
-                ` : g}
+                ` : m}
 
                 <div class="actions-row">
                   ${t.configurable ? n`
                     <button class="btn btn-primary" @click=${() => this._openConfig(e.name)}>Configure</button>
-                  ` : g}
+                  ` : m}
                 </div>
               </div>
             ` : r ? n`
               <div class="details">
                 <div style="color:var(--fp-muted-color,#94a3b8);font-size:0.85rem;">Loading lifecycle info...</div>
               </div>
-            ` : g}
+            ` : m}
           </div>
         `;
     })}
@@ -10677,11 +10707,11 @@ let De = class extends x {
           @config-saved=${this._onConfigSaved}
           @config-cancelled=${this._onConfigCancelled}>
         </fp-plugin-config>
-      ` : g}
+      ` : m}
     `;
   }
 };
-De.styles = w`
+Te.styles = w`
     :host { display: block; padding: 24px; }
     .header {
       display: flex;
@@ -10851,26 +10881,26 @@ De.styles = w`
     .loading { padding: 40px; text-align: center; color: var(--fp-muted-color, #94a3b8); }
   `;
 it([
-  h({ type: String, attribute: "plugins-url" })
-], De.prototype, "pluginsUrl", 2);
+  p({ type: String, attribute: "plugins-url" })
+], Te.prototype, "pluginsUrl", 2);
 it([
-  p()
-], De.prototype, "_plugins", 2);
+  c()
+], Te.prototype, "_plugins", 2);
 it([
-  p()
-], De.prototype, "_lifecycle", 2);
+  c()
+], Te.prototype, "_lifecycle", 2);
 it([
-  p()
-], De.prototype, "_expanded", 2);
+  c()
+], Te.prototype, "_expanded", 2);
 it([
-  p()
-], De.prototype, "_showConfigFor", 2);
+  c()
+], Te.prototype, "_showConfigFor", 2);
 it([
-  p()
-], De.prototype, "_loading", 2);
-De = it([
+  c()
+], Te.prototype, "_loading", 2);
+Te = it([
   k("fp-plugins-manager")
-], De);
+], Te);
 var Qo = Object.defineProperty, Xo = Object.getOwnPropertyDescriptor, ue = (e, t, r, i) => {
   for (var s = i > 1 ? void 0 : i ? Xo(t, r) : t, o = e.length - 1, a; o >= 0; o--)
     (a = e[o]) && (s = (i ? a(t, r, s) : a(s)) || s);
@@ -11244,34 +11274,34 @@ X.styles = w`
         }
     `;
 ue([
-  h({ type: String, attribute: "roles-url" })
+  p({ type: String, attribute: "roles-url" })
 ], X.prototype, "rolesUrl", 2);
 ue([
-  h({ type: String, attribute: "permissions-url" })
+  p({ type: String, attribute: "permissions-url" })
 ], X.prototype, "permissionsUrl", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_roles", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_loading", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_selectedId", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_showCreateForm", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_editingRole", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_showDeleteConfirm", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_formName", 2);
 ue([
-  p()
+  c()
 ], X.prototype, "_saving", 2);
 X = ue([
   k("fp-roles-manager")
@@ -11299,7 +11329,7 @@ let M = class extends x {
     super.connectedCallback(), this.fetchActivities();
   }
   get baseUrl() {
-    return this.activitiesUrl || D("/api/activities");
+    return this.activitiesUrl || T("/api/activities");
   }
   async fetchActivities() {
     this.loading = !0;
@@ -11339,7 +11369,7 @@ let M = class extends x {
   recordUrl(e) {
     if (e.record_id == null || e.resource_slug === "auth") return null;
     const t = this.recordUrlTemplate.replace("{resource}", e.resource_slug).replace("{id}", String(e.record_id));
-    return D(t);
+    return T(t);
   }
   render() {
     return n`
@@ -11422,7 +11452,7 @@ let M = class extends x {
                                                 <pre class="payload">${JSON.stringify(e.payload ?? {}, null, 2)}</pre>
                                             </td>
                                         </tr>
-                                    ` : g}
+                                    ` : m}
                                 `;
     })}
                         </tbody>
@@ -11464,43 +11494,43 @@ M.styles = w`
         a.record-link { color: var(--fp-primary-color, #3b82f6); text-decoration: none; }
     `;
 G([
-  h({ type: String, attribute: "activities-url" })
+  p({ type: String, attribute: "activities-url" })
 ], M.prototype, "activitiesUrl", 2);
 G([
-  h({ type: String, attribute: "record-url-template" })
+  p({ type: String, attribute: "record-url-template" })
 ], M.prototype, "recordUrlTemplate", 2);
 G([
-  p()
+  c()
 ], M.prototype, "activities", 2);
 G([
-  p()
+  c()
 ], M.prototype, "loading", 2);
 G([
-  p()
+  c()
 ], M.prototype, "currentPage", 2);
 G([
-  p()
+  c()
 ], M.prototype, "lastPage", 2);
 G([
-  p()
+  c()
 ], M.prototype, "total", 2);
 G([
-  p()
+  c()
 ], M.prototype, "filterResource", 2);
 G([
-  p()
+  c()
 ], M.prototype, "filterAction", 2);
 G([
-  p()
+  c()
 ], M.prototype, "filterFrom", 2);
 G([
-  p()
+  c()
 ], M.prototype, "filterTo", 2);
 G([
-  p()
+  c()
 ], M.prototype, "filterUserId", 2);
 G([
-  p()
+  c()
 ], M.prototype, "expandedId", 2);
 M = G([
   k("fp-activity-log")
@@ -11836,34 +11866,34 @@ Y.styles = w`
         }
     `;
 fe([
-  h({ type: Number, attribute: "role-id" })
+  p({ type: Number, attribute: "role-id" })
 ], Y.prototype, "roleId", 2);
 fe([
-  h({ type: String, attribute: "permissions-url" })
+  p({ type: String, attribute: "permissions-url" })
 ], Y.prototype, "permissionsUrl", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_grouped", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_rolesUrl", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_assigned", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_originalAssigned", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_loading", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_saving", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_searchQuery", 2);
 fe([
-  p()
+  c()
 ], Y.prototype, "_saveStatus", 2);
 Y = fe([
   k("fp-role-permissions")
@@ -12191,43 +12221,43 @@ j.styles = w`
         }
     `;
 J([
-  h({ type: String, attribute: "roles-url" })
+  p({ type: String, attribute: "roles-url" })
 ], j.prototype, "rolesUrl", 2);
 J([
-  h({ type: String, attribute: "users-url" })
+  p({ type: String, attribute: "users-url" })
 ], j.prototype, "usersUrl", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_allRoles", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_searchResults", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_selectedUser", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_userRoles", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_effectivePermissions", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_searchQuery", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_showResults", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_searching", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_loadingRoles", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_saving", 2);
 J([
-  p()
+  c()
 ], j.prototype, "_addingRole", 2);
 j = J([
   k("fp-user-roles")
@@ -12269,7 +12299,7 @@ function er() {
 }
 let L = class extends x {
   constructor() {
-    super(...arguments), this.uploadUrl = D("/api/upload"), this.deleteUrl = D("/api/media/"), this.reorderUrl = D("/api/media/reorder"), this.multiple = !1, this.accepted = "", this.maxSizeKb = 0, this.resource = "", this.modelId = 0, this.collection = "", this.existingMedia = [], this._files = [], this._dragover = !1, this._uploading = /* @__PURE__ */ new Map(), this._lightboxUrl = null, this._sortableInstance = null;
+    super(...arguments), this.uploadUrl = T("/api/upload"), this.deleteUrl = T("/api/media/"), this.reorderUrl = T("/api/media/reorder"), this.multiple = !1, this.accepted = "", this.maxSizeKb = 0, this.resource = "", this.modelId = 0, this.collection = "", this.existingMedia = [], this._files = [], this._dragover = !1, this._uploading = /* @__PURE__ */ new Map(), this._lightboxUrl = null, this._sortableInstance = null;
   }
   connectedCallback() {
     super.connectedCallback(), this._files = [...this.existingMedia];
@@ -12358,10 +12388,10 @@ let L = class extends x {
       try {
         const l = await this._uploadSingle(i, s);
         l && (this._files = this._files.map(
-          (c) => c.pendingId === s ? { ...l, uploading: !1, progress: 100, url: l.url, thumbUrl: l.thumb_url } : c
+          (d) => d.pendingId === s ? { ...l, uploading: !1, progress: 100, url: l.url, thumbUrl: l.thumb_url } : d
         ));
       } catch (l) {
-        this._files = this._files.filter((c) => c.pendingId !== s), this._emitError(l.message || `Upload failed for "${i.name}".`, i);
+        this._files = this._files.filter((d) => d.pendingId !== s), this._emitError(l.message || `Upload failed for "${i.name}".`, i);
       }
       this._uploading.delete(s), this._dispatchUpdate();
     }
@@ -12375,7 +12405,7 @@ let L = class extends x {
         if (a.lengthComputable) {
           const l = Math.round(a.loaded / a.total * 100);
           this._uploading.set(t, l), this._files = this._files.map(
-            (c) => c.pendingId === t ? { ...c, progress: l } : c
+            (d) => d.pendingId === t ? { ...d, progress: l } : d
           ), this.requestUpdate();
         }
       }), o.addEventListener("load", () => {
@@ -12503,7 +12533,7 @@ let L = class extends x {
             <div class="lightbox" @click=${this._closeLightbox} @keydown=${(i) => i.key === "Escape" && this._closeLightbox()}>
               <img src=${this._lightboxUrl} alt="Preview" @click=${(i) => i.stopPropagation()} />
             </div>
-          ` : g}
+          ` : m}
 
       <div
         class="dropzone ${this._dragover ? "dragover" : ""} ${e ? "has-files" : ""}"
@@ -12563,7 +12593,7 @@ let L = class extends x {
                 <div class="progress-wrap">
                   <div class="progress-bar" style="width:${i.progress ?? 0}%"></div>
                 </div>
-              ` : g}
+              ` : m}
 
               <!-- Preview -->
               ${this._isImage(i) && i.url ? n`<img
@@ -12575,7 +12605,7 @@ let L = class extends x {
             </div>
           `)}
         </div>
-      ` : g}
+      ` : m}
     `;
   }
 };
@@ -12751,46 +12781,46 @@ L.styles = w`
     .icon-generic { color: var(--fp-muted-color, #94a3b8); }
   `;
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "uploadUrl", 2);
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "deleteUrl", 2);
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "reorderUrl", 2);
 H([
-  h({ type: Boolean })
+  p({ type: Boolean })
 ], L.prototype, "multiple", 2);
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "accepted", 2);
 H([
-  h({ type: Number })
+  p({ type: Number })
 ], L.prototype, "maxSizeKb", 2);
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "resource", 2);
 H([
-  h({ type: Number })
+  p({ type: Number })
 ], L.prototype, "modelId", 2);
 H([
-  h({ type: String })
+  p({ type: String })
 ], L.prototype, "collection", 2);
 H([
-  h({ type: Array })
+  p({ type: Array })
 ], L.prototype, "existingMedia", 2);
 H([
-  p()
+  c()
 ], L.prototype, "_files", 2);
 H([
-  p()
+  c()
 ], L.prototype, "_dragover", 2);
 H([
-  p()
+  c()
 ], L.prototype, "_uploading", 2);
 H([
-  p()
+  c()
 ], L.prototype, "_lightboxUrl", 2);
 L = H([
   k("fp-file-upload")
@@ -12905,10 +12935,10 @@ Et.styles = w`
         .swatch-amber { background: #f59e0b; }
     `;
 hr([
-  p()
+  c()
 ], Et.prototype, "_open", 2);
 hr([
-  p()
+  c()
 ], Et.prototype, "_theme", 2);
 Et = hr([
   k("fp-theme-selector")
@@ -12917,9 +12947,9 @@ function pa() {
   const e = localStorage.getItem("fp-theme");
   return fi.includes(e ?? "") ? e : "default";
 }
-typeof document < "u" && gi(document);
+typeof document < "u" && mi(document);
 export {
-  g as A,
+  m as A,
   ve as B,
   _e as C,
   Pe as D,
@@ -12928,19 +12958,19 @@ export {
   x as G,
   w as H,
   jr as I,
-  h as J,
+  p as J,
   Me as K,
   Rs as L,
   K as M,
   je as N,
   O,
   z as P,
-  p as Q,
+  c as Q,
   ye as R,
   hi as S,
   re as T,
   j as U,
-  D as V,
+  T as V,
   Ae as W,
   k as X,
   M as a,
@@ -12950,13 +12980,13 @@ export {
   ae as e,
   N as f,
   Q as g,
-  m as h,
+  g as h,
   U as i,
   be as j,
   ct as k,
   Et as l,
   Re as m,
-  De as n,
+  Te as n,
   $i as o,
   Y as p,
   X as q,

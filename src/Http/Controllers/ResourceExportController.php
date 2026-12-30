@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Panelume\Http\Controllers;
 
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
@@ -126,9 +127,17 @@ class ResourceExportController extends Controller
 
     private function actorId(): ?int
     {
-        $identifier = request()->user()?->getAuthIdentifier();
+        $context = app()->bound(ExecutionContextHolder::class)
+            ? app(ExecutionContextHolder::class)->inspect()
+            : null;
+        $actor = $context === null ? request()->user() : $context->actor;
+        if (! $actor instanceof Authenticatable) {
+            return null;
+        }
 
-        return is_numeric($identifier) ? (int) $identifier : null;
+        $identifier = filter_var($actor->getAuthIdentifier(), FILTER_VALIDATE_INT);
+
+        return $identifier === false ? null : $identifier;
     }
 
     private function tenantId(): ?string

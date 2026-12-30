@@ -13,7 +13,7 @@ See [Compatibility](docs/compatibility.md) for the tested matrix and optional in
 ## Installation
 
 ```bash
-composer require panelume/panelume:2.0.3
+composer require panelume/panelume:2.0.11
 php artisan panelume:install
 ```
 
