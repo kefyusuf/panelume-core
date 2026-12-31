@@ -96,7 +96,7 @@ The bundled browser client sends `X-CSRF-TOKEN` for session-backed panel request
 ],
 ```
 
-The default headless guard list is empty. Keep the panel's authorization policy configured and grant the actor the endpoint's required abilities. See the [panel access configuration guide](https://github.com/kefyusuf/panelume/blob/main/docs/panel-access-configuration.md) for the full example.
+The default headless guard list is empty. Keep the panel's authorization policy configured and grant the actor the endpoint's required abilities. The `accessFastPanel` Gate also applies to this panel; see [Sign in as an administrator](installation.md#sign-in-as-an-administrator) and match the panel ID `api` in its rule.
 
 ### CORS
 
@@ -212,4 +212,4 @@ npm audit                      # Check JavaScript dependency vulnerabilities
 
 ## Reporting Vulnerabilities
 
-If you discover a security vulnerability in Panelume, report it privately. Do not open a public issue with exploit details. See the repository security policy for the current disclosure channel: <https://github.com/kefyusuf/panelume/security/policy>.
+If you discover a security vulnerability in Panelume, report it privately. Do not open a public issue with exploit details. Use [GitHub private vulnerability reporting](https://github.com/kefyusuf/panelume-core/security/advisories/new).

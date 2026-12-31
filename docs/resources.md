@@ -158,14 +158,17 @@ See [infolist.md](infolist.md) for all entry types.
 
 ## Permissions
 
-When the `panelume/permissions` package is installed, resources auto-register permissions:
+With [Spatie Permission](compatibility.md#permission-layering) configured, Core's `Panelume\Services\PermissionService` creates these permission records for a resource:
 
 ```
-{panel_id}.{slug}.create
+{panel_id}.{slug}.view_any
 {panel_id}.{slug}.view
+{panel_id}.{slug}.create
 {panel_id}.{slug}.update
 {panel_id}.{slug}.delete
 ```
+
+Models that use soft deletes also get `restore` and `force_delete`. Without an explicit panel, the service uses `fastpanel` as the prefix. Assign the permissions to roles or users in your application; creating the records grants no access.
 
 ## Nested Resources (Phase 13)
 
@@ -201,7 +204,7 @@ class TeamResource extends Resource
 - Create payloads cannot re-parent: the route parent FK is injected after validation.
 - Soft-delete restore/force-delete also works under the nested path.
 
-See [phase-13](../../../docs/project/phase-13-nested-resources.md) for the full contract.
+See [Relationships](relationships.md) and the [API reference](api.md) for related endpoints.
 
 ## Model Analysis
 
