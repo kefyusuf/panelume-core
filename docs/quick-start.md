@@ -12,7 +12,7 @@ php artisan panelume:install
 
 The installer publishes the configuration and browser assets and runs pending migrations. Panelume provides bundled login routes for the admin panel. Run `php artisan panelume:auth` when you want to publish the authentication scaffolding for customization.
 
-Create an operator account with `php artisan panelume:make-user` and grant the operator panel access and the required resource abilities. See the [panel access configuration guide](https://github.com/kefyusuf/panelume/blob/main/docs/panel-access-configuration.md).
+Create an operator account with `php artisan panelume:make-user` and grant the operator panel access and the required resource abilities. See [Sign in as an administrator](installation.md#sign-in-as-an-administrator) for the access Gate.
 
 ## 2. Create a Resource
 

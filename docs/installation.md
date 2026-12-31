@@ -10,7 +10,7 @@
 ## Install into an existing Laravel application
 
 ```bash
-composer require panelume/panelume:2.0.11
+composer require panelume/panelume:2.0.12
 php artisan panelume:install
 ```
 
@@ -58,7 +58,7 @@ Visit `/admin/users` in your browser.
 
 ## Vite Configuration
 
-The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, install the release UI with `npm install @panelume/ui@4.0.11`. Use Node.js 20.19 or later in the 20.x line, or 22.12 or later. Add the Panelume UI import to your `resources/js/app.js`:
+The bundled admin panel uses the assets published by the installer. For a custom Vite frontend, install the release UI with `npm install @panelume/ui@4.0.12`. Use Node.js 20.19 or later in the 20.x line, or 22.12 or later. Add the Panelume UI import to your `resources/js/app.js`:
 
 ```js
 import '@panelume/ui';
